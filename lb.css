@@ -73,3 +73,40 @@ footer{background:linear-gradient(135deg,#091d40,#102e61)}
 @media(max-width:900px){.nav{min-height:66px}.hero{padding:58px 0}.hero-grid{gap:30px}.glass{min-height:250px}.proof-strip .wrap{gap:10px}.proof-item{font-size:11px;justify-content:flex-start}}
 @media(max-width:560px){.hero{padding:48px 0 42px}.hero h1{font-size:clamp(39px,11vw,48px);letter-spacing:-1.8px}.hero .lead{font-size:15px}.glass{min-height:230px;padding:25px;border-radius:22px}.glass .big{font-size:68px}.proof-strip .wrap{grid-template-columns:1fr;gap:11px;padding:17px 0}.proof-item{font-size:12px}.proof-icon{width:30px;height:30px;flex-basis:30px}section{padding:58px 0}.panel{padding:21px}.cards{gap:13px}.card{min-height:0;padding:21px}.form{padding:22px}}
 @media(prefers-reduced-motion:reduce){.glass{animation:none!important}}
+
+
+/* LoansBharti animated hero visual */
+.hero-visual{position:relative;isolation:isolate;min-height:390px;border-radius:30px;overflow:hidden;padding:30px;background:radial-gradient(circle at 78% 16%,#285da5 0,transparent 32%),linear-gradient(145deg,#0b2450,#102f68 58%,#164887);box-shadow:0 28px 70px rgba(10,35,78,.24);color:#fff}
+.hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(120deg,#000,transparent 78%)}
+.visual-orbit{position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.orbit-one{width:360px;height:360px;right:-125px;top:-165px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.02);animation:orbitPulse 8s ease-in-out infinite}
+.orbit-two{width:250px;height:250px;left:-150px;bottom:-160px;box-shadow:0 0 0 30px rgba(255,255,255,.025)}
+.visual-brand{position:relative;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;letter-spacing:.2px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#fff,#cfe1ff);color:#1557bd;font-size:12px;font-weight:900}
+.visual-brand small{margin-left:auto;color:#a9c4eb;font-size:9px;letter-spacing:1.2px}
+.visual-main-card{position:relative;margin:38px auto 0;width:min(100%,350px);padding:23px 24px 20px;border:1px solid rgba(255,255,255,.22);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.08));backdrop-filter:blur(12px);box-shadow:0 18px 45px rgba(0,0,0,.2);animation:cardDrift 6s ease-in-out infinite}
+.visual-card-top{display:flex;justify-content:space-between;gap:8px;color:#c2d5f3;font-size:9px;font-weight:800;letter-spacing:.7px}
+.live-dot{color:#a6f0cf;font-size:8px}
+.visual-amount{margin-top:17px;font-size:clamp(34px,4vw,45px);font-weight:850;letter-spacing:-1.8px;white-space:nowrap}
+.visual-amount small{font-size:11px;font-weight:500;letter-spacing:0;color:#c2d5f3}
+.visual-caption{font-size:11px;color:#c2d5f3;margin-top:2px}
+.visual-progress{height:8px;margin:20px 0 13px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
+.visual-progress i{display:block;width:72%;height:100%;border-radius:9px;background:linear-gradient(90deg,#58b6ff,#a5e5ff);animation:progressGlow 3s ease-in-out infinite alternate}
+.visual-stats{display:flex;justify-content:space-between;font-size:10px;color:#c2d5f3}
+.visual-stats b{color:#fff}
+.float-card{position:absolute;display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid rgba(255,255,255,.7);border-radius:14px;background:rgba(255,255,255,.96);color:#17345f;box-shadow:0 14px 32px rgba(0,0,0,.18);animation:floatChip 5s ease-in-out infinite}
+.float-card span:last-child{display:grid;gap:1px}
+.float-card b{font-size:10px}
+.float-card small{font-size:9px;color:#70819a;white-space:nowrap}
+.float-left{left:8px;top:48%;animation-delay:-1.3s}
+.float-right{right:8px;top:61%;animation-delay:-3s}
+.mini-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#eaf3ff;color:#1760c9;font-size:17px;font-weight:900}
+.mini-icon.check{background:#e5f8ee;color:#16854e}
+.visual-foot{position:absolute;left:30px;right:30px;bottom:21px;display:flex;justify-content:space-between;gap:8px;color:#c3d6f3;font-size:9px;font-weight:700}
+@keyframes cardDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes orbitPulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+@keyframes progressGlow{from{filter:brightness(.92)}to{filter:brightness(1.25)}}
+@media(max-width:900px){.hero-visual{min-height:365px}.float-left{left:2px}.float-right{right:2px}}
+@media(max-width:560px){.hero-visual{min-height:350px;padding:22px 17px;border-radius:23px}.visual-main-card{margin-top:43px;padding:20px 17px}.float-card{padding:9px 10px}.float-left{left:0;top:47%}.float-right{right:0;top:63%}.visual-foot{left:17px;right:17px;bottom:17px;font-size:8px}.visual-brand small{font-size:7px;letter-spacing:.7px}}
+@media(prefers-reduced-motion:reduce){.hero-visual *{animation:none!important}}
