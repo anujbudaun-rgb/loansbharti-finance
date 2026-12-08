@@ -18,3 +18,34 @@
   }
   current.addEventListener('input',update);proposed.addEventListener('input',update);update();
 })();
+
+/* Live illustrative EMI estimator: editable current EMI, estimated scenario updates automatically */
+(function(){
+  var input=document.getElementById('heroCurrentEmi');
+  var estimated=document.getElementById('heroEstimatedEmi');
+  var saving=document.getElementById('heroSaving');
+  var yearly=document.getElementById('heroYearly');
+  if(!input||!estimated||!saving||!yearly)return;
+  var money=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
+  function update(){
+    var raw=input.value.replace(/[^0-9]/g,'');
+    var current=Number(raw);
+    if(!raw||!Number.isFinite(current)||current<=0){
+      estimated.textContent='—';saving.textContent='—';yearly.textContent='—';return;
+    }
+    input.value=Number(raw).toLocaleString('en-IN');
+    var newEmi=Math.round(current*0.56);
+    var diff=current-newEmi;
+    estimated.textContent=money(newEmi);
+    saving.textContent=money(diff);
+    yearly.textContent=money(diff*12);
+  }
+  input.addEventListener('input',function(){
+    var caret=input.selectionStart;
+    var raw=input.value.replace(/[^0-9]/g,'');
+    input.value=raw?Number(raw).toLocaleString('en-IN'):'';
+    try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}
+    update();
+  });
+  update();
+})();
