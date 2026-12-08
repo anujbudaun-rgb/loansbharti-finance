@@ -236,13 +236,14 @@ footer .wrap{grid-template-columns:2fr 1fr}
 <h2>Request a call back</h2>
 <p class="lead">Tell us a little. We will call you to talk through your options.</p>
 <form id="f" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="f2">
 <label>Full name<input name="name" autocomplete="name" required></label>
 <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number" required></label>
 </div>
 <div class="f2">
 <label>City<input name="city" autocomplete="address-level2" required></label>
-<label>Company name <span class="muted">(optional)</span><input name="company" autocomplete="organization" placeholder="Enter your company name"></label>
+<label>Company name<input name="company" autocomplete="organization" minlength="2" required placeholder="Enter your company name"></label>
 </div>
 <label>Total monthly EMI (₹)<input name="emi" id="fEmi" type="number" inputmode="numeric" min="0" required></label>
 <label>Monthly income range
