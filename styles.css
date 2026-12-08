@@ -35,3 +35,18 @@ footer{background:#10264b;color:#fff;padding:30px 0 18px}.foot{display:flex;just
 /* Footer logo sizing: keep the brand mark compact without affecting header logo */
 footer .foot > div:first-child img{display:block;width:150px;max-width:150px;height:auto;object-fit:contain;background:#fff;border-radius:3px}
 @media(max-width:650px){footer .foot > div:first-child img{width:125px;max-width:125px}}
+
+
+/* LoansBharti premium motion system — shared across legacy content pages */
+:where(a,button,.btn,.card,.step,.partner,.form,.calculator,.faq details){transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background-color .24s ease,color .24s ease}
+:where(.btn,button):hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,43,91,.14)}
+:where(.card,.step,.partner):hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,43,91,.11);border-color:#c8d8f1}
+:where(.form,.calculator){box-shadow:0 12px 34px rgba(16,43,91,.07)}
+:where(input,select,textarea):focus-visible{outline:3px solid rgba(21,87,189,.18);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body.lb-motion-ready [data-lb-reveal]{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+body.lb-motion-ready [data-lb-reveal].lb-in-view{opacity:1;transform:translateY(0)}
+body.lb-motion-ready [data-lb-reveal][data-lb-delay="1"]{transition-delay:.08s}
+body.lb-motion-ready [data-lb-reveal][data-lb-delay="2"]{transition-delay:.16s}
+body.lb-motion-ready [data-lb-reveal][data-lb-delay="3"]{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}body.lb-motion-ready [data-lb-reveal]{opacity:1;transform:none}}
