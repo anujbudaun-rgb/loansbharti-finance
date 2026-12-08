@@ -174,3 +174,10 @@ footer{background:linear-gradient(135deg,#091d40,#102e61)}
 .simple-savings .savings-result{background:#e9f8ef;border:1px solid #c7ecd4;margin-top:12px}
 .simple-savings .savings-result strong{color:#16864b}
 @media(max-width:900px){.savings-wrap{grid-template-columns:1fr}}
+
+
+/* Replace abstract floating cards with the exact man-with-phone hero banner */
+.hero-visual.hero-photo-wrap{display:block!important;position:relative;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:24px;background:transparent;box-shadow:0 20px 48px rgba(12,34,78,.12)}
+.hero-photo{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center;border-radius:24px}
+@media(max-width:900px){.hero-photo{max-height:none}.hero-visual.hero-photo-wrap{border-radius:18px}}
+@media(max-width:560px){.hero-visual.hero-photo-wrap{padding:0!important;margin:0!important;border-radius:16px}.hero-photo{border-radius:16px}}
