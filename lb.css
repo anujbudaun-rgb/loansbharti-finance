@@ -181,3 +181,31 @@ footer{background:linear-gradient(135deg,#091d40,#102e61)}
 .hero-photo{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center;border-radius:24px}
 @media(max-width:900px){.hero-photo{max-height:none}.hero-visual.hero-photo-wrap{border-radius:18px}}
 @media(max-width:560px){.hero-visual.hero-photo-wrap{padding:0!important;margin:0!important;border-radius:16px}.hero-photo{border-radius:16px}}
+
+
+/* Premium white-background hero: man, animated orbit, and live calculator side by side */
+.hero-visual.premium-hero{position:relative!important;display:block!important;min-height:440px!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:28px;background:#fff!important;box-shadow:0 18px 55px rgba(22,47,91,.08)}
+.premium-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:left center;border-radius:28px;animation:manFloat 6s ease-in-out infinite}
+.premium-hero .hero-orbit{position:absolute;left:7%;top:16%;width:43%;height:68%;border:1px solid rgba(111,74,235,.22);border-radius:50%;transform:rotate(-24deg);pointer-events:none;animation:orbitSpin 18s linear infinite}
+.premium-hero .hero-orbit:before,.premium-hero .hero-orbit:after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#ffd36c,#8b5cf6);box-shadow:0 0 18px rgba(139,92,246,.55)}
+.premium-hero .hero-orbit:before{left:13%;top:7%}.premium-hero .hero-orbit:after{right:8%;bottom:14%}
+.hero-savings-card{position:absolute;z-index:3;right:3.2%;top:50%;transform:translateY(-50%);width:48%;max-width:430px;padding:20px;border:1px solid #e6eaf2;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 18px 48px rgba(22,38,79,.14);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:9px}
+.hero-card-kicker{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#7651cf}
+.hero-savings-card h3{margin:0 0 2px;color:#142b55;font-size:clamp(17px,1.6vw,22px);line-height:1.2}
+.hero-savings-card label{font-size:11px;font-weight:800;color:#52627b}
+.hero-input-wrap{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid #dce2ed;border-radius:11px;background:#fff;color:#243b64;font-size:16px;font-weight:800}
+.hero-input-wrap input{width:100%;border:0;outline:0;font:800 18px Inter,Arial;color:#142b55;background:transparent}
+.hero-estimate-row,.hero-yearly{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:#58677e}
+.hero-estimate-row strong{font-size:15px;color:#172d55}
+.hero-saving-result{padding:12px 14px;border-radius:13px;background:linear-gradient(110deg,#e7f8ed,#d8f4e1);display:flex;flex-direction:column;gap:2px}
+.hero-saving-result span{font-size:11px;font-weight:800;color:#25734a}
+.hero-saving-result strong{font-size:clamp(24px,2.5vw,32px);line-height:1.1;color:#138247}
+.hero-yearly{padding:2px 2px 4px}.hero-yearly strong{color:#6742c3;font-size:14px}
+.hero-savings-card .btn{align-self:flex-start;padding:10px 16px;font-size:12px}
+.hero-savings-card p{margin:0;font-size:9px;line-height:1.45;color:#78849a}
+@keyframes orbitSpin{to{transform:rotate(336deg)}}
+@keyframes manFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:1050px){.hero-visual.premium-hero{min-height:390px!important}.hero-savings-card{right:2%;width:50%;padding:16px}}
+@media(max-width:760px){.hero-visual.premium-hero{min-height:0!important;aspect-ratio:1.05/1;border-radius:20px}.premium-hero .hero-photo{object-position:left center}.premium-hero .hero-orbit{left:1%;top:8%;width:58%;height:58%}.hero-savings-card{right:3%;top:auto;bottom:3%;transform:none;width:53%;padding:11px;border-radius:15px;gap:6px}.hero-card-kicker{font-size:7px}.hero-savings-card h3{font-size:14px}.hero-savings-card label,.hero-estimate-row,.hero-yearly{font-size:9px}.hero-input-wrap{padding:7px 8px}.hero-input-wrap input{font-size:15px}.hero-saving-result{padding:8px}.hero-saving-result strong{font-size:21px}.hero-savings-card .btn{font-size:10px;padding:8px 10px}.hero-savings-card p{font-size:7px}}
+@media(max-width:420px){.hero-visual.premium-hero{aspect-ratio:.94/1}.hero-savings-card{width:55%;right:2%;bottom:2%;padding:9px}.hero-savings-card h3{font-size:12px}.hero-saving-result strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.premium-hero .hero-photo,.premium-hero .hero-orbit{animation:none!important}}
