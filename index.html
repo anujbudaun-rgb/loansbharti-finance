@@ -313,26 +313,6 @@ $("f").addEventListener("submit",async function(e){
  b.disabled=false;b.textContent="Request a call back";
 });
 </script>
-<script>
-(function(){
- function initCompanyPickers(){
-  document.querySelectorAll('[data-company-choice]').forEach(function(choice){
-   if(choice.dataset.ready)return; choice.dataset.ready='1';
-   var wrap=choice.parentElement, other=wrap.querySelector('[data-company-other]'), value=wrap.querySelector('[data-company-value]');
-   function sync(){
-    if(choice.value==='Other'){
-     other.hidden=false; other.required=true; value.value=other.value.trim(); other.focus();
-    }else{
-     other.hidden=true; other.required=false; other.value=''; value.value=choice.value;
-    }
-   }
-   choice.addEventListener('change',sync);
-   other.addEventListener('input',function(){value.value=other.value.trim()});
-   sync();
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initCompanyPickers);else initCompanyPickers();
-})();
-</script>
+
 </body>
 </html>
