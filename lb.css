@@ -138,3 +138,29 @@ footer{background:linear-gradient(135deg,#091d40,#102e61)}
   .float-card{margin:7px 0;padding:9px 11px}
   .visual-foot{margin-top:12px;padding-top:11px}
 }
+
+
+/* Hero brand mark and gentle floating motion without overlap */
+.visual-brand{min-height:40px}
+.visual-logo-img{display:block;width:190px;max-width:55%;height:auto;max-height:43px;object-fit:contain;object-position:left center;background:#fff;border-radius:8px;padding:5px 9px}
+.float-card{animation:floatChip 5.2s ease-in-out infinite}
+.float-right{animation-delay:-2.6s}
+@keyframes floatChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* Savings comparison */
+.savings-section{background:linear-gradient(180deg,#f5f8fd,#fff)}
+.savings-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+.savings-note{font-size:13px;color:#526783;font-weight:700}
+.savings-tool{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 18px 48px rgba(16,43,91,.08)}
+.savings-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.savings-group{display:flex;flex-direction:column;gap:8px}
+.savings-group h3{margin:0 0 4px;color:var(--navy);font-size:16px}
+.savings-group label{font-size:12px;font-weight:800;color:#40536f;margin-top:5px}
+.savings-group input{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;font:14px Inter,Arial}
+.savings-group input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #1557bd18}
+.savings-result{margin-top:20px;padding:18px;border-radius:15px;background:#edf4ff;display:grid;gap:6px}
+.savings-result span{font-size:12px;font-weight:800;color:#526783}
+.savings-result strong{font-size:clamp(22px,3vw,30px);color:var(--navy)}
+.savings-result p{font-size:12px;color:#64758d;margin:0}
+@media(max-width:900px){.savings-wrap{grid-template-columns:1fr;gap:18px}}
+@media(max-width:560px){.savings-tool{padding:17px}.savings-fields{grid-template-columns:1fr;gap:20px}.visual-logo-img{width:165px;max-width:60%;max-height:38px}.float-card{animation:floatChip 5.2s ease-in-out infinite}.float-right{animation-delay:-2.6s}}
+@media(prefers-reduced-motion:reduce){.float-card{animation:none!important}}
