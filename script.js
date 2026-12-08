@@ -125,3 +125,18 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
     });
   });
 })();
+
+
+// Accessible scroll-reveal motion for all LoansBharti pages.
+document.addEventListener('DOMContentLoaded',()=>{
+  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion||!('IntersectionObserver' in window)) return;
+  const targets=document.querySelectorAll('main section .wrap > :is(.heading,.cards,.content,.hero-grid,.tool-grid,.calculator,.apply-grid), main section .wrap > .cards > *, main section .wrap > .content > h2, main section .wrap > .content > p, main section .wrap > .content > ul, main section .wrap > .content > ol');
+  if(!targets.length) return;
+  document.body.classList.add('lb-motion-ready');
+  targets.forEach((el,i)=>{el.setAttribute('data-lb-reveal','');if(el.parentElement&&el.parentElement.classList.contains('cards'))el.setAttribute('data-lb-delay',String((i%4)+1));});
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('lb-in-view');observer.unobserve(entry.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -36px 0px'});
+  targets.forEach(el=>observer.observe(el));
+});
