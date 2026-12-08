@@ -329,3 +329,50 @@ a.wa{display:none!important}
  .hero-top-row>.hero-copy h1{font-size:20px!important}
  .hero-top-row>.hero-copy .lead{font-size:10px!important}
 }
+
+
+/* LoansBharti hero polish: remove decorative orbit, strengthen portrait scale, and make estimator intentional */
+.hero-top-row .hero-icon-orbit{display:none!important}
+.hero-top-row>.hero-person{overflow:hidden!important}
+.hero-top-row>.hero-person>.hero-photo{transform:scale(1.28)!important;transform-origin:center bottom!important;object-position:center bottom!important}
+.hero-top-row>.hero-copy .eyebrow{margin-bottom:8px!important}
+.hero-top-row>.hero-copy h1{max-width:620px!important;font-size:clamp(34px,4.2vw,56px)!important;letter-spacing:-1.5px!important}
+.hero-top-row>.hero-copy .lead{max-width:520px!important;font-size:clamp(14px,1.25vw,17px)!important;line-height:1.55!important}
+.hero-new-layout>.hero-savings-card{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;grid-template-areas:"kicker kicker" "title title" "label input" "estimate saving" "yearly cta" "disclaimer disclaimer"!important;align-items:center!important;gap:14px 26px!important;padding:26px 30px!important;background:rgba(255,255,255,.78)!important;border:1px solid rgba(211,222,244,.95)!important;border-radius:24px!important;box-shadow:0 16px 42px rgba(30,55,100,.09)!important;backdrop-filter:blur(10px)!important}
+.hero-new-layout>.hero-savings-card .hero-card-kicker{grid-area:kicker!important}
+.hero-new-layout>.hero-savings-card h3{grid-area:title!important;margin:0!important;font-size:clamp(22px,2.2vw,30px)!important;line-height:1.2!important}
+.hero-new-layout>.hero-savings-card label{grid-area:label!important;align-self:end!important;margin:0!important}
+.hero-new-layout>.hero-savings-card .hero-input-wrap{grid-area:input!important;margin:0!important}
+.hero-new-layout>.hero-savings-card .hero-estimate-row{grid-area:estimate!important;display:flex!important;justify-content:space-between!important;gap:12px!important;padding:12px 14px!important;background:#f0f3ff!important;border-radius:14px!important}
+.hero-new-layout>.hero-savings-card .hero-saving-result{grid-area:saving!important;margin:0!important;padding:14px 18px!important;border-radius:16px!important;background:#e1f7e9!important}
+.hero-new-layout>.hero-savings-card .hero-yearly{grid-area:yearly!important;display:flex!important;justify-content:space-between!important;gap:12px!important;align-items:center!important}
+.hero-new-layout>.hero-savings-card>.btn{grid-area:cta!important;justify-self:end!important;align-self:center!important;min-width:220px!important;text-align:center!important}
+.hero-new-layout>.hero-savings-card>p{grid-area:disclaimer!important;margin:0!important;font-size:11px!important;line-height:1.5!important;color:#64748b!important}
+@media(max-width:700px){
+ .hero.hero-clean{padding:16px 0 26px!important}
+ .hero-new-layout{gap:16px!important}
+ .hero-top-row{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;gap:8px!important}
+ .hero-top-row>.hero-person{height:260px!important}
+ .hero-top-row>.hero-person>.hero-photo{transform:scale(1.65)!important;object-position:center bottom!important}
+ .hero-top-row>.hero-copy h1{font-size:clamp(23px,6.2vw,31px)!important;letter-spacing:-.8px!important;line-height:1.04!important}
+ .hero-top-row>.hero-copy .lead{font-size:11px!important;line-height:1.4!important}
+ .hero-top-row>.hero-copy .eyebrow{font-size:8px!important;letter-spacing:.45px!important}
+ .hero-top-row>.hero-copy .cta{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+ .hero-top-row>.hero-copy .cta .btn{font-size:10px!important;padding:9px 8px!important;white-space:nowrap!important}
+ .hero-top-row>.hero-copy .chips{gap:4px!important}
+ .hero-top-row>.hero-copy .chips span{font-size:7.5px!important;padding:5px 6px!important}
+ .hero-new-layout>.hero-savings-card{grid-template-columns:1fr 1fr!important;grid-template-areas:"kicker kicker" "title title" "label label" "input input" "estimate estimate" "saving saving" "yearly yearly" "cta cta" "disclaimer disclaimer"!important;gap:10px!important;padding:18px!important}
+ .hero-new-layout>.hero-savings-card h3{font-size:22px!important}
+ .hero-new-layout>.hero-savings-card label{font-size:12px!important}
+ .hero-new-layout>.hero-savings-card .hero-estimate-row,.hero-new-layout>.hero-savings-card .hero-yearly{font-size:12px!important}
+ .hero-new-layout>.hero-savings-card .hero-estimate-row strong,.hero-new-layout>.hero-savings-card .hero-yearly strong{font-size:20px!important}
+ .hero-new-layout>.hero-savings-card .hero-saving-result strong{font-size:30px!important}
+ .hero-new-layout>.hero-savings-card>.btn{justify-self:stretch!important;width:100%!important;min-width:0!important}
+ .hero-new-layout>.hero-savings-card>p{font-size:10px!important}
+}
+@media(max-width:380px){
+ .hero-top-row>.hero-person{height:230px!important}
+ .hero-top-row>.hero-person>.hero-photo{transform:scale(1.55)!important}
+ .hero-top-row>.hero-copy h1{font-size:22px!important}
+ .hero-top-row>.hero-copy .lead{font-size:10px!important}
+}
