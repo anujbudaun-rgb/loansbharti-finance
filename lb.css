@@ -110,3 +110,17 @@ footer{background:linear-gradient(135deg,#091d40,#102e61)}
 @media(max-width:900px){.hero-visual{min-height:365px}.float-left{left:2px}.float-right{right:2px}}
 @media(max-width:560px){.hero-visual{min-height:350px;padding:22px 17px;border-radius:23px}.visual-main-card{margin-top:43px;padding:20px 17px}.float-card{padding:9px 10px}.float-left{left:0;top:47%}.float-right{right:0;top:63%}.visual-foot{left:17px;right:17px;bottom:17px;font-size:8px}.visual-brand small{font-size:7px;letter-spacing:.7px}}
 @media(prefers-reduced-motion:reduce){.hero-visual *{animation:none!important}}
+
+
+/* Mobile hero overlap fix: keep floating info cards out of the main EMI card */
+@media(max-width:560px){
+  .hero-visual{min-height:0;padding:22px 17px 20px;display:flex;flex-direction:column}
+  .visual-brand{flex:0 0 auto}
+  .visual-main-card{width:100%;margin:26px auto 14px;padding:19px 16px;min-width:0}
+  .visual-amount{font-size:clamp(31px,9vw,40px);letter-spacing:-1.4px}
+  .float-card{position:relative;inset:auto;display:flex;width:max-content;max-width:100%;margin:9px 0;padding:9px 11px;animation:none}
+  .float-left{align-self:flex-start}
+  .float-right{align-self:flex-end}
+  .float-card small{white-space:normal}
+  .visual-foot{position:relative;inset:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:8px}
+}
