@@ -278,10 +278,10 @@ footer .wrap{grid-template-columns:2fr 1fr}
 </a>
 
 <script>
+var $=function(i){return document.getElementById(i)};
 var menuToggle=$("menuToggle"),mobileMenu=$("mobileMenu");
 if(menuToggle&&mobileMenu){menuToggle.addEventListener("click",function(){var open=mobileMenu.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu")});mobileMenu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mobileMenu.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open menu")})})}
 var SHEET_URL="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
-var $=function(i){return document.getElementById(i)};
 var inr=function(n){return "₹"+Number(n).toLocaleString("en-IN")};
 function calc(){
  var inc=+$("inc").value,emi=Math.min(+$("emi").value,inc),p=Math.round(emi/inc*100);
@@ -305,7 +305,7 @@ $("f").addEventListener("submit",async function(e){
  body.append("leadSource","Website");body.append("salary",d.get("income")||"");body.append("loan",d.get("emi")||"");body.append("page","loansbharti.com");body.append("time",new Date().toISOString());
  try{
   if(SHEET_URL.indexOf("http")===0){await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:body})}
-  st.style.color="#1F7A4D";st.textContent="Thank you. We will call you within one working day.";f.reset();$("fEmi").value=+$("emi").value;
+  st.style.color="#1F7A4D";st.innerHTML='<strong>Thank you!</strong><br>Your enquiry has been submitted. Our team will call you within one working day.';st.style.background="#EAF7EF";st.style.border="1px solid #B8E2C7";st.style.borderRadius="12px";st.style.padding="14px";st.scrollIntoView({behavior:"smooth",block:"center"});f.reset();$("fEmi").value=+$("emi").value;
  }catch(err){
   st.style.color="#B3261E";st.innerHTML='Could not send. Please message us on <a href="https://wa.me/919568580025">WhatsApp</a>.';
  }
