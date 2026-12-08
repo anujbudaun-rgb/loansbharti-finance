@@ -124,3 +124,17 @@ footer{background:linear-gradient(135deg,#091d40,#102e61)}
   .float-card small{white-space:normal}
   .visual-foot{position:relative;inset:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:8px}
 }
+
+
+/* Keep floating hero info cards out of the EMI amount on every viewport */
+.hero-visual{display:flex;flex-direction:column;align-items:stretch}
+.visual-main-card{width:min(100%,350px);margin:30px auto 12px}
+.float-card{position:relative;inset:auto;display:flex;width:max-content;max-width:100%;margin:8px 0;animation:none}
+.float-left{align-self:flex-start}
+.float-right{align-self:flex-end}
+.visual-foot{position:relative;inset:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+@media(max-width:560px){
+  .visual-main-card{margin:24px auto 10px}
+  .float-card{margin:7px 0;padding:9px 11px}
+  .visual-foot{margin-top:12px;padding-top:11px}
+}
