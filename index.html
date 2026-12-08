@@ -254,7 +254,7 @@ footer .wrap{grid-template-columns:2fr 1fr}
 </a>
 
 <script>
-var SHEET_URL="PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+var SHEET_URL="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
 var $=function(i){return document.getElementById(i)};
 var inr=function(n){return "₹"+Number(n).toLocaleString("en-IN")};
 function calc(){
@@ -276,7 +276,7 @@ $("f").addEventListener("submit",async function(e){
  if(!d.get("consent")){st.style.color="#B3261E";st.textContent="Please tick the consent box to continue.";return}
  var b=$("sb");b.disabled=true;b.textContent="Sending…";
  var body=new URLSearchParams();d.forEach(function(v,k){body.append(k,v)});
- body.append("page","loansbharti.com");body.append("time",new Date().toISOString());
+ body.append("leadSource","Website");body.append("salary",d.get("income")||"");body.append("loan",d.get("emi")||"");body.append("page","loansbharti.com");body.append("time",new Date().toISOString());
  try{
   if(SHEET_URL.indexOf("http")===0){await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:body})}
   st.style.color="#1F7A4D";st.textContent="Thank you. We will call you within one working day.";f.reset();$("fEmi").value=+$("emi").value;
