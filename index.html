@@ -96,11 +96,28 @@ form input:focus,form select:focus{border-color:var(--blue);outline:0}
 .consent input{width:20px;min-height:20px;margin-top:3px;accent-color:var(--blue)}
 .note{background:#FFF6E5;border:1px solid #F3D9A6;border-radius:12px;padding:14px 16px;font-size:14px;color:#6B4A10}
 #st{font-weight:600;min-height:24px}
-/* footer */
-footer{padding:44px 0 30px;font-size:14px;color:var(--mute)}
-footer .wrap{display:grid;gap:14px}
-footer b{color:var(--ink)}
-footer .legal-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}footer .legal-links a{color:var(--blue);font-weight:600;text-decoration:none}footer .legal-links a:hover{text-decoration:underline}
+/* blue multi-column footer */
+footer{background:#10264b;color:#fff;padding:42px 0 22px;font-size:13px}
+footer .wrap{display:grid;gap:22px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:26px}
+.foot-brand img{width:190px;max-width:100%;background:#fff;border-radius:6px;padding:5px}
+.foot-brand p{color:#c1cee2;font-size:13px;margin:12px 0}
+.foot-col strong{display:block;color:#fff;margin-bottom:10px;font-size:14px}
+.foot-col a{display:block;color:#c1cee2;text-decoration:none;font-size:13px;margin:7px 0}
+.foot-col a:hover{color:#fff;text-decoration:underline}
+footer .legal-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
+footer .legal-links a{color:#d7e5ff;font-weight:600;text-decoration:none}
+footer .disclosure{border-top:1px solid #34496a;padding-top:18px;color:#aabbd4;font-size:11px;line-height:1.7}
+footer .copyright{border-top:1px solid #34496a;padding-top:14px;color:#aabbd4;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr 1fr;gap:20px}.foot-brand{grid-column:1/-1}}
+/* three-line mobile menu */
+.menu-toggle{display:none;width:44px;height:42px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px;cursor:pointer}
+.menu-toggle span{display:block;height:2px;background:var(--ink);border-radius:3px;margin:4px 0}
+.mobile-menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 24px #10264b18;padding:12px 20px 18px}
+.mobile-menu.open{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.mobile-menu a{padding:10px 4px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+@media(max-width:759px){header .wrap{position:relative}header nav{display:none!important}header .wrap>.btn{display:none}.menu-toggle{display:block}}
 /* wa */
 .wa{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .wa svg{width:30px;height:30px;fill:#fff}
@@ -122,11 +139,13 @@ footer .wrap{grid-template-columns:2fr 1fr}
 
 <header>
 <div class="wrap">
-<a class="logo" href="#top" aria-label="LoansBharti home">
+<a class="logo" href="/" aria-label="LoansBharti home">
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2447D8"/><path d="M8 12h8c5 0 6 8 11 8M8 28h8c5 0 6-8 11-8M8 20h19" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M26 15l7 5-7 5z" fill="#F2A33A"/></svg>
 <span>Loans<b>Bharti</b></span></a>
-<nav><a href="#check">EMI check</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#apply">Contact</a></nav>
-<a class="btn p" href="#apply">Request a call</a>
+<nav><a href="/debt-consolidation">Debt Consolidation</a><a href="/personal-loan">Personal Loan</a><a href="/emi-calculator">EMI Calculator</a><a href="/finance/">Finance Hub</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<a class="btn p" href="/contact">Check eligibility</a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="mobile-menu" id="mobileMenu"><a href="/">Home</a><a href="/debt-consolidation">Debt Consolidation</a><a href="/personal-loan">Personal Loan</a><a href="/emi-calculator">EMI Calculator</a><a href="/finance/">Finance Hub</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/disclaimer.html">Disclaimer</a></div>
 </div>
 </header>
 
@@ -237,15 +256,18 @@ footer .wrap{grid-template-columns:2fr 1fr}
 
 <footer>
 <div class="wrap">
-<div>
-<p><b>LoansBharti</b>, operated by AK Global Management Services</p>
+<div class="foot-grid">
+<div class="foot-brand">
+<div style="display:flex;align-items:center;gap:9px;font:800 22px 'Bricolage Grotesque',sans-serif;color:#fff"><span style="display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#fff;color:#2447D8">LB</span>LoansBharti</div>
+<p>Many loans. One EMI.<br>Enquiry and lead facilitation with clear information.</p>
 <p>A-011, RMG Ninex, Sector 37C, Gurugram</p>
-<p><a href="mailto:care@loansbharti.com">care@loansbharti.com</a> · <a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener">Instagram @loans_bharti</a></p>
-<p class="legal-links"><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a> · <a href="/disclaimer.html">Disclaimer</a></p>
-<details style="margin-top:14px"><summary>Privacy and disclaimer</summary>
-<p>We collect your name, phone, city, EMI and income range only to respond to your enquiry. We share them with partner banks and NBFCs you choose to explore, and we do not sell your data. To ask us to delete your details, email care@loansbharti.com. Figures on this site are illustrative budgeting references, not offers, quotes or eligibility checks. Approval, rates and fees depend on the lender.</p></details>
 </div>
-<p>Grievances: write to care@loansbharti.com.</p>
+<div class="foot-col"><strong>Explore</strong><a href="/debt-consolidation">Debt Consolidation</a><a href="/personal-loan">Personal Loan</a><a href="/emi-calculator">EMI Calculator</a><a href="/finance/">Finance Hub</a><a href="/about">About Us</a><a href="/contact">Contact Us</a></div>
+<div class="foot-col"><strong>Contact</strong><a href="mailto:care@loansbharti.com">care@loansbharti.com</a><a href="tel:+919568580025">+91 95685 80025</a><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener">Instagram @loans_bharti</a><a href="/contact">Send an enquiry</a></div>
+<div class="foot-col"><strong>Legal</strong><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/disclaimer.html">Disclaimer</a><a href="mailto:care@loansbharti.com">Grievance contact</a></div>
+</div>
+<div class="disclosure"><strong>Important disclosure:</strong> LoansBharti is an enquiry and lead-facilitation service, not a lender, bank or NBFC. We do not sanction or disburse loans. Banks and NBFCs independently assess enquiries and make all lending decisions, including eligibility, terms, fees and approval. Website information and the EMI calculator are for general information only and are not a loan offer, financial advice or a promise of an outcome. Never pay anyone claiming they can secure a loan decision on our behalf.</div>
+<div class="copyright"><span>© <span id="year"></span> LoansBharti. All rights reserved.</span><span>Many loans. One EMI.</span></div>
 </div>
 </footer>
 
@@ -254,6 +276,8 @@ footer .wrap{grid-template-columns:2fr 1fr}
 </a>
 
 <script>
+var menuToggle=$("menuToggle"),mobileMenu=$("mobileMenu");
+if(menuToggle&&mobileMenu){menuToggle.addEventListener("click",function(){var open=mobileMenu.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu")});mobileMenu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mobileMenu.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open menu")})})}
 var SHEET_URL="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
 var $=function(i){return document.getElementById(i)};
 var inr=function(n){return "₹"+Number(n).toLocaleString("en-IN")};
