@@ -3,6 +3,37 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
 (function(){const amount=document.getElementById('calcAmount'),rate=document.getElementById('calcRate'),tenure=document.getElementById('calcTenure'),current=document.getElementById('currentEmi');if(!amount||!rate||!tenure)return;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');function calculate(){const P=Math.max(0,Number(amount.value)||0),r=(Number(rate.value)||0)/1200,n=Math.max(1,Number(tenure.value)||1);const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const total=emi*n,interest=total-P;document.getElementById('emiResult').textContent=money(emi);document.getElementById('interestResult').textContent=money(interest);document.getElementById('totalResult').textContent=money(total);const old=Number(current?.value)||0;document.getElementById('savingResult').textContent=old>0?(old-emi>=0?'Estimated monthly saving: ':'Estimated monthly increase: ')+money(Math.abs(old-emi)):'Enter your current combined monthly payments to compare';const totalDiff=(old*n)-total;document.getElementById('savingTotalResult').textContent=old>0?(totalDiff>=0?'Potential difference over '+n+' months (before fees): ':'Potential extra cost over '+n+' months (before fees): ')+money(Math.abs(totalDiff)):'Enter current payments to estimate the total difference';} [amount,rate,tenure,current].forEach(x=>x&&x.addEventListener('input',calculate));calculate();})();
 
 
+// Company picker: common employer suggestions with a manual "Other" option.
+(function(){
+  function initCompanyPickers(){
+    document.querySelectorAll('[data-company-choice]').forEach(function(choice){
+      if(choice.dataset.ready) return;
+      choice.dataset.ready='1';
+      const wrap=choice.parentElement;
+      const other=wrap.querySelector('[data-company-other]');
+      const value=wrap.querySelector('[data-company-value]');
+      function sync(){
+        if(choice.value==='Other'){
+          other.hidden=false;
+          other.required=true;
+          value.value=other.value.trim();
+        }else{
+          other.hidden=true;
+          other.required=false;
+          other.value='';
+          value.value=choice.value;
+        }
+      }
+      choice.addEventListener('change',sync);
+      other.addEventListener('input',function(){value.value=other.value.trim();});
+      sync();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initCompanyPickers);
+  else initCompanyPickers();
+})();
+
+
 // LoansBharti shared enquiry confirmation (used by every page with #leadForm)
 (function(){
   const forms = document.querySelectorAll('form#leadForm');
