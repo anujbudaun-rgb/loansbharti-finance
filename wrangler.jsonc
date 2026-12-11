@@ -2,7 +2,7 @@
   "name": "loansbharti-finance",
   "main": "worker.js",
   "compatibility_date": "2026-11-02",
-  // Rebuild after Preview Base secrets were configured.
+  // Preview configuration refreshed after setting the Supabase secret.
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
