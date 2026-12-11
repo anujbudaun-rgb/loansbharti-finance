@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101b36">
+<title>LoansBharti CRM</title><link rel="stylesheet" href="/admin.css"></head>
+<body><main class="shell">
+<header><a class="brand" href="/"><span class="mark">LB</span><span>LoansBharti <small>LEAD DESK</small></span></a><button id="logout" class="ghost hidden">Sign out</button></header>
+<section id="login" class="login card"><p class="eyebrow">TEAM WORKSPACE</p><h1>Welcome back</h1><p class="muted">Sign in with your authorised team account.</p>
+<form id="loginForm"><label>Email<input type="email" id="email" autocomplete="username" required></label><label>Password<input type="password" id="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button><p id="loginMessage" class="message" role="status"></p></form></section>
+<section id="dashboard" class="hidden"><div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h1>Lead management</h1><p class="muted">Review enquiries, assign callers and track follow-ups.</p></div><button id="refresh" class="ghost">Refresh</button></div>
+<div class="stats"><article class="card"><span>Total leads</span><strong id="total">—</strong></article><article class="card"><span>New</span><strong id="newCount">—</strong></article><article class="card"><span>Follow-ups</span><strong id="followCount">—</strong></article></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search name, phone or city"><select id="statusFilter"><option value="">All statuses</option><option>new</option><option>assigned</option><option>contacted</option><option>follow_up</option><option>qualified</option><option>not_eligible</option><option>converted</option><option>closed</option></select></div>
+<div class="table-wrap card"><table><thead><tr><th>Lead</th><th>Contact</th><th>Requirement</th><th>Status</th><th>Follow-up</th><th>Update</th></tr></thead><tbody id="rows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div><p id="dashboardMessage" class="message" role="status"></p></section>
+<footer>Private staff area · Do not share customer information outside authorised business use.</footer></main><script src="/admin.js" defer></script></body></html>
