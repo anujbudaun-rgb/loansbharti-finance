@@ -72,7 +72,123 @@ footer{background:#050f24;color:#fff;padding:55px 0 22px}.foot-grid{display:grid
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.brand-track{animation:none}}
 
+
+/* LoansBharti premium visual system */
+:root{--lb-blue:#2857ee;--lb-deep:#071a3a;--lb-cyan:#83e6ee}
+html,body{max-width:100%;overflow-x:hidden}
+body{background:#fff}
+header{box-shadow:0 8px 28px rgba(9,29,66,.045)}
+.brand img{width:205px}
+.hero{padding:76px 0 72px;background:radial-gradient(ellipse at 78% 22%,#2859a5 0,transparent 40%),linear-gradient(125deg,#061735 0%,#102e63 62%,#123d79 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 55%,#ffffff08);pointer-events:none}
+.hero-grid{gap:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(42px,5.6vw,72px);letter-spacing:-.055em}
+.hero-copy{font-size:clamp(16px,1.4vw,19px)}
+.hero .btn-primary{background:linear-gradient(115deg,#315cf5,#477bff);box-shadow:0 12px 30px #2457f65c}
+.hero-photo-wrap{min-height:430px;border:1px solid #ffffff40;box-shadow:0 24px 70px #0003}
+.hero-photo{border-radius:25px}
+.photo-stat{right:-12px}
+.lb-products{padding:78px 0 70px;background:linear-gradient(180deg,#f4f7ff,#fff)}
+.lb-products-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}
+.lb-products-head h2{font-size:clamp(28px,3.5vw,42px);margin-top:12px;max-width:600px}
+.lb-products-head>p{max-width:370px;color:var(--muted);font-size:14px;margin:0 0 5px}
+.lb-product-rail{display:grid;grid-auto-columns:minmax(240px,1fr);grid-auto-flow:column;gap:17px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:8px 2px 20px;scrollbar-width:none}
+.lb-product-rail::-webkit-scrollbar{display:none}
+.lb-product-card{scroll-snap-align:start;min-width:0;padding:25px 24px 23px;border:1px solid #e4eaf5;border-radius:20px;background:#fff;box-shadow:0 12px 35px #10264d0a;transition:transform .3s,box-shadow .3s,border-color .3s}
+.lb-product-card:hover{transform:translateY(-6px);box-shadow:0 20px 45px #10264d17;border-color:#cbd8ff}
+.lb-product-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#edf2ff;color:#315cf5;font-size:23px;font-weight:900;margin-bottom:20px}
+.lb-product-tag{display:block;color:#315cf5;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.lb-product-card h3{margin:8px 0 10px;font-size:21px}
+.lb-product-card p{min-height:72px;color:#6b7890;font-size:13px;line-height:1.65;margin:0 0 18px}
+.lb-product-card a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#2857ee;font-size:13px;font-weight:800;border-top:1px solid #edf0f6;padding-top:15px}
+.lb-product-card a b{font-size:19px}
+.lb-rail-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;color:#8792a7;font-size:11px}
+.lb-rail-controls button{width:36px;height:36px;border-radius:50%;border:1px solid #dfe6f2;background:#fff;color:#17315e;font-size:18px;cursor:pointer}
+.proof{background:#fff}
+.proof-item{padding-top:7px;padding-bottom:7px}
+.section-head h2{letter-spacing:-.05em}
+.service,.step,.calc-card,.lead-sec form{box-shadow:0 14px 45px rgba(12,34,75,.055)}
+.service{border-color:#e7ecf5}
+.band{box-shadow:0 18px 50px #17315e0b}
+.lb-sticky-cta{display:none}
+@media(max-width:700px){
+ .hero{padding:55px 0 48px}
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:27px}
+ .hero h1{font-size:clamp(41px,10.8vw,56px)}
+ .hero-photo-wrap{min-height:285px;margin:0 7px 0 0}
+ .lb-products{padding:55px 0 48px}
+ .lb-products-head{display:block;margin-bottom:18px}
+ .lb-products-head>p{margin-top:12px}
+ .lb-product-rail{grid-auto-columns:minmax(78%,1fr);gap:12px;margin-right:-17px;padding-right:17px}
+ .lb-product-card{padding:21px}
+ .lb-product-card p{min-height:64px}
+ .lb-rail-controls{padding-right:14px}
+ .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lb-sticky-cta{position:fixed;display:grid;grid-template-columns:1fr 1fr;gap:8px;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;padding:8px;background:#071a3af2;border:1px solid #ffffff24;border-radius:17px;box-shadow:0 12px 38px #06142f55;backdrop-filter:blur(14px)}
+ .lb-sticky-cta a{display:flex;justify-content:center;align-items:center;min-height:43px;border-radius:11px;text-decoration:none;font-size:12px;font-weight:800}
+ .lb-sticky-cta a:first-child{background:#ffffff16;color:#fff;border:1px solid #ffffff35}
+ .lb-sticky-cta a:last-child{background:#315cf5;color:#fff}
+ body{padding-bottom:76px}
+ .wa{bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){.lb-product-card{transition:none}}
+\n
+/* Motion layer: purposeful, accessible motion inspired by the reference recording */
+@keyframes lbHeroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes lbGlow{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}
+@keyframes lbPulse{0%,100%{box-shadow:0 0 0 0 #315cf544}50%{box-shadow:0 0 0 9px #315cf500}}
+@keyframes lbMarquee{to{transform:translateX(-50%)}}
+.hero-photo-wrap{animation:lbHeroFloat 6s ease-in-out infinite}
+.hero-photo-wrap:before{content:"";position:absolute;z-index:1;inset:-12px;border-radius:32px;background:linear-gradient(135deg,#70e6f466,#477bff22);filter:blur(24px);animation:lbGlow 5s ease-in-out infinite;pointer-events:none}
+.hero-photo{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hero-photo-wrap:hover .hero-photo{transform:scale(1.045)}
+.hero .btn-primary{animation:lbPulse 3.2s ease-in-out infinite}
+.lb-product-card{animation:lbCardIn .7s both}
+.lb-product-card:nth-child(2){animation-delay:.12s}.lb-product-card:nth-child(3){animation-delay:.24s}.lb-product-card:nth-child(4){animation-delay:.36s}
+@keyframes lbCardIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.lb-product-rail{scroll-behavior:smooth}
+.lb-rail-controls button{transition:transform .2s,background .2s,color .2s}
+.lb-rail-controls button:hover{transform:translateY(-2px);background:#315cf5;color:#fff}
+.wa{animation:lbPulse 3s ease-in-out infinite}
+.lb-sticky-cta{animation:lbBarIn .5s ease-out both}
+@keyframes lbBarIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{will-change:opacity,transform}
+@media(prefers-reduced-motion:reduce){
+ .hero-photo-wrap,.hero .btn-primary,.lb-product-card,.wa,.lb-sticky-cta,.hero-photo-wrap:before{animation:none!important}
+ .hero-photo-wrap:hover .hero-photo{transform:none}
+}
+
+
+/* Final mobile viewport guard */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+body{position:relative}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 34px);max-width:560px;margin-left:auto;margin-right:auto}
+ .hero-grid,.calc-layout,.lead-layout,.faq-grid,.proof-grid,.service-grid,.steps-grid,.foot-grid{min-width:0;max-width:100%}
+ .hero-grid>*{min-width:0;max-width:100%}
+ .hero h1,.hero-copy{max-width:100%;overflow-wrap:anywhere}
+ .hero-photo-wrap{width:100%;max-width:100%;margin-left:0}
+ .photo-stat{max-width:calc(100% - 16px)}
+ .brand-window,.lb-product-rail{max-width:100%}
+ .lead-sec form,.lead-sec form .f2,.lead-sec form label{min-width:0;max-width:100%}
+ .lead-sec form input,.lead-sec form select{min-width:0;max-width:100%}
+}
+
 </style>
+<link rel="canonical" href="https://www.loansbharti.com/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoansBharti">
+<meta property="og:url" content="https://www.loansbharti.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85">
+<meta property="og:image:alt" content="LoansBharti loan enquiry and repayment planning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LoansBharti | Make your EMIs easier to manage">
+<meta name="twitter:description" content="Explore debt consolidation and personal loan enquiry options with LoansBharti. Share your details for a no-pressure callback.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.loansbharti.com/#organization","name":"LoansBharti","url":"https://www.loansbharti.com/","email":"care@loansbharti.com","telephone":"+91-95685-80025","address":{"@type":"PostalAddress","streetAddress":"A-011, RMG Ninex, Sector 37C","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122001","addressCountry":"IN"}},{"@type":"WebSite","@id":"https://www.loansbharti.com/#website","url":"https://www.loansbharti.com/","name":"LoansBharti","publisher":{"@id":"https://www.loansbharti.com/#organization"},"inLanguage":"en-IN"},{"@type":"WebPage","@id":"https://www.loansbharti.com/#webpage","url":"https://www.loansbharti.com/","name":"LoansBharti | Make your EMIs easier to manage","description":"Explore debt consolidation and personal loan enquiry options with LoansBharti. Share your details for a no-pressure callback.","isPartOf":{"@id":"https://www.loansbharti.com/#website"},"about":{"@id":"https://www.loansbharti.com/#organization"},"inLanguage":"en-IN"}]}</script>
 </head>
 <body><div class="topline"></div>
 <header><div class="wrap nav">
@@ -89,7 +205,7 @@ footer{background:#050f24;color:#fff;padding:55px 0 22px}.foot-grid{display:grid
 <div class="hero-foot"><span><b class="tick">✓</b> Free to enquire</span><span><b class="tick">✓</b> No advance fee</span><span><b class="tick">✓</b> No pressure to proceed</span></div></div>
 <div class="hero-photo-wrap" aria-label="People discussing financial plans"><img class="hero-photo" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85" alt="Professionals discussing financial plans at a desk" fetchpriority="high"><div class="photo-caption"><small>LoansBharti · Personal guidance</small><strong>Make your next money decision with clarity.</strong></div><div class="photo-stat"><b>₹ 0</b>No fee to enquire</div></div>
 </div></section>
-<div class="proof"><div class="wrap proof-grid"><div class="proof-item"><span class="proof-icon">₹</span><div><strong>No enquiry fee</strong><small>Start with a conversation</small></div></div><div class="proof-item"><span class="proof-icon">↗</span><div><strong>Choice stays yours</strong><small>No obligation to proceed</small></div></div><div class="proof-item"><span class="proof-icon">⌂</span><div><strong>Lender-led decisions</strong><small>Terms set by the lender</small></div></div><div class="proof-item"><span class="proof-icon">盾</span><div><strong>Privacy matters</strong><small>Details used for your enquiry</small></div></div></div></div>
+<section class="lb-products" aria-label="Explore financial enquiry options"><div class="wrap"><div class="lb-products-head"><div><span class="eyebrow">Explore your options</span><h2>One place to understand your next step.</h2></div><p>Start with the option that best matches your needs. Final eligibility and terms are decided by the lender.</p></div><div class="lb-product-rail" id="lbProductRail"><article class="lb-product-card"><span class="lb-product-icon">₹</span><span class="lb-product-tag">Repayment planning</span><h3>Loan consolidation</h3><p>Explore whether combining repayments into one facility may simplify monthly money management.</p><a href="#apply">Explore option <b>→</b></a></article><article class="lb-product-card"><span class="lb-product-icon">▤</span><span class="lb-product-tag">Credit commitments</span><h3>Credit card dues</h3><p>Understand possible ways to manage multiple card balances and repayment commitments.</p><a href="#apply">Explore option <b>→</b></a></article><article class="lb-product-card"><span class="lb-product-icon">＋</span><span class="lb-product-tag">Personal finance</span><h3>Personal loan enquiry</h3><p>Share your requirement and request information about potential lending options.</p><a href="#apply">Explore option <b>→</b></a></article><article class="lb-product-card"><span class="lb-product-icon">◷</span><span class="lb-product-tag">Plan with clarity</span><h3>EMI planning</h3><p>Review your income and current repayments with a simple illustrative calculator.</p><a href="#calculator">Use calculator <b>→</b></a></article></div><div class="lb-rail-controls"><button type="button" id="lbPrev" aria-label="Previous options">←</button><span>Swipe to explore</span><button type="button" id="lbNext" aria-label="Next options">→</button></div></div></section>\n<div class="proof"><div class="wrap proof-grid"><div class="proof-item"><span class="proof-icon">₹</span><div><strong>No enquiry fee</strong><small>Start with a conversation</small></div></div><div class="proof-item"><span class="proof-icon">↗</span><div><strong>Choice stays yours</strong><small>No obligation to proceed</small></div></div><div class="proof-item"><span class="proof-icon">⌂</span><div><strong>Lender-led decisions</strong><small>Terms set by the lender</small></div></div><div class="proof-item"><span class="proof-icon">盾</span><div><strong>Privacy matters</strong><small>Details used for your enquiry</small></div></div></div></div>
 <section class="brand-strip" aria-label="Banks and financial institutions in India"><div class="wrap"><div class="brand-strip-head"><strong>India's banking & financial landscape</strong><span>Brand names shown for identification only</span></div></div><div class="brand-window"><div class="brand-track"><span class="brand-chip">HDFC BANK</span><span class="brand-chip">ICICI BANK</span><span class="brand-chip">AXIS BANK</span><span class="brand-chip">KOTAK</span><span class="brand-chip">IDFC FIRST</span><span class="brand-chip">INDUSIND BANK</span><span class="brand-chip">FEDERAL BANK</span><span class="brand-chip">TATA CAPITAL</span><span class="brand-chip">BAJAJ FINSERV</span><span class="brand-chip">ADITYA BIRLA CAPITAL</span><span class="brand-chip">HDFC BANK</span><span class="brand-chip">ICICI BANK</span><span class="brand-chip">AXIS BANK</span><span class="brand-chip">KOTAK</span><span class="brand-chip">IDFC FIRST</span><span class="brand-chip">INDUSIND BANK</span><span class="brand-chip">FEDERAL BANK</span><span class="brand-chip">TATA CAPITAL</span><span class="brand-chip">BAJAJ FINSERV</span><span class="brand-chip">ADITYA BIRLA CAPITAL</span></div></div><p style="text-align:center;color:#8994a7;font-size:10px;margin:12px 15px 0">These are examples of financial brands operating in India. Their display does not imply a partnership, endorsement, or availability of products through LoansBharti.</p></section>
 <section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">How we can help</span><h2>Start with the money questions that matter.</h2><p>Understand your current commitments and explore relevant enquiry options—with clear information at every step.</p></div>
 <div class="service-grid"><article class="service"><div class="service-icon">⇄</div><h3>Debt consolidation</h3><p>Explore whether combining multiple repayments through a lender could suit your situation.</p></article><article class="service"><div class="service-icon">▤</div><h3>Credit card dues</h3><p>Talk through options when card balances and monthly payments feel difficult to manage.</p></article><article class="service"><div class="service-icon">＋</div><h3>Personal loan enquiry</h3><p>Share your requirements for a potential personal loan with a lending partner.</p></article><article class="service"><div class="service-icon">◷</div><h3>EMI planning</h3><p>Get a clearer picture of income versus repayments before making a decision.</p></article></div></div></section>
@@ -118,7 +234,7 @@ footer{background:#050f24;color:#fff;padding:55px 0 22px}.foot-grid{display:grid
 </form></div></section>
 </main>
 <footer><div class="wrap"><div class="foot-grid"><div class="foot-brand"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti"><p>Many loans. One EMI. Clear information to help you explore your options.</p><p>A-011, RMG Ninex, Sector 37C, Gurugram, Haryana 122001</p></div><div class="foot-col"><strong>Explore</strong><a href="/debt-consolidation">Debt consolidation</a><a href="/personal-loan">Personal loan</a><a href="/emi-calculator">EMI calculator</a><a href="/finance/">Finance hub</a><a href="/about">About us</a></div><div class="foot-col"><strong>Get in touch</strong><a href="mailto:care@loansbharti.com">care@loansbharti.com</a><a href="tel:+919568580025">+91 95685 80025</a><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener">Instagram</a><a href="/contact">Contact us</a></div><div class="foot-col"><strong>Information</strong><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms &amp; conditions</a><a href="/disclaimer.html">Disclaimer</a></div></div><div class="disclosure"><b>Important disclosure:</b> LoansBharti is an enquiry and lead-facilitation service, not a lender, bank or NBFC. We do not sanction or disburse loans. Banks and NBFCs independently assess enquiries and make all lending decisions, including eligibility, terms, fees and approval. Website information and the EMI calculator are for general information only and are not a loan offer, financial advice or a promise of an outcome. Never pay anyone claiming they can secure a loan decision on our behalf.</div><div class="copyright"><span>© <span id="year"></span> LoansBharti. All rights reserved.</span><span>Many loans. One EMI.</span></div></div></footer>
-<a class="wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%20Team%2C%20I%20would%20like%20to%20know%20about%20my%20loan%20options." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
+<div class="lb-sticky-cta"><a href="#calculator">EMI Calculator</a><a href="#apply">Apply Now →</a></div>\n<a class="wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%20Team%2C%20I%20would%20like%20to%20know%20about%20my%20loan%20options." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
 <script>
 (function(){
  const targets=document.querySelectorAll('.section,.proof,.brand-strip,.lead-sec,.band,.service,.step,.faq-list details,.calc-card');
@@ -167,4 +283,31 @@ $("f").addEventListener("submit",async function(e){
 });
 </script>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+ const rail=document.getElementById('lbProductRail');
+ const prev=document.getElementById('lbPrev'),next=document.getElementById('lbNext');
+ if(!rail)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=()=>Math.max(250,rail.clientWidth*.78);
+ const move=d=>rail.scrollBy({left:d*step(),behavior:reduced?'auto':'smooth'});
+ if(prev)prev.addEventListener('click',()=>move(-1));
+ if(next)next.addEventListener('click',()=>move(1));
+ let timer=null,paused=false;
+ const cards=()=>Array.from(rail.children);
+ function advance(){
+  if(paused||document.hidden||reduced)return;
+  const max=rail.scrollWidth-rail.clientWidth;
+  if(rail.scrollLeft>=max-8)rail.scrollTo({left:0,behavior:'smooth'});
+  else move(1);
+ }
+ function start(){if(!timer&&!reduced)timer=setInterval(advance,3600)}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ ['touchstart','pointerdown','mouseenter','focusin'].forEach(e=>rail.addEventListener(e,()=>{paused=true}));
+ ['touchend','pointerup','mouseleave','focusout'].forEach(e=>rail.addEventListener(e,()=>{paused=false}));
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ start();
+})();
+</script>
 </body></html>
