@@ -261,4 +261,32 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
  document.querySelectorAll("[data-help]").forEach(function(btn){btn.addEventListener("click",function(){var key=btn.getAttribute("data-help").replace("#hub-","");tabs.forEach(function(t){t.classList.toggle("active",t.dataset.hub===key)});document.querySelectorAll(".hub-panel").forEach(function(p){p.classList.toggle("active",p.id==="hub-"+key)});$("assistantBox").classList.remove("open");$("debt-hub").scrollIntoView({behavior:"smooth",block:"start"})})});
  totals();
 })();
+
+/* Defensive live EMI X-Ray binding: delegated so dynamically added rows work too. */
+(function(){
+ function recalcDebtSnapshot(){
+  var host=document.getElementById("debtRows");if(!host)return;
+  var totalEmi=0,totalOut=0,count=0,parts=[];
+  host.querySelectorAll(".debt-row").forEach(function(row){
+   var name=row.querySelector('input[aria-label="Obligation name"]');
+   var emi=row.querySelector(".debt-emi"),out=row.querySelector(".debt-out");
+   if(!name||!emi||!out)return;
+   var n=name.value.trim(),ev=emi.value.trim(),ov=out.value.trim();
+   if(!n&&!ev&&!ov)return;
+   count++;var e=Number(ev)||0,o=Number(ov)||0;
+   totalEmi+=Math.max(0,e);totalOut+=Math.max(0,o);
+   parts.push({name:n||"Loan / card",emi:Math.max(0,e)});
+  });
+  var fmt=function(v){return "₹"+Math.round(v).toLocaleString("en-IN")};
+  var a=document.getElementById("xrayEmi"),b=document.getElementById("xrayOut"),d=document.getElementById("xrayCount"),s=document.getElementById("simCurrent");
+  if(a)a.textContent=fmt(totalEmi);if(b)b.textContent=fmt(totalOut);if(d)d.textContent=String(count);if(s)s.textContent=fmt(totalEmi);
+  var bars=document.getElementById("xrayBars");
+  if(bars){bars.replaceChildren();parts.forEach(function(p){var item=document.createElement("div"),label=document.createElement("div"),nm=document.createElement("b"),val=document.createElement("span"),track=document.createElement("div"),fill=document.createElement("div");label.style.cssText="display:flex;justify-content:space-between;font-size:12px;color:#566680;margin-bottom:5px";nm.textContent=p.name;val.textContent=fmt(p.emi);label.append(nm,val);track.style.cssText="height:8px;background:#edf1f7;border-radius:9px;overflow:hidden";fill.style.cssText="height:100%;width:"+(totalEmi?100*p.emi/totalEmi:0)+"%;background:linear-gradient(90deg,#1456c2,#35a9e8);border-radius:9px";track.appendChild(fill);item.append(label,track);bars.appendChild(item)})}
+ }
+ document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest("#debtRows"))recalcDebtSnapshot()});
+ document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#debtRows"))recalcDebtSnapshot()});
+ document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#addDebt"))setTimeout(recalcDebtSnapshot,0);if(e.target.closest&&e.target.closest(".remove-debt"))setTimeout(recalcDebtSnapshot,0)});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",recalcDebtSnapshot);else recalcDebtSnapshot();
+ window.loansBhartiRefreshDebtSnapshot=recalcDebtSnapshot;
+})();
 </script></body></html>
