@@ -14,8 +14,8 @@ The repository's own production notes and `wrangler.jsonc` show that the live si
 5. Copy the Project URL and anon/public key from Project Settings > API.
 6. Add Worker secrets/vars in Cloudflare:
    - `SUPABASE_URL` (normal variable; project URL)
-   - `SUPABASE_ANON_KEY` (normal variable; public anon key)
-   - `SUPABASE_SERVICE_ROLE_KEY` (**secret**, never put in GitHub or browser code)
+   - `SUPABASE_PUBLISHABLE_KEY` (normal variable; public anon key)
+   - `SUPABASE_SECRET_KEY` (**secret**, never put in GitHub or browser code)
 
 ## Deploy
 The Cloudflare Worker must retain its existing static assets binding `ASSETS`. Add the three Supabase variables/secrets to the Worker environment, then deploy this branch only to a preview environment first. Do not switch production traffic until the lead form and CRM are tested end-to-end.
@@ -27,3 +27,12 @@ The Cloudflare Worker must retain its existing static assets binding `ASSETS`. A
 - The current public website form and its Google Apps Script destination are intentionally unchanged in this first foundation commit. Do not remove the existing form path until a real Supabase test lead is confirmed and the form is switched over.
 - Supabase project creation, staff invitations, secrets, and Cloudflare deployment require owner access in your dashboards. No credentials should be sent in chat.
 - The initial CRM migration intentionally denies direct browser table access; all privileged lead access is mediated by the Worker after JWT and staff-role checks.
+
+
+## Project connection values
+Project URL: `https://bmtmpvolfanpwblqeidt.supabase.co`
+Publishable key: supplied by the owner; set as the Cloudflare Worker variable `SUPABASE_PUBLISHABLE_KEY`.
+Do not add the secret key to this repository or send it in chat.
+
+## Google Sheets dual-save
+The public form remains on its existing Apps Script route until the Supabase insert and a separate Sheets append have both been tested. The production switch must use a durable retry/outbox approach so a Sheets outage cannot lose the primary CRM lead.
