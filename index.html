@@ -1,288 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LoansBharti | Many loans. One EMI.</title>
-<meta name="description" content="Check how much of your income goes to EMIs and enquire about debt consolidation options from banks and NBFCs. Free to enquire.">
-<meta property="og:title" content="LoansBharti | Many loans. One EMI.">
-<meta property="og:description" content="Free debt consolidation enquiry. See your EMI-to-income share in 10 seconds.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoansBharti | Make your EMIs easier to manage</title>
+<meta name="description" content="Explore debt consolidation and personal loan enquiry options with LoansBharti. Share your details for a no-pressure callback.">
+<meta name="theme-color" content="#08152f">
+<meta property="og:title" content="LoansBharti | Make your EMIs easier to manage">
+<meta property="og:description" content="One clear place to understand your loan options. Free to enquire.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0E1A3A;--blue:#2447D8;--blue-d:#1A34A8;--saffron:#F2A33A;--paper:#F6F7FB;--line:#E3E6F0;--mute:#5B6481;--ok:#1F7A4D;--warn:#B4600B;--r:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;padding-bottom:84px;overflow-x:hidden}
-h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.08;letter-spacing:-.02em}
-a{color:inherit}
-.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
-section{padding:clamp(48px,9vw,96px) 0}
-h2{font-size:clamp(28px,6.5vw,44px);font-weight:700;margin-bottom:14px}
-.lead{color:var(--mute);max-width:56ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
-.btn:active{transform:scale(.97)}
-.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:var(--blue-d)}
-.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
-.logo b{color:var(--saffron)}
-.logo svg{width:36px;height:36px}
-nav{display:none;gap:26px;font-weight:500;font-size:15px}
-nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
-header .btn{min-height:42px;padding:0 18px;font-size:14px}
-/* hero */
-.hero{background:linear-gradient(180deg,#EEF2FF 0,#fff 100%);padding-top:clamp(36px,7vw,80px)}
-.hero .wrap{display:grid;gap:40px}
-.tag{display:inline-block;font:600 13px Inter;color:var(--blue);background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:18px}
-h1{font-size:clamp(38px,10.5vw,68px);font-weight:800}
-h1 span{color:var(--blue)}
-.hero p.lead{margin:20px 0 28px;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.merge{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 16px;box-shadow:0 24px 60px -30px rgba(36,71,216,.35)}
-.chips{display:grid;gap:8px}
-.chip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:500;color:var(--mute);animation:in .6s both}
-.chip:nth-child(2){animation-delay:.12s}.chip:nth-child(3){animation-delay:.24s}.chip:nth-child(4){animation-delay:.36s}
-.arrow{font-size:26px;color:var(--saffron);animation:in .6s .5s both}
-.one{background:var(--blue);color:#fff;border-radius:18px;padding:22px 14px;text-align:center;animation:in .7s .7s both}
-.one small{display:block;opacity:.75;font-size:12px}
-.one b{font:800 clamp(24px,7vw,34px)/1.1 'Bricolage Grotesque',sans-serif}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-/* trust */
-.trust{padding:0;background:var(--ink);color:#fff}
-.trust ul{list-style:none;display:grid;gap:0}
-.trust li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:500;font-size:15px}
-.trust li:last-child{border:0}
-/* check */
-.check .box{display:grid;gap:22px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,40px);margin-top:28px}
-.field label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:10px}
-.field label output{color:var(--blue)}
-input[type=range]{width:100%;accent-color:var(--blue);height:32px}
-.res{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
-.pct{font:800 clamp(56px,16vw,88px)/1 'Bricolage Grotesque',sans-serif}
-.bar{position:relative;height:12px;background:var(--line);border-radius:99px;margin:18px 0 8px}
-.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--ok);transition:width .3s,background .3s}
-.bar u{position:absolute;left:30%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
-.res small{display:block;color:var(--mute);font-size:13px}
-#msg{margin:14px 0 18px;font-size:15px}
-/* steps */
-.steps{list-style:none;display:grid;gap:14px;margin-top:28px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px;border:1px solid var(--line);border-radius:var(--r)}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font:700 18px 'Bricolage Grotesque'}
-.steps h3{font-size:19px;margin-bottom:4px}.steps p{color:var(--mute);font-size:15px}
-/* help */
-.help{background:var(--paper)}
-.help dl{margin-top:28px;border-top:1px solid var(--ink)}
-.help div{display:grid;gap:4px;padding:20px 0;border-bottom:1px solid var(--line)}
-.help dt{font:700 22px 'Bricolage Grotesque'}.help dd{color:var(--mute);font-size:15px}
-/* faq */
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";font-size:22px;color:var(--blue);line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);margin-top:10px;font-size:15px}
-/* form */
-.lead-sec{background:var(--ink);color:#fff}
-.lead-sec .lead{color:#B9C1DE}
-form{display:grid;gap:18px;margin-top:26px;background:#fff;color:var(--ink);border:1px solid #e5eaf4;border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 18px 48px rgba(5,20,55,.12);text-align:left}
-form label{font-weight:650;font-size:14px;display:grid;gap:8px;text-align:left;min-width:0}
-form input:not([type=checkbox]),form select{font:16px Inter,sans-serif;min-height:54px;padding:0 15px;border:1.5px solid #dce2ed;border-radius:12px;background:#fff;color:var(--ink);width:100%;max-width:100%;display:block}
-form input:not([type=checkbox]):focus,form select:focus{border-color:var(--blue);outline:3px solid rgba(36,71,216,.10)}
-form input::placeholder{color:#8992a5}
-form .f2{display:grid;grid-template-columns:1fr;gap:18px;min-width:0}
-form .btn{width:100%;min-height:54px;font-weight:700}
-form .note{line-height:1.6}
-form #st{overflow-wrap:anywhere}
-@media(min-width:760px){form .f2{grid-template-columns:1fr 1fr;gap:16px}}
-.consent{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--mute)}
-.consent input{width:20px;min-height:20px;margin-top:3px;accent-color:var(--blue)}
-.note{background:#FFF6E5;border:1px solid #F3D9A6;border-radius:12px;padding:14px 16px;font-size:14px;color:#6B4A10}
-#st{font-weight:600;min-height:24px}
-/* blue multi-column footer */
-footer{background:#10264b;color:#fff;padding:42px 0 22px;font-size:13px}
-footer .wrap{display:grid;gap:22px}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:26px}
-.foot-brand img{width:190px;max-width:100%;background:#fff;border-radius:6px;padding:5px}
-.foot-brand p{color:#c1cee2;font-size:13px;margin:12px 0}
-.foot-col strong{display:block;color:#fff;margin-bottom:10px;font-size:14px}
-.foot-col a{display:block;color:#c1cee2;text-decoration:none;font-size:13px;margin:7px 0}
-.foot-col a:hover{color:#fff;text-decoration:underline}
-footer .legal-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
-footer .legal-links a{color:#d7e5ff;font-weight:600;text-decoration:none}
-footer .disclosure{border-top:1px solid #34496a;padding-top:18px;color:#aabbd4;font-size:11px;line-height:1.7}
-footer .copyright{border-top:1px solid #34496a;padding-top:14px;color:#aabbd4;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.foot-grid{grid-template-columns:1fr 1fr;gap:20px}.foot-brand{grid-column:1/-1}}
-/* three-line mobile menu */
-.menu-toggle{display:none;width:44px;height:42px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px;cursor:pointer}
-.menu-toggle span{display:block;height:2px;background:var(--ink);border-radius:3px;margin:4px 0}
-.mobile-menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 24px #10264b18;padding:12px 20px 18px}
-.mobile-menu.open{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-.mobile-menu a{padding:10px 4px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
-@media(max-width:759px){header .wrap{position:relative}header nav{display:none!important}header .wrap>.btn{display:none}.menu-toggle{display:block}}
-/* wa */
-.wa{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.wa svg{width:30px;height:30px;fill:#fff}
-@media(min-width:760px){
-nav{display:flex}
-.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
-.trust ul{grid-template-columns:repeat(4,1fr);gap:20px}.trust li{border:0}
-.check .box{grid-template-columns:1fr 1fr;align-items:center}
-.steps{grid-template-columns:repeat(3,1fr)}
-.steps li{grid-template-columns:1fr}
-.help dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-footer .wrap{grid-template-columns:2fr 1fr}
+:root{--navy:#08152f;--navy2:#10264d;--blue:#315cf5;--cyan:#63d8e8;--ink:#111d36;--muted:#68758e;--line:#e6ebf3;--soft:#f4f7fc;--white:#fff;--gold:#ffca73;--green:#16865d;--shadow:0 24px 70px rgba(8,21,47,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:400 16px/1.65 'DM Sans',sans-serif;background:#fff;-webkit-font-smoothing:antialiased}a{color:inherit}button,input,select{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#315cf5;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:'';width:22px;height:2px;background:var(--cyan)}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.12;margin:0}h1{font-size:clamp(42px,6.2vw,76px);font-weight:800}h2{font-size:clamp(31px,4.2vw,49px);font-weight:800}h3{font-size:20px;font-weight:800}.muted{color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 24px;border-radius:12px;text-decoration:none;font-weight:800;border:1px solid transparent;transition:.2s;cursor:pointer}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--blue);color:white;box-shadow:0 12px 26px #315cf538}.btn-primary:hover{background:#2449d5}.btn-light{background:white;color:var(--navy);border-color:#dce4f1}.btn-arrow{font-size:20px}.topline{height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--gold))}
+header{position:sticky;top:0;z-index:30;background:#ffffffed;backdrop-filter:blur(16px);border-bottom:1px solid #e9edf4}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand img{display:block;width:220px;max-width:48vw;height:auto;object-fit:contain}.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{text-decoration:none;font-size:13px;font-weight:700;color:#4e5a73}.navlinks a:hover{color:var(--blue)}.nav .btn{min-height:45px;padding:0 18px;font-size:13px}.menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;width:44px}.menu-toggle span{display:block;height:2px;background:var(--navy);margin:5px 0}.mobile-menu{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:12px 22px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.mobile-menu.open{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.mobile-menu a{padding:11px 2px;text-decoration:none;font-size:14px;font-weight:700;border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 30%,#1d3d79 0,transparent 38%),linear-gradient(120deg,#08152f 0%,#102957 58%,#0d1d3d 100%);color:white;padding:88px 0 82px}.hero:after{content:'';position:absolute;width:560px;height:560px;border:1px solid #ffffff12;border-radius:50%;right:-170px;top:-190px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05;pointer-events:none}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:64px}.hero .eyebrow{color:#9eeaf1}.hero h1{max-width:700px;margin:22px 0}.hero h1 em{font-style:normal;color:#8ce6ee}.hero-copy{font-size:18px;color:#c4cee0;max-width:590px;line-height:1.7}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero .btn-light{background:#ffffff12;color:white;border-color:#ffffff35}.hero-foot{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px;color:#c0cbe0;font-size:12px}.hero-foot span{display:flex;align-items:center;gap:8px}.tick{color:#82e1c0;font-weight:900}.visual{position:relative;min-height:390px;display:grid;place-items:center}.orbit{position:absolute;width:340px;height:340px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}.money-card{position:relative;width:min(100%,390px);padding:28px;border:1px solid #ffffff35;border-radius:24px;background:linear-gradient(145deg,#ffffff22,#ffffff0b);backdrop-filter:blur(18px);box-shadow:0 30px 90px #0005;transform:rotate(-2deg)}.money-top{display:flex;align-items:center;justify-content:space-between;color:#d6e0f1;font-size:12px;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:#71e0bb;box-shadow:0 0 0 5px #71e0bb20}.money-card h3{font-size:29px;color:#fff;margin:25px 0 5px}.money-card p{color:#c5d2e9;font-size:13px;margin:0}.mini-lines{display:grid;gap:10px;margin:24px 0}.mini-line{height:9px;background:#ffffff20;border-radius:9px;overflow:hidden}.mini-line i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#62d9e8,#8ca9ff)}.money-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:17px;border-top:1px solid #ffffff25;color:#c8d5e9;font-size:12px}.money-bottom strong{color:#fff;font-size:17px}.float-note{position:absolute;background:#fff;color:var(--navy);padding:13px 16px;border-radius:13px;box-shadow:var(--shadow);font-size:12px;font-weight:800}.float-note b{color:var(--green)}.note-a{left:-2px;bottom:42px}.note-b{right:-12px;top:40px}
+.proof{background:#fff;border-bottom:1px solid var(--line)}.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0}.proof-item{display:flex;align-items:center;gap:12px;padding:4px 20px;border-right:1px solid var(--line)}.proof-item:first-child{padding-left:0}.proof-item:last-child{border:0}.proof-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#edf2ff;color:var(--blue);font-weight:900;font-size:18px;flex:none}.proof-item strong{display:block;font-size:13px}.proof-item small{display:block;color:var(--muted);font-size:11px}
+.section{padding:92px 0}.section-head{max-width:700px;margin-bottom:38px}.section-head h2{margin:15px 0}.section-head p{color:var(--muted);font-size:17px;max-width:620px}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.service{padding:25px 22px;border:1px solid var(--line);border-radius:18px;background:white;transition:.2s}.service:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cbd7f7}.service-icon{width:48px;height:48px;display:grid;place-items:center;background:#edf2ff;color:var(--blue);border-radius:14px;font-size:21px;margin-bottom:24px}.service h3{margin-bottom:10px}.service p{font-size:14px;color:var(--muted);margin:0}
+.calc-section{background:var(--soft)}.calc-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}.calc-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow)}.range-row{margin:8px 0 26px}.range-label{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;margin-bottom:10px}.range-label output{color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue)}.result{background:var(--navy);color:#fff;border-radius:18px;padding:24px;margin-top:10px}.result small{color:#bdcbe1}.percent{font:800 54px/1 Manrope,sans-serif;margin:10px 0}.bar{height:9px;background:#ffffff28;border-radius:9px;overflow:hidden;margin:17px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#62d9e8,#8aa7ff);border-radius:9px}.result p{font-size:13px;color:#d2dcef;margin:0}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}.step{border:1px solid var(--line);border-radius:18px;padding:28px;counter-increment:step}.step:before{content:'0' counter(step);display:block;color:var(--blue);font:800 14px Manrope;margin-bottom:35px}.step h3{margin-bottom:10px}.step p{margin:0;color:var(--muted);font-size:14px}
+.band{background:linear-gradient(120deg,#edf3ff,#f7fbff);border:1px solid #dce7ff;border-radius:24px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px}.band h2{font-size:clamp(26px,3.3vw,38px);max-width:650px}.band p{color:var(--muted);margin:10px 0 0}
+.faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:60px}.faq-list details{border-bottom:1px solid var(--line);padding:18px 0}.faq-list summary{cursor:pointer;list-style:none;font-weight:800;display:flex;justify-content:space-between;gap:18px}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:'+';color:var(--blue);font-size:22px}.faq-list details[open] summary:after{content:'−'}.faq-list p{color:var(--muted);font-size:14px;margin:12px 0 0}
+.lead-sec{background:var(--navy);color:#fff;padding:88px 0}.lead-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:58px;align-items:start}.lead-sec .eyebrow{color:#8ce6ee}.lead-sec h2{margin:16px 0}.lead-sec .muted{color:#c0cbe0}.lead-points{display:grid;gap:15px;margin-top:30px}.lead-points div{display:flex;gap:12px;color:#d5deed;font-size:14px}.lead-points b{color:#8ce6ee}.lead-sec form{background:#fff;color:var(--ink);padding:30px;border-radius:22px;display:grid;gap:17px;box-shadow:0 30px 90px #0004;text-align:left}.lead-sec form label{display:grid;gap:7px;font-size:13px;font-weight:800;min-width:0}.lead-sec form input:not([type=checkbox]),.lead-sec form select{width:100%;max-width:100%;height:51px;border:1px solid #dce3ee;border-radius:10px;padding:0 13px;background:#fff;color:var(--ink);font-size:15px}.lead-sec form input:focus,.lead-sec form select:focus{outline:3px solid #315cf522;border-color:var(--blue)}.lead-sec form .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lead-sec form .note{background:#fff7e8;border:1px solid #f2dfb7;color:#72541b;padding:13px;border-radius:10px;font-size:12px;line-height:1.6}.consent{display:flex!important;align-items:flex-start;gap:10px;font-weight:500!important;color:#58657c}.consent input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--blue)}.consent a{color:var(--blue)}.lead-sec form .btn{width:100%;border:0}.lead-sec #st{min-height:24px;color:var(--green);font-size:13px;overflow-wrap:anywhere}
+footer{background:#050f24;color:#fff;padding:55px 0 22px}.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}.foot-brand img{width:190px;max-width:100%;background:#fff;border-radius:7px;padding:5px}.foot-brand p{font-size:13px;color:#aebbd0;max-width:280px}.foot-col strong{display:block;margin-bottom:14px;font-size:13px}.foot-col a{display:block;color:#aebbd0;text-decoration:none;font-size:13px;margin:9px 0}.foot-col a:hover{color:#fff}.disclosure{border-top:1px solid #263650;margin-top:35px;padding-top:20px;color:#9eacc2;font-size:11px;line-height:1.8}.copyright{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #263650;margin-top:18px;padding-top:17px;color:#8392aa;font-size:11px}.wa{position:fixed;right:18px;bottom:18px;width:55px;height:55px;border-radius:50%;background:#21c76a;display:grid;place-items:center;z-index:25;box-shadow:0 8px 25px #0003}.wa svg{width:28px;height:28px;fill:white}
+@media(max-width:900px){.navlinks{gap:13px}.navlinks a{font-size:12px}.service-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{gap:25px}.proof-item{padding:4px 10px}.calc-layout,.lead-layout{gap:30px}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.wrap{width:min(100% - 34px,560px)}.nav{height:68px}.brand img{width:190px}.navlinks,.nav>.btn{display:none}.menu-toggle{display:block}.mobile-menu{top:68px}.hero{padding:65px 0 58px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(43px,12vw,62px)}.hero-copy{font-size:16px}.visual{min-height:310px}.orbit{width:250px;height:250px}.money-card{width:min(88%,360px);padding:23px}.note-a{left:0;bottom:15px}.note-b{right:0;top:8px}.proof-grid{grid-template-columns:1fr 1fr;gap:18px;padding:20px 0}.proof-item{border:0;padding:0}.section{padding:66px 0}.service-grid{gap:12px}.service{padding:20px 16px}.service-icon{margin-bottom:17px}.calc-layout,.lead-layout,.faq-grid{grid-template-columns:1fr;gap:28px}.calc-card{padding:20px}.steps-grid{grid-template-columns:1fr}.step{padding:22px}.step:before{margin-bottom:20px}.band{display:block;padding:25px}.band .btn{margin-top:20px}.lead-sec{padding:65px 0}.lead-sec form{padding:21px}.lead-sec form .f2{grid-template-columns:1fr}.foot-grid{gap:25px 18px}.foot-brand{grid-column:1/-1}}
+@media(max-width:390px){.service-grid{grid-template-columns:1fr}.proof-item{gap:8px}.proof-item small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Premium editorial refinement: real photography, balanced composition, restrained motion */
+.hero{padding:82px 0 76px;background:radial-gradient(ellipse at 78% 28%,#254b91 0,transparent 36%),linear-gradient(115deg,#07142d 0%,#102b58 60%,#0a1b39 100%)}
+.hero-grid{grid-template-columns:1fr 1fr;gap:58px}
+.hero h1{max-width:620px;font-size:clamp(44px,5.8vw,70px);line-height:1.04}
+.hero-copy{max-width:550px}
+.hero-photo-wrap{position:relative;min-height:450px;border-radius:28px;overflow:visible}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 28px 85px #0005;filter:saturate(.88)}
+.hero-photo-wrap:after{content:"";position:absolute;inset:45% 0 0;border-radius:0 0 28px 28px;background:linear-gradient(transparent,#07142d99);pointer-events:none}
+.photo-caption{position:absolute;z-index:2;left:22px;right:22px;bottom:22px;color:#fff}
+.photo-caption small{display:block;color:#b8d5f8;font-size:11px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.photo-caption strong{display:block;font:800 25px/1.2 Manrope,sans-serif;margin-top:6px;max-width:330px}
+.photo-stat{position:absolute;z-index:3;right:-20px;top:32px;background:#fff;color:var(--navy);border-radius:15px;padding:15px 18px;box-shadow:0 16px 45px #0003;font-size:12px;font-weight:700}
+.photo-stat b{display:block;color:var(--blue);font:800 22px Manrope}
+.proof-grid{grid-template-columns:repeat(4,1fr)}
+.brand-strip{background:#fff;padding:27px 0 30px;border-bottom:1px solid var(--line);overflow:hidden}
+.brand-strip-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:17px}
+.brand-strip-head strong{font:800 12px Manrope;letter-spacing:.12em;text-transform:uppercase;color:#52617b}
+.brand-strip-head span{font-size:11px;color:#8994a7}
+.brand-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.brand-track{display:flex;align-items:center;gap:14px;width:max-content;animation:brand-drift 38s linear infinite}
+.brand-track:hover{animation-play-state:paused}
+.brand-chip{height:56px;min-width:150px;padding:0 23px;display:flex;align-items:center;justify-content:center;border:1px solid #e8edf5;border-radius:12px;background:#fff;color:#263653;font:800 15px Manrope;letter-spacing:-.03em;box-shadow:0 5px 16px #0c224008}
+.brand-chip:nth-child(3n){color:#315cf5}
+@keyframes brand-drift{to{transform:translateX(-50%)}}
+.service{border-radius:20px;box-shadow:0 8px 30px #0a214008}
+.service-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.service:hover .service-icon{transform:translateY(-4px) rotate(-7deg);background:#e1eaff}
+.section-head{max-width:760px}
+.section-head h2{max-width:690px}
+.step{transition:transform .35s,box-shadow .35s,border-color .35s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cbd7f7}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
+.reveal.is-visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+@media(max-width:700px){
+ .hero{padding:58px 0 52px}.hero-grid{grid-template-columns:1fr;gap:31px}
+ .hero h1{font-size:clamp(42px,11vw,58px)}
+ .hero-photo-wrap{min-height:320px;margin:0 8px 0 0}
+ .photo-stat{right:-8px;top:17px;padding:11px 13px}
+ .photo-caption{left:17px;bottom:17px}.photo-caption strong{font-size:21px}
+ .brand-strip{padding:22px 0}.brand-strip-head{display:block;padding:0 2px}.brand-strip-head span{display:block;margin-top:5px}
+ .brand-chip{height:48px;min-width:130px;font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:760px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.brand-track{animation:none}}
+
 </style>
 </head>
-<body>
-
-<header>
-<div class="wrap">
-<a class="logo" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." style="display:block;width:250px;max-width:min(68vw,250px);height:auto;object-fit:contain"></a>
-<nav><a href="/debt-consolidation">Debt Consolidation</a><a href="/personal-loan">Personal Loan</a><a href="/emi-calculator">EMI Calculator</a><a href="/finance/">Finance Hub</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
-<a class="btn p" href="/contact">Check eligibility</a>
+<body><div class="topline"></div>
+<header><div class="wrap nav">
+<a class="brand" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti"></a>
+<nav class="navlinks"><a href="/debt-consolidation">Debt consolidation</a><a href="/personal-loan">Personal loan</a><a href="/emi-calculator">EMI calculator</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<a class="btn btn-primary" href="#apply">Check my options <span class="btn-arrow">↗</span></a>
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="mobile-menu" id="mobileMenu"><a href="/">Home</a><a href="/debt-consolidation">Debt Consolidation</a><a href="/personal-loan">Personal Loan</a><a href="/emi-calculator">EMI Calculator</a><a href="/finance/">Finance Hub</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/disclaimer.html">Disclaimer</a></div>
-</div>
-</header>
-
-<main id="top">
-<section class="hero">
-<div class="wrap">
-<div>
-<span class="tag">Debt consolidation enquiry</span>
-<h1>Too many EMIs? <span>See where you stand.</span></h1>
-<p class="lead">Find out how much of your income goes to EMIs, then explore consolidation options from banks and NBFCs. Free to enquire.</p>
-<div class="cta"><a class="btn p" href="#check">Check my EMI load</a><a class="btn g" href="https://wa.me/919568580025?text=Hello%20LoansBharti%20Team%2C%0A%0AI%20visited%20your%20website%20and%20am%20interested%20in%20applying%20for%20a%20Loan%20Consolidation%20service.%20Please%20share%20the%20eligibility%20criteria%20and%20application%20process.%0A%0AThank%20you." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-</div>
-<div class="merge" aria-hidden="true">
-<div class="chips"><span class="chip">Credit card</span><span class="chip">Personal loan</span><span class="chip">Bike EMI</span><span class="chip">Phone EMI</span></div>
-<span class="arrow">→</span>
-<div class="one"><small>Explore</small><b>One<br>EMI</b></div>
-</div>
-</div>
-</section>
-
-<section class="trust" aria-label="Our promises">
-<div class="wrap"><ul>
-<li>Free to enquire</li>
-<li>We never ask for an advance fee</li>
-<li>Lenders make the final decision</li>
-<li>Your details stay private</li>
-</ul></div>
-</section>
-
-<section class="check" id="check">
-<div class="wrap">
-<h2>How much of your income goes to EMIs?</h2>
-<p class="lead">Move the sliders. Nothing is stored. The 30% line is a common budgeting reference, not a lender rule.</p>
-<div class="box">
-<div>
-<div class="field"><label for="inc">Monthly take-home income <output id="incO"></output></label><input id="inc" type="range" min="15000" max="300000" step="1000" value="60000"></div>
-<div class="field" style="margin-top:18px"><label for="emi">Total EMIs and card dues per month <output id="emiO"></output></label><input id="emi" type="range" min="0" max="200000" step="500" value="25000"></div>
-</div>
-<div class="res">
-<div class="pct" id="pct">42%</div>
-<small>of your income goes to repayments</small>
-<div class="bar"><i id="fill"></i><u></u></div>
-<small>Line marks the 30% reference</small>
-<p id="msg"></p>
-<a class="btn p" href="#apply" id="goForm">Talk about my options</a>
-</div>
-</div>
-</div>
-</section>
-
-<section id="how">
-<div class="wrap">
-<h2>Three steps. No pressure.</h2>
-<ol class="steps">
-<li><div><h3>Share your details</h3><p>Name, city, rough EMI and income. Takes about a minute.</p></div></li>
-<li><div><h3>We call you</h3><p>We understand your loans and explain which partner banks and NBFCs may fit.</p></div></li>
-<li><div><h3>You decide</h3><p>The lender reviews and decides. You choose whether to go ahead.</p></div></li>
-</ol>
-</div>
-</section>
-
-<section class="help">
-<div class="wrap">
-<h2>What we help with</h2>
-<dl>
-<div><dt>Debt consolidation</dt><dd>Explore combining several EMIs into one with a partner lender.</dd></div>
-<div><dt>Credit card dues</dt><dd>Understand options when card payments pile up.</dd></div>
-<div><dt>Personal loan enquiry</dt><dd>Get connected with lenders for a personal loan.</dd></div>
-<div><dt>EMI planning</dt><dd>See your repayment load clearly before you decide anything.</dd></div>
-</dl>
-</div>
-</section>
-
-<section id="faq">
-<div class="wrap">
-<h2>Questions people ask</h2>
-<details><summary>Is LoansBharti a lender?</summary><p>No. We are an enquiry and lead-facilitation service. Banks and NBFCs decide approval, rates and fees.</p></details>
-<details><summary>Does it cost anything to enquire?</summary><p>No. Enquiring is free, and we never ask you for an advance fee.</p></details>
-<details><summary>Will an enquiry affect my credit score?</summary><p>Our enquiry itself does not. A lender may check your credit report if you apply with them.</p></details>
-<details><summary>Is my data safe?</summary><p>We use your details only to contact you about your enquiry and share them with partner lenders you choose to explore.</p></details>
-<details><summary>How soon will someone call?</summary><p>We aim to call within one working day, usually sooner.</p></details>
-</div>
-</section>
-
-<section class="lead-sec" id="apply">
-<div class="wrap">
-<h2>Request a call back</h2>
-<p class="lead">Tell us a little. We will call you to talk through your options.</p>
+<div class="mobile-menu" id="mobileMenu"><a href="/">Home</a><a href="/debt-consolidation">Debt consolidation</a><a href="/personal-loan">Personal loan</a><a href="/emi-calculator">EMI calculator</a><a href="/finance/">Finance hub</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><span class="eyebrow">A clearer way to explore your loan options</span><h1>Bring your EMIs into <em>better focus.</em></h1><p class="hero-copy">Juggling multiple repayments? Understand your monthly EMI load and explore whether a consolidation option may make things simpler.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#apply">Get a free callback <span class="btn-arrow">→</span></a><a class="btn btn-light" href="#calculator">Explore EMI calculator</a></div>
+<div class="hero-foot"><span><b class="tick">✓</b> Free to enquire</span><span><b class="tick">✓</b> No advance fee</span><span><b class="tick">✓</b> No pressure to proceed</span></div></div>
+<div class="hero-photo-wrap" aria-label="People discussing financial plans"><img class="hero-photo" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85" alt="Professionals discussing financial plans at a desk" fetchpriority="high"><div class="photo-caption"><small>LoansBharti · Personal guidance</small><strong>Make your next money decision with clarity.</strong></div><div class="photo-stat"><b>₹ 0</b>No fee to enquire</div></div>
+</div></section>
+<div class="proof"><div class="wrap proof-grid"><div class="proof-item"><span class="proof-icon">₹</span><div><strong>No enquiry fee</strong><small>Start with a conversation</small></div></div><div class="proof-item"><span class="proof-icon">↗</span><div><strong>Choice stays yours</strong><small>No obligation to proceed</small></div></div><div class="proof-item"><span class="proof-icon">⌂</span><div><strong>Lender-led decisions</strong><small>Terms set by the lender</small></div></div><div class="proof-item"><span class="proof-icon">盾</span><div><strong>Privacy matters</strong><small>Details used for your enquiry</small></div></div></div></div>
+<section class="brand-strip" aria-label="Banks and financial institutions in India"><div class="wrap"><div class="brand-strip-head"><strong>India's banking & financial landscape</strong><span>Brand names shown for identification only</span></div></div><div class="brand-window"><div class="brand-track"><span class="brand-chip">HDFC BANK</span><span class="brand-chip">ICICI BANK</span><span class="brand-chip">AXIS BANK</span><span class="brand-chip">KOTAK</span><span class="brand-chip">IDFC FIRST</span><span class="brand-chip">INDUSIND BANK</span><span class="brand-chip">FEDERAL BANK</span><span class="brand-chip">TATA CAPITAL</span><span class="brand-chip">BAJAJ FINSERV</span><span class="brand-chip">ADITYA BIRLA CAPITAL</span><span class="brand-chip">HDFC BANK</span><span class="brand-chip">ICICI BANK</span><span class="brand-chip">AXIS BANK</span><span class="brand-chip">KOTAK</span><span class="brand-chip">IDFC FIRST</span><span class="brand-chip">INDUSIND BANK</span><span class="brand-chip">FEDERAL BANK</span><span class="brand-chip">TATA CAPITAL</span><span class="brand-chip">BAJAJ FINSERV</span><span class="brand-chip">ADITYA BIRLA CAPITAL</span></div></div><p style="text-align:center;color:#8994a7;font-size:10px;margin:12px 15px 0">These are examples of financial brands operating in India. Their display does not imply a partnership, endorsement, or availability of products through LoansBharti.</p></section>
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">How we can help</span><h2>Start with the money questions that matter.</h2><p>Understand your current commitments and explore relevant enquiry options—with clear information at every step.</p></div>
+<div class="service-grid"><article class="service"><div class="service-icon">⇄</div><h3>Debt consolidation</h3><p>Explore whether combining multiple repayments through a lender could suit your situation.</p></article><article class="service"><div class="service-icon">▤</div><h3>Credit card dues</h3><p>Talk through options when card balances and monthly payments feel difficult to manage.</p></article><article class="service"><div class="service-icon">＋</div><h3>Personal loan enquiry</h3><p>Share your requirements for a potential personal loan with a lending partner.</p></article><article class="service"><div class="service-icon">◷</div><h3>EMI planning</h3><p>Get a clearer picture of income versus repayments before making a decision.</p></article></div></div></section>
+<section class="section calc-section" id="calculator"><div class="wrap calc-layout"><div><span class="eyebrow">Quick EMI check</span><h2 style="margin:15px 0">Know your monthly repayment share.</h2><p class="muted">A simple budgeting view to help you understand how much of your take-home income goes towards EMIs and card dues.</p><p class="muted" style="font-size:12px;margin-top:18px">This calculator is illustrative only. The 30% marker is a general budgeting reference—not a lender eligibility rule.</p></div>
+<div class="calc-card"><div class="range-row"><div class="range-label"><label for="inc">Monthly take-home income</label><output id="incO"></output></div><input id="inc" type="range" min="15000" max="300000" step="1000" value="60000"></div><div class="range-row"><div class="range-label"><label for="emi">Monthly EMIs and card dues</label><output id="emiO"></output></div><input id="emi" type="range" min="0" max="200000" step="500" value="25000"></div><div class="result"><small>Share of income committed to repayments</small><div class="percent" id="pct">42%</div><div class="bar"><i id="fill" style="width:42%"></i></div><p id="msg">A quick estimate based on the numbers you entered.</p></div><a class="btn btn-primary" style="width:100%;margin-top:17px" href="#apply">Discuss my options →</a></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Simple process</span><h2>From first conversation to informed choice.</h2><p>No complicated promises. Just a straightforward enquiry process.</p></div><div class="steps-grid"><article class="step"><h3>Tell us about your situation</h3><p>Share your city, income range and current monthly repayment commitments.</p></article><article class="step"><h3>We understand your needs</h3><p>Our team contacts you to understand the enquiry and explain potential next steps.</p></article><article class="step"><h3>Review before you decide</h3><p>If relevant, a lender may assess your application and independently share its terms. The choice is yours.</p></article></div></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="band"><div><h2>Clarity first. Decisions on your terms.</h2><p>Have a question about your repayments? Start with a no-cost enquiry.</p></div><a class="btn btn-primary" href="#apply">Request a callback <span class="btn-arrow">→</span></a></div></div></section>
+<section class="section"><div class="wrap faq-grid"><div><span class="eyebrow">Good to know</span><h2 style="margin:15px 0">A few things worth knowing.</h2><p class="muted">Straight answers about LoansBharti and the enquiry process.</p></div><div class="faq-list">
+<details><summary>Is LoansBharti a bank or lender?</summary><p>No. LoansBharti is an enquiry and lead-facilitation service. We do not sanction or disburse loans. Banks and NBFCs independently decide eligibility, approval, interest rates, fees and loan terms.</p></details>
+<details><summary>Does it cost anything to enquire?</summary><p>No. Submitting an enquiry is free. LoansBharti does not ask you to pay an advance fee to submit an enquiry.</p></details>
+<details><summary>Will submitting this form affect my credit score?</summary><p>Submitting an enquiry with LoansBharti is not itself a credit application. A lender may make a credit bureau enquiry if you choose to apply with them.</p></details>
+<details><summary>How will my details be used?</summary><p>Your details are used to respond to your enquiry. Where relevant, they may be shared with lending partners for the purpose described in the consent you provide. Please read our Privacy Policy.</p></details>
+<details><summary>Does a callback guarantee loan approval?</summary><p>No. A callback or enquiry does not guarantee eligibility, approval, a particular rate or any loan offer. The lender makes the final decision.</p></details>
+</div></div></section>
+<section class="lead-sec" id="apply"><div class="wrap lead-layout"><div><span class="eyebrow">Let's start with a conversation</span><h2>Tell us what you’re looking to simplify.</h2><p class="muted">Share a few details and our team will contact you about your enquiry. It’s free, and there’s no obligation to proceed.</p><div class="lead-points"><div><b>✓</b><span>Usually takes about a minute to submit.</span></div><div><b>✓</b><span>Our team aims to call within one working day.</span></div><div><b>✓</b><span>Any lending decision remains with the lender.</span></div></div><p class="muted" style="font-size:12px;margin-top:30px">Prefer WhatsApp? <a href="https://wa.me/919568580025" style="color:#8ce6ee;font-weight:800">Message our team</a></p></div>
 <form id="f" novalidate>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-<div class="f2">
-<label>Full name<input name="name" autocomplete="name" required></label>
-<label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number" required></label>
-</div>
-<div class="f2">
-<label>City<input name="city" autocomplete="address-level2" required></label>
-<label>Company name<input name="company" type="text" autocomplete="organization" placeholder="Enter your company name" required></label>
-</div>
+<div class="f2"><label>Full name<input name="name" autocomplete="name" required></label><label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number" required></label></div>
+<div class="f2"><label>City<input name="city" autocomplete="address-level2" required></label><label>Company name<input name="company" type="text" autocomplete="organization" placeholder="Enter your company name" required></label></div>
 <label>Total monthly EMI (₹)<input name="emi" id="fEmi" type="number" inputmode="numeric" min="0" placeholder="e.g. 25,000" required></label>
 <label>Total outstanding loan amount (₹)<input name="outstanding" type="number" inputmode="numeric" min="0" placeholder="Total pending loan + card dues"></label>
-<label>Monthly income range
-<select name="income" required><option value="">Select</option><option>Below ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>Above ₹1,00,000</option></select></label>
-<p class="note"><b>Please note:</b> LoansBharti is an enquiry and lead-facilitation service, not a lender. Approval, interest rates and fees are decided by the lender.</p>
+<label>Monthly income range<select name="income" required><option value="">Select</option><option>Below ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>Above ₹1,00,000</option></select></label>
+<p class="note"><b>Important:</b> LoansBharti is an enquiry and lead-facilitation service, not a lender. Approval, interest rates and fees are decided by the lender.</p>
 <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted by LoansBharti and its partner lenders by call, SMS or WhatsApp about my enquiry, and I have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span></label>
-<button class="btn p" type="submit" id="sb">Request a call back</button>
-<p id="st" role="status"></p>
-</form>
-</div>
-</section>
+<button class="btn btn-primary" type="submit" id="sb">Request a call back <span class="btn-arrow">→</span></button><p id="st" role="status"></p>
+</form></div></section>
 </main>
-
-<footer>
-<div class="wrap">
-<div class="foot-grid">
-<div class="foot-brand">
-<img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" style="width:190px;max-width:100%;background:#fff;border-radius:6px;padding:5px">
-<p>Many loans. One EMI.<br>Enquiry and lead facilitation with clear information.</p>
-<p>A-011, RMG Ninex, Sector 37C, Gurugram</p>
-</div>
-<div class="foot-col"><strong>Explore</strong><a href="/debt-consolidation">Debt Consolidation</a><a href="/personal-loan">Personal Loan</a><a href="/emi-calculator">EMI Calculator</a><a href="/finance/">Finance Hub</a><a href="/about">About Us</a><a href="/contact">Contact Us</a></div>
-<div class="foot-col"><strong>Contact</strong><a href="mailto:care@loansbharti.com">care@loansbharti.com</a><a href="tel:+919568580025">+91 95685 80025</a><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener">Instagram @loans_bharti</a><a href="/contact">Send an enquiry</a></div>
-<div class="foot-col"><strong>Legal</strong><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a><a href="/disclaimer.html">Disclaimer</a><a href="mailto:care@loansbharti.com">Grievance contact</a></div>
-</div>
-<div class="disclosure"><strong>Important disclosure:</strong> LoansBharti is an enquiry and lead-facilitation service, not a lender, bank or NBFC. We do not sanction or disburse loans. Banks and NBFCs independently assess enquiries and make all lending decisions, including eligibility, terms, fees and approval. Website information and the EMI calculator are for general information only and are not a loan offer, financial advice or a promise of an outcome. Never pay anyone claiming they can secure a loan decision on our behalf.</div>
-<div class="copyright"><span>© <span id="year"></span> LoansBharti. All rights reserved.</span><span>Many loans. One EMI.</span></div>
-</div>
-</footer>
-
-<a class="wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%20Team%2C%0A%0AI%20visited%20your%20website%20and%20am%20interested%20in%20applying%20for%20a%20Loan%20Consolidation%20service.%20Please%20share%20the%20eligibility%20criteria%20and%20application%20process.%0A%0AThank%20you." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-1.900.9-2.200.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.500z"/></svg>
-</a>
-
+<footer><div class="wrap"><div class="foot-grid"><div class="foot-brand"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti"><p>Many loans. One EMI. Clear information to help you explore your options.</p><p>A-011, RMG Ninex, Sector 37C, Gurugram, Haryana 122001</p></div><div class="foot-col"><strong>Explore</strong><a href="/debt-consolidation">Debt consolidation</a><a href="/personal-loan">Personal loan</a><a href="/emi-calculator">EMI calculator</a><a href="/finance/">Finance hub</a><a href="/about">About us</a></div><div class="foot-col"><strong>Get in touch</strong><a href="mailto:care@loansbharti.com">care@loansbharti.com</a><a href="tel:+919568580025">+91 95685 80025</a><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener">Instagram</a><a href="/contact">Contact us</a></div><div class="foot-col"><strong>Information</strong><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms &amp; conditions</a><a href="/disclaimer.html">Disclaimer</a></div></div><div class="disclosure"><b>Important disclosure:</b> LoansBharti is an enquiry and lead-facilitation service, not a lender, bank or NBFC. We do not sanction or disburse loans. Banks and NBFCs independently assess enquiries and make all lending decisions, including eligibility, terms, fees and approval. Website information and the EMI calculator are for general information only and are not a loan offer, financial advice or a promise of an outcome. Never pay anyone claiming they can secure a loan decision on our behalf.</div><div class="copyright"><span>© <span id="year"></span> LoansBharti. All rights reserved.</span><span>Many loans. One EMI.</span></div></div></footer>
+<a class="wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%20Team%2C%20I%20would%20like%20to%20know%20about%20my%20loan%20options." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
+<script>
+(function(){
+ const targets=document.querySelectorAll('.section,.proof,.brand-strip,.lead-sec,.band,.service,.step,.faq-list details,.calc-card');
+ targets.forEach((el,i)=>{el.classList.add('reveal');if(i%4===1)el.classList.add('reveal-delay-1');if(i%4===2)el.classList.add('reveal-delay-2');if(i%4===3)el.classList.add('reveal-delay-3')});
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  targets.forEach(el=>io.observe(el));
+ }else{targets.forEach(el=>el.classList.add('is-visible'))}
+})();
+</script>
 <script>
 var $=function(i){return document.getElementById(i)};
 var leadForm=document.getElementById("f"),waButton=document.querySelector(".wa");
@@ -320,6 +166,5 @@ $("f").addEventListener("submit",async function(e){
  b.disabled=false;b.textContent="Request a call back";
 });
 </script>
-
-</body>
-</html>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
