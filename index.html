@@ -72,6 +72,21 @@ footer{background:#050f24;color:#fff;padding:55px 0 22px}.foot-grid{display:grid
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.brand-track{animation:none}}
 
+
+/* Mobile viewport guard: prevent any child from widening the page */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:0}
+img,svg,video,canvas{max-width:100%}
+.wrap{min-width:0}
+.hero-grid,.calc-layout,.lead-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero-grid>* ,.calc-layout>* ,.lead-layout>*{min-width:0}
+.hero-photo-wrap{width:100%;min-width:0}
+.photo-stat{right:0;max-width:calc(100% - 12px)}
+@media(max-width:760px){
+ .hero-grid,.calc-layout,.lead-layout,.faq-grid{grid-template-columns:minmax(0,1fr)}
+ .hero-photo-wrap{margin-right:8px}
+ .photo-stat{right:0}
+}
 </style>
 </head>
 <body><div class="topline"></div>
