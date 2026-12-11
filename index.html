@@ -348,4 +348,36 @@ $("f").addEventListener("submit",async function(e){
 })();
 </script>
 
+
+<script>
+(function(){
+  var form=document.getElementById("f");
+  var sticky=document.querySelector(".lb-sticky-cta");
+  var wa=document.querySelector(".wa");
+  if(!form)return;
+  function hideFloating(hide){
+    [sticky,wa].forEach(function(el){
+      if(!el)return;
+      el.style.opacity=hide?"0":"1";
+      el.style.visibility=hide?"hidden":"visible";
+      el.style.pointerEvents=hide?"none":"auto";
+      el.style.transform=hide?"translateY(12px)":"translateY(0)";
+    });
+  }
+  if("IntersectionObserver"in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){hideFloating(entry.isIntersecting);});
+    },{threshold:0.04});
+    observer.observe(form);
+  }
+  form.addEventListener("focusin",function(){hideFloating(true);});
+  form.addEventListener("focusout",function(){
+    setTimeout(function(){
+      var r=form.getBoundingClientRect();
+      hideFloating(r.top<window.innerHeight&&r.bottom>0);
+    },250);
+  });
+})();
+</script>
+
 </body></html>
