@@ -289,7 +289,7 @@ var leadForm=document.getElementById("f"),waButton=document.querySelector(".wa")
 if(leadForm&&waButton&&"IntersectionObserver"in window){var formObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){waButton.style.opacity=entry.isIntersecting?"0":"1";waButton.style.pointerEvents=entry.isIntersecting?"none":"auto"})},{threshold:.12});formObserver.observe(leadForm)}
 var menuToggle=$("menuToggle"),mobileMenu=$("mobileMenu");
 if(menuToggle&&mobileMenu){menuToggle.addEventListener("click",function(){var open=mobileMenu.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu")});mobileMenu.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mobileMenu.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open menu")})})}
-var SHEET_URL="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
+// Lead submissions go through the Cloudflare Worker; it writes Supabase first and queues Google Sheets delivery.
 var inr=function(n){return "₹"+Number(n).toLocaleString("en-IN")};
 function calc(){
  var inc=+$("inc").value,emi=Math.min(+$("emi").value,inc),p=Math.round(emi/inc*100);
@@ -309,13 +309,21 @@ $("f").addEventListener("submit",async function(e){
  if(!/^[6-9]\d{9}$/.test(ph)){st.style.color="#B3261E";st.textContent="Enter a valid 10-digit mobile number.";return}
  if(!d.get("consent")){st.style.color="#B3261E";st.textContent="Please tick the consent box to continue.";return}
  var b=$("sb");b.disabled=true;b.textContent="Sending…";
- var body=new URLSearchParams();d.forEach(function(v,k){body.append(k,v)});
- body.append("leadSource","Website");body.append("salary",d.get("income")||"");body.append("loan",d.get("emi")||"");body.append("page","loansbharti.com");body.append("time",new Date().toISOString());
+ var params=new URLSearchParams(window.location.search),payload={
+  name:(d.get("name")||"").trim(),phone:ph,city:(d.get("city")||"").trim(),company:(d.get("company")||"").trim(),
+  emi:d.get("emi"),outstanding:d.get("outstanding")||"",income:d.get("income")||"",consent:true,
+  consent_text:"I agree to be contacted by LoansBharti and its partner lenders by call, SMS or WhatsApp about my enquiry, and have read the Privacy Policy and Terms of Use.",
+  website:d.get("website")||"",source:"Website",landing_page:window.location.href,referrer:document.referrer||"",
+  utm_source:params.get("utm_source")||"",utm_medium:params.get("utm_medium")||"",utm_campaign:params.get("utm_campaign")||"",
+  utm_content:params.get("utm_content")||"",utm_term:params.get("utm_term")||""
+ };
  try{
-  if(SHEET_URL.indexOf("http")===0){await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:body})}
+  var response=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  var result=await response.json().catch(function(){return {}});
+  if(!response.ok||!result.ok)throw new Error(result.error||"Submission failed");
   st.style.color="#1F7A4D";st.innerHTML='<strong>Thank you!</strong><br>Your enquiry has been submitted. Our team will call you within one working day.';st.style.background="#EAF7EF";st.style.border="1px solid #B8E2C7";st.style.borderRadius="12px";st.style.padding="14px";st.scrollIntoView({behavior:"smooth",block:"center"});f.reset();$("fEmi").value=+$("emi").value;
  }catch(err){
-  st.style.color="#B3261E";st.innerHTML='Could not send. Please message us on <a href="https://wa.me/919568580025">WhatsApp</a>.';
+  st.style.color="#B3261E";st.textContent="We could not submit your enquiry right now. Please try again or contact us on WhatsApp.";
  }
  b.disabled=false;b.textContent="Request a call back";
 });
