@@ -289,4 +289,66 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",recalcDebtSnapshot);else recalcDebtSnapshot();
  window.loansBhartiRefreshDebtSnapshot=recalcDebtSnapshot;
 })();
+</script>
+<script>
+/* Independent fallback: runs even if an earlier page script throws. */
+(function(){
+ function updateLoansBhartiXray(){
+  var root=document.getElementById("debtRows");
+  if(!root)return;
+  var sumEmi=0,sumOutstanding=0,active=0,entries=[];
+  root.querySelectorAll(".debt-row").forEach(function(row){
+   var fields=row.querySelectorAll("input");
+   if(fields.length<3)return;
+   var name=(fields[0].value||"").trim();
+   var emiRaw=(fields[1].value||"").trim();
+   var outRaw=(fields[2].value||"").trim();
+   if(!name&&!emiRaw&&!outRaw)return;
+   active++;
+   var emi=Math.max(0,parseFloat(emiRaw)||0);
+   var outstanding=Math.max(0,parseFloat(outRaw)||0);
+   sumEmi+=emi;sumOutstanding+=outstanding;
+   entries.push({name:name||"Loan / card",emi:emi});
+  });
+  function money(v){return "₹"+Math.round(v).toLocaleString("en-IN");}
+  var emiEl=document.getElementById("xrayEmi");
+  var outEl=document.getElementById("xrayOut");
+  var countEl=document.getElementById("xrayCount");
+  var currentEl=document.getElementById("simCurrent");
+  if(emiEl)emiEl.textContent=money(sumEmi);
+  if(outEl)outEl.textContent=money(sumOutstanding);
+  if(countEl)countEl.textContent=String(active);
+  if(currentEl)currentEl.textContent=money(sumEmi);
+  var bars=document.getElementById("xrayBars");
+  if(bars){
+   bars.innerHTML="";
+   entries.forEach(function(entry){
+    var line=document.createElement("div");
+    var label=document.createElement("div");
+    var title=document.createElement("b");
+    var value=document.createElement("span");
+    var track=document.createElement("div");
+    var fill=document.createElement("div");
+    label.style.cssText="display:flex;justify-content:space-between;font-size:11px;color:#566680;margin-bottom:5px";
+    title.textContent=entry.name;value.textContent=money(entry.emi);label.appendChild(title);label.appendChild(value);
+    track.style.cssText="height:8px;background:#edf1f7;border-radius:9px;overflow:hidden";
+    fill.style.cssText="height:100%;width:"+(sumEmi?100*entry.emi/sumEmi:0)+"%;background:linear-gradient(90deg,#1456c2,#35a9e8);border-radius:9px";
+    track.appendChild(fill);line.appendChild(label);line.appendChild(track);bars.appendChild(line);
+   });
+  }
+  var rateEl=document.getElementById("simRate"),tenureEl=document.getElementById("simTenure"),feesEl=document.getElementById("simFees");
+  var rate=(parseFloat(rateEl&&rateEl.value)||0)/1200;
+  var months=Math.max(1,parseFloat(tenureEl&&tenureEl.value)||1);
+  var fees=Math.max(0,parseFloat(feesEl&&feesEl.value)||0);
+  var newEmi=rate?sumOutstanding*rate*Math.pow(1+rate,months)/(Math.pow(1+rate,months)-1):sumOutstanding/months;
+  var newEl=document.getElementById("simNew"),totalEl=document.getElementById("simTotal");
+  if(newEl)newEl.textContent=money(newEmi);
+  if(totalEl)totalEl.textContent=money(newEmi*months+fees);
+ }
+ document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest("#debtRows"))updateLoansBhartiXray();if(["simRate","simTenure","simFees"].indexOf(e.target.id)>=0)updateLoansBhartiXray();});
+ document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#debtRows"))updateLoansBhartiXray();});
+ document.addEventListener("click",function(e){if((e.target.closest&&e.target.closest("#addDebt"))||(e.target.closest&&e.target.closest(".remove-debt")))setTimeout(updateLoansBhartiXray,20);});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",updateLoansBhartiXray);else updateLoansBhartiXray();
+ window.updateLoansBhartiXray=updateLoansBhartiXray;
+})();
 </script></body></html>
