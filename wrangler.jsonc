@@ -13,6 +13,7 @@
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_l4EZgIPSsVF9EgKRjYGFvw_K3HkSXnK",
     "GOOGLE_SHEETS_WEBHOOK_URL": "https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec"
   },
+  // Preview uses the same Supabase project; SUPABASE_SECRET_KEY is set in Cloudflare Preview Base secrets.
   "previews": {
     "vars": {
       "SUPABASE_URL": "https://bmtmpvolfanpwblqeidt.supabase.co",
