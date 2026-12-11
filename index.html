@@ -127,9 +127,9 @@ footer{background:linear-gradient(135deg,#092b68,#124aa7);color:white;padding:30
     <div class="hub-card"><h3>Map your current EMIs</h3><p>Add each loan or card payment. Use approximate values if needed.</p>
      <div class="debt-row" style="font-size:9px;color:#718099;font-weight:800"><span>OBLIGATION</span><span>MONTHLY EMI ₹</span><span>OUTSTANDING ₹</span><span></span></div>
      <div id="debtRows">
-      <div class="debt-row"><input oninput="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" onchange="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" aria-label="Obligation name" value="Personal Loan 1"><input oninput="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" onchange="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" class="debt-emi" type="number" min="0" value="" placeholder="EMI" aria-label="Monthly EMI"><input oninput="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" onchange="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" class="debt-out" type="number" min="0" value="" placeholder="Outstanding" aria-label="Outstanding amount"><button type="button" aria-label="Remove row" class="remove-debt">×</button></div>
-      <div class="debt-row"><input aria-label="Obligation name" value="Personal Loan 2"><input class="debt-emi" type="number" min="0" value="" placeholder="EMI" aria-label="Monthly EMI"><input class="debt-out" type="number" min="0" value="" placeholder="Outstanding" aria-label="Outstanding amount"><button type="button" aria-label="Remove row" class="remove-debt">×</button></div>
-      <div class="debt-row"><input aria-label="Obligation name" value="Credit Card"><input class="debt-emi" type="number" min="0" value="" placeholder="EMI" aria-label="Monthly EMI"><input class="debt-out" type="number" min="0" value="" placeholder="Outstanding" aria-label="Outstanding amount"><button type="button" aria-label="Remove row" class="remove-debt">×</button></div>
+      <div class="debt-row"><input oninput="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" onchange="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" aria-label="Obligation name" placeholder="Loan / card"><input oninput="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" onchange="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" class="debt-emi" type="number" min="0" value="" placeholder="EMI" aria-label="Monthly EMI"><input oninput="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" onchange="if(window.updateLoansBhartiXray)window.updateLoansBhartiXray()" class="debt-out" type="number" min="0" value="" placeholder="Outstanding" aria-label="Outstanding amount"><button type="button" aria-label="Remove row" class="remove-debt">×</button></div>
+      
+      
      </div>
      <button class="hub-btn alt" id="addDebt" type="button">+ Add another EMI</button>
     </div>
@@ -235,7 +235,7 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
  function totals(){
   var emi=0,out=0,count=0,items=[];
   rows().forEach(function(row){var ins=row.getElementsByTagName("input"),name=ins[0].value.trim(),ev=ins[1].value,ov=ins[2].value;
-   if(!name&&!ev&&!ov)return;
+   if(!ev.trim()&&!ov.trim())return;
    count++;var e=Math.max(0,Number(ev)||0),o=Math.max(0,Number(ov)||0);emi+=e;out+=o;items.push({name:name||"Loan / card",emi:e});
   });
   $("xrayEmi").textContent=fmt(emi);$("xrayOut").textContent=fmt(out);$("xrayCount").textContent=count;$("simCurrent").textContent=fmt(emi);
@@ -272,7 +272,7 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
    var emi=row.querySelector(".debt-emi"),out=row.querySelector(".debt-out");
    if(!name||!emi||!out)return;
    var n=name.value.trim(),ev=emi.value.trim(),ov=out.value.trim();
-   if(!n&&!ev&&!ov)return;
+   if(!ev&&!ov)return;
    count++;var e=Number(ev)||0,o=Number(ov)||0;
    totalEmi+=Math.max(0,e);totalOut+=Math.max(0,o);
    parts.push({name:n||"Loan / card",emi:Math.max(0,e)});
@@ -303,7 +303,7 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
    var name=(fields[0].value||"").trim();
    var emiRaw=(fields[1].value||"").trim();
    var outRaw=(fields[2].value||"").trim();
-   if(!name&&!emiRaw&&!outRaw)return;
+   if(!emiRaw&&!outRaw)return;
    active++;
    var emi=Math.max(0,parseFloat(emiRaw)||0);
    var outstanding=Math.max(0,parseFloat(outRaw)||0);
