@@ -132,7 +132,33 @@ header{box-shadow:0 8px 28px rgba(9,29,66,.045)}
  .wa{bottom:90px}
 }
 @media(prefers-reduced-motion:reduce){.lb-product-card{transition:none}}
-\n</style>
+\n
+/* Motion layer: purposeful, accessible motion inspired by the reference recording */
+@keyframes lbHeroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes lbGlow{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}
+@keyframes lbPulse{0%,100%{box-shadow:0 0 0 0 #315cf544}50%{box-shadow:0 0 0 9px #315cf500}}
+@keyframes lbMarquee{to{transform:translateX(-50%)}}
+.hero-photo-wrap{animation:lbHeroFloat 6s ease-in-out infinite}
+.hero-photo-wrap:before{content:"";position:absolute;z-index:1;inset:-12px;border-radius:32px;background:linear-gradient(135deg,#70e6f466,#477bff22);filter:blur(24px);animation:lbGlow 5s ease-in-out infinite;pointer-events:none}
+.hero-photo{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hero-photo-wrap:hover .hero-photo{transform:scale(1.045)}
+.hero .btn-primary{animation:lbPulse 3.2s ease-in-out infinite}
+.lb-product-card{animation:lbCardIn .7s both}
+.lb-product-card:nth-child(2){animation-delay:.12s}.lb-product-card:nth-child(3){animation-delay:.24s}.lb-product-card:nth-child(4){animation-delay:.36s}
+@keyframes lbCardIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.lb-product-rail{scroll-behavior:smooth}
+.lb-rail-controls button{transition:transform .2s,background .2s,color .2s}
+.lb-rail-controls button:hover{transform:translateY(-2px);background:#315cf5;color:#fff}
+.wa{animation:lbPulse 3s ease-in-out infinite}
+.lb-sticky-cta{animation:lbBarIn .5s ease-out both}
+@keyframes lbBarIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{will-change:opacity,transform}
+@media(prefers-reduced-motion:reduce){
+ .hero-photo-wrap,.hero .btn-primary,.lb-product-card,.wa,.lb-sticky-cta,.hero-photo-wrap:before{animation:none!important}
+ .hero-photo-wrap:hover .hero-photo{transform:none}
+}
+
+</style>
 </head>
 <body><div class="topline"></div>
 <header><div class="wrap nav">
@@ -227,14 +253,31 @@ $("f").addEventListener("submit",async function(e){
 });
 </script>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
 <script>
 (function(){
  const rail=document.getElementById('lbProductRail');
  const prev=document.getElementById('lbPrev'),next=document.getElementById('lbNext');
- if(rail&&prev&&next){
-  const move=d=>rail.scrollBy({left:d* Math.max(250,rail.clientWidth*.78),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ if(!rail)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=()=>Math.max(250,rail.clientWidth*.78);
+ const move=d=>rail.scrollBy({left:d*step(),behavior:reduced?'auto':'smooth'});
+ if(prev)prev.addEventListener('click',()=>move(-1));
+ if(next)next.addEventListener('click',()=>move(1));
+ let timer=null,paused=false;
+ const cards=()=>Array.from(rail.children);
+ function advance(){
+  if(paused||document.hidden||reduced)return;
+  const max=rail.scrollWidth-rail.clientWidth;
+  if(rail.scrollLeft>=max-8)rail.scrollTo({left:0,behavior:'smooth'});
+  else move(1);
  }
+ function start(){if(!timer&&!reduced)timer=setInterval(advance,3600)}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ ['touchstart','pointerdown','mouseenter','focusin'].forEach(e=>rail.addEventListener(e,()=>{paused=true}));
+ ['touchend','pointerup','mouseleave','focusout'].forEach(e=>rail.addEventListener(e,()=>{paused=false}));
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ start();
 })();
 </script>
 </body></html>
