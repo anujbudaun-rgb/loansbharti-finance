@@ -1,27 +1,40 @@
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-
-    // Keep one canonical host so Google consolidates signals on www.
-    if (url.hostname === "loansbharti.com") {
-      url.hostname = "www.loansbharti.com";
-      return Response.redirect(url.toString(), 301);
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
+const clean=(v,max=180)=>String(v??"").trim().slice(0,max);
+const phoneOk=v=>/^[6-9]\d{9}$/.test(v);
+const statuses=new Set(["new","assigned","contacted","follow_up","qualified","not_eligible","converted","closed"]);
+async function sb(env,path,options={}){const secret=env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY;const r=await fetch(env.SUPABASE_URL.replace(/\/$/,"")+path,{...options,headers:{apikey:secret,"Content-Type":"application/json",...(options.headers||{})}});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch{d={message:t}}if(!r.ok)throw new Error(d?.message||d?.msg||"Supabase request failed");return d}
+async function staffFor(request,env){const token=(request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");const publishable=env.SUPABASE_PUBLISHABLE_KEY||env.SUPABASE_ANON_KEY;if(!token||!publishable)return null;const r=await fetch(env.SUPABASE_URL.replace(/\/$/,"")+"/auth/v1/user",{headers:{apikey:publishable,Authorization:"Bearer "+token}});if(!r.ok)return null;const user=await r.json();const rows=await sb(env,"/rest/v1/staff_profiles?user_id=eq."+encodeURIComponent(user.id)+"&select=user_id,full_name,role,active,permissions&limit=1");const s=rows?.[0];return s?.active?{...s,id:user.id}:null}
+async function deliverSheetRow(env,row){
+  if(!env.GOOGLE_SHEETS_WEBHOOK_URL)throw new Error("Google Sheets webhook is not configured.");
+  const body=new URLSearchParams();
+  for(const [k,v] of Object.entries(row.payload||{}))body.set(k,String(v??""));
+  const response=await fetch(env.GOOGLE_SHEETS_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body});
+  const result=await response.text();
+  if(!response.ok||/\b(error|failed|exception)\b/i.test(result))throw new Error("Google Sheets endpoint did not confirm delivery.");
+  await sb(env,"/rest/v1/lead_sheet_outbox?id=eq."+encodeURIComponent(row.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({delivered_at:new Date().toISOString(),last_error:null})});
+}
+async function processSheetOutbox(env,limit=20){
+  if(!env.SUPABASE_URL||!(env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY))return;
+  const now=new Date().toISOString();
+  const rows=await sb(env,"/rest/v1/lead_sheet_outbox?select=id,lead_id,payload,attempts&delivered_at=is.null&next_attempt_at=lte."+encodeURIComponent(now)+"&order=created_at.asc&limit="+limit);
+  for(const row of rows||[]){
+    try{await deliverSheetRow(env,row)}
+    catch(error){
+      const attempts=Number(row.attempts||0)+1;
+      const delay=Math.min(21600,30*Math.pow(2,Math.min(attempts,10)));
+      await sb(env,"/rest/v1/lead_sheet_outbox?id=eq."+encodeURIComponent(row.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({attempts,next_attempt_at:new Date(Date.now()+delay*1000).toISOString(),last_error:clean(error?.message||"Delivery failed",500)})});
     }
-
-    if (url.pathname === "/shopdetail" || url.pathname.startsWith("/shopdetail/")) {
-      return new Response(
-        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex, nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Page Permanently Removed | LoansBharti</title></head><body><main><h1>Page permanently removed</h1><p>This URL is no longer available.</p><a href=\"/\">Go to LoansBharti homepage</a></main></body></html>",
-        {
-          status: 410,
-          headers: {
-            "Content-Type": "text/html; charset=utf-8",
-            "X-Robots-Tag": "noindex, nofollow",
-            "Cache-Control": "public, max-age=3600"
-          }
-        }
-      );
-    }
-
-    return env.ASSETS.fetch(request);
   }
-};
+}
+async function api(request,env){const publishable=env.SUPABASE_PUBLISHABLE_KEY||env.SUPABASE_ANON_KEY;const secret=env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY;if(!env.SUPABASE_URL||!publishable||!secret)return json({error:"CRM backend is not configured. Complete Supabase and Cloudflare setup."},503);const u=new URL(request.url);
+if(request.method==="POST"&&u.pathname==="/api/leads"){let b;try{b=await request.json()}catch{return json({error:"Invalid request body."},400)}if(clean(b.website,120))return json({ok:true},201);const name=clean(b.full_name||b.name,100),phone=clean(b.phone,10),city=clean(b.city,100);if(name.length<2||!phoneOk(phone)||city.length<2||b.consent!==true)return json({error:"Please provide a valid name, mobile number, city and consent."},400);const lead={full_name:name,phone,city,company:clean(b.company,140)||null,monthly_emi:Number(b.monthly_emi??b.emi)||null,outstanding_amount:Number(b.outstanding_amount??b.outstanding)||null,income_range:clean(b.income_range??b.income,80)||null,product_interest:clean(b.product_interest||"Debt Consolidation",80),consent:true,consent_text:clean(b.consent_text,500)||"Customer consented on website.",source:clean(b.source||"Website",80),landing_page:clean(b.landing_page||u.origin+u.pathname,300),referrer:clean(b.referrer,300)||null,utm_source:clean(b.utm_source,120)||null,utm_medium:clean(b.utm_medium,120)||null,utm_campaign:clean(b.utm_campaign,160)||null,utm_content:clean(b.utm_content,160)||null,utm_term:clean(b.utm_term,160)||null};try{const saved=await sb(env,"/rest/v1/leads",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(lead)});const leadId=saved?.[0]?.id||null;if(leadId){try{const pending=await sb(env,"/rest/v1/lead_sheet_outbox?lead_id=eq."+encodeURIComponent(leadId)+"&select=id,lead_id,payload,attempts&limit=1");if(pending?.[0])await deliverSheetRow(env,pending[0])}catch(error){/* The database trigger has already persisted the outbox row; scheduled retry will deliver it. */}}return json({ok:true,lead_id:leadId,sheets_sync:"queued_or_sent"},201)}catch{return json({error:"We could not save your enquiry. Please try WhatsApp or call us."},502)}}
+if(request.method==="POST"&&u.pathname==="/api/auth/login"){let b;try{b=await request.json()}catch{return json({error:"Invalid request."},400)}const r=await fetch(env.SUPABASE_URL.replace(/\/$/,"")+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:publishable,"Content-Type":"application/json"},body:JSON.stringify({email:clean(b.email,254),password:String(b.password||"")})});const d=await r.json().catch(()=>({}));if(!r.ok)return json({error:"Email or password is incorrect."},401);const s=await staffFor(new Request(request.url,{headers:{Authorization:"Bearer "+d.access_token}}),env);if(!s)return json({error:"This account is not authorised for LoansBharti CRM."},403);return json({access_token:d.access_token,expires_in:d.expires_in,user:{name:s.full_name,role:s.role}})}
+if(u.pathname.startsWith("/api/admin/")){const s=await staffFor(request,env);if(!s)return json({error:"Please sign in with an authorised staff account."},401);
+if(request.method==="GET"&&u.pathname==="/api/admin/leads"){const filter=s.role==="agent"?"&assigned_to=eq."+encodeURIComponent(s.id):"";return json({leads:await sb(env,"/rest/v1/leads?select=*&order=created_at.desc&limit=500"+filter)})}
+// Admin-only invitation route; URL normalization regex is intentionally /\\/+$/.
+if(request.method==="POST"&&u.pathname==="/api/admin/users"){if(s.role!=="admin")return json({error:"Admin access required."},403);let b;try{b=await request.json()}catch{return json({error:"Invalid request."},400)}const email=clean(b.email,254).toLowerCase(),full_name=clean(b.full_name,100);if(!(email.includes("@")&&email.split("@")[1]?.includes(".")&&!/\s/.test(email))||full_name.length<2)return json({error:"Enter a valid email and full name."},400);try{const invited=await fetch(env.SUPABASE_URL.replace(/\/+$/,"")+"/auth/v1/invite",{method:"POST",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json"},body:JSON.stringify({email,data:{full_name}})});const user=await invited.json().catch(()=>({}));if(!invited.ok)return json({error:user.msg||user.message||user.error_description||"Could not send invitation. Check whether this email already has an account."},400);await sb(env,"/rest/v1/staff_profiles",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({user_id:user.id,full_name,role:"agent",active:true,permissions:{transfer_leads:b.permissions?.transfer_leads===true,update_status:b.permissions?.update_status===true,manage_team:b.permissions?.manage_team===true}})});return json({ok:true,message:"Invitation sent. The new agent can set a password from their email."},201)}catch(error){return json({error:clean(error.message||"Could not create team member.",300)},500)}}
+if(request.method==="GET"&&u.pathname==="/api/admin/agents"){if(s.role!=="admin")return json({error:"Admin access required."},403);return json({agents:await sb(env,"/rest/v1/staff_profiles?select=user_id,full_name,permissions&active=eq.true&role=eq.agent&order=full_name.asc")})}
+const agentMatch=u.pathname.match(/^\/api\/admin\/agents\/([0-9a-f-]{36})$/i);if(request.method==="PATCH"&&agentMatch){if(s.role!=="admin")return json({error:"Admin access required."},403);let b;try{b=await request.json()}catch{return json({error:"Invalid request."},400)}const permissions={transfer_leads:b.permissions?.transfer_leads===true,update_status:b.permissions?.update_status===true};const updated=await sb(env,"/rest/v1/staff_profiles?user_id=eq."+encodeURIComponent(agentMatch[1])+"&role=eq.agent",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({permissions})});return updated.length?json({agent:updated[0]}):json({error:"Agent not found."},404)}
+const m=u.pathname.match(/^\/api\/admin\/leads\/([0-9a-f-]{36})$/i);if(request.method==="PATCH"&&m){let b;try{b=await request.json()}catch{return json({error:"Invalid request."},400)}const p={};if(b.status!==undefined){if(s.role!=="admin"&&s.permissions?.update_status!==true)return json({error:"You do not have permission to update lead status."},403);if(!statuses.has(b.status))return json({error:"Invalid lead status."},400);p.status=b.status}if(b.next_follow_up_at!==undefined)p.next_follow_up_at=b.next_follow_up_at||null;if(b.notes!==undefined)p.notes=clean(b.notes,3000);if(b.assigned_to!==undefined){if(s.role!=="admin"&&s.permissions?.transfer_leads!==true)return json({error:"You do not have permission to transfer leads."},403);p.assigned_to=b.assigned_to||null;p.status=p.status||"assigned"}if(s.role==="agent"){const own=await sb(env,"/rest/v1/leads?id=eq."+m[1]+"&assigned_to=eq."+s.id+"&select=id");if(!own.length)return json({error:"Lead not found in your assigned queue."},404)}const updated=await sb(env,"/rest/v1/leads?id=eq."+m[1],{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(p)});return updated.length?json({lead:updated[0]}):json({error:"Lead not found."},404)}}
+return json({error:"Not found."},404)}
+export default {async scheduled(controller,env,ctx){ctx.waitUntil(processSheetOutbox(env,20))},async fetch(request,env){const u=new URL(request.url);if(u.pathname==="/api/health/config")return json({supabase_url:!!env.SUPABASE_URL,publishable_key:!!(env.SUPABASE_PUBLISHABLE_KEY||env.SUPABASE_ANON_KEY),secret_key:!!(env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY),sheets_webhook:!!env.GOOGLE_SHEETS_WEBHOOK_URL});if(u.hostname==="loansbharti.com"){u.hostname="www.loansbharti.com";return Response.redirect(u.toString(),301)}if(u.pathname==="/shopdetail"||u.pathname.startsWith("/shopdetail/"))return new Response("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>Page Permanently Removed | LoansBharti</title></head><body><main><h1>Page permanently removed</h1><p>This URL is no longer available.</p><a href=\"/\">Go to LoansBharti homepage</a></main></body></html>",{status:410,headers:{"Content-Type":"text/html; charset=utf-8","X-Robots-Tag":"noindex, nofollow","Cache-Control":"public, max-age=3600"}});if(u.pathname.startsWith("/api/"))return api(request,env);return env.ASSETS.fetch(request)}};
