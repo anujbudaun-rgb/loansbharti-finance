@@ -92,9 +92,10 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
       }
 
       const payload = new URLSearchParams();
-      payload.set('leadSource', 'Website');
-      ['name','phone','company','salary','city','loan','website'].forEach(function(key){
-        payload.set(key, String(data.get(key) || ''));
+      payload.set('leadSource', form.getAttribute('data-lead-source') || 'Website');
+      payload.set('pageUrl', window.location.href);
+      data.forEach(function(value, key){
+        if (key !== 'website') payload.append(key, String(value));
       });
 
       if (submit) {
