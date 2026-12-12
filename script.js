@@ -74,6 +74,13 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
       if (!form.reportValidity()) return;
 
       const data = new FormData(form);
+      // Carry calculator inputs into the calculator enquiry form.
+      if (form.getAttribute('data-lead-source') === 'EMI Calculator Page') {
+        [['amount','requestedAmount'],['rate','interestRate'],['months','tenureMonths']].forEach(function(pair){
+          const source = document.getElementById(pair[0]);
+          if (source && source.value) data.set(pair[1], source.value);
+        });
+      }
       if (String(data.get('website') || '').trim()) return;
       if (Date.now() - startedAt < 1500) {
         showStatus('Please wait a moment and try again.', false);
