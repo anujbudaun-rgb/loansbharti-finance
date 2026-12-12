@@ -1,13 +1,6 @@
 # Permanent redirects to the canonical, extensionless URLs.
 # Keep these before any future wildcard rules.
 
-/contact.html /contact 301
-/privacy-policy.html /privacy-policy 301
-/privacy-policy/ /privacy-policy 301
-/terms.html /terms 301
-/terms/ /terms 301
-/debt-consolidation-landing.html /debt-consolidation-landing 301
-/debt-consolidation-landing/ /debt-consolidation-landing 301
 /finance/news.html /finance/news 301
 /finance/news/ /finance/news 301
 /finance/what-is-dpd.html /finance/what-is-dpd 301
