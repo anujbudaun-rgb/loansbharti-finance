@@ -1,23 +1,25 @@
-# Permanent redirects to the canonical, extensionless URLs.
-# Keep these before any future wildcard rules.
-
-/index.html / 301
-/debt-consolidation.html /debt-consolidation 301
-/debt-consolidation/ /debt-consolidation 301
+# Canonical redirects first: old .html and trailing-slash URLs go to one clean URL.
+/index.html /
 /personal-loan.html /personal-loan 301
 /personal-loan/ /personal-loan 301
+/debt-consolidation.html /debt-consolidation 301
+/debt-consolidation/ /debt-consolidation 301
 /emi-calculator.html /emi-calculator 301
 /emi-calculator/ /emi-calculator 301
 /about.html /about 301
 /about/ /about 301
 /contact.html /contact 301
 /contact/ /contact 301
-/privacy-policy.html /privacy-policy 301
-/privacy-policy/ /privacy-policy 301
-/terms.html /terms 301
-/terms/ /terms 301
+/how-it-works.html /how-it-works 301
+/how-it-works/ /how-it-works 301
+/loan-against-property.html /loan-against-property 301
+/loan-against-property/ /loan-against-property 301
 /debt-consolidation-landing.html /debt-consolidation-landing 301
 /debt-consolidation-landing/ /debt-consolidation-landing 301
+/terms.html /terms 301
+/terms/ /terms 301
+/privacy-policy.html /privacy-policy 301
+/privacy-policy/ /privacy-policy 301
 /finance /finance/ 301
 /finance/index.html /finance/ 301
 /finance/news.html /finance/news 301
@@ -33,6 +35,31 @@
 /finance/idbi-bank-strike-november-2026.html /finance/idbi-bank-strike-november-2026 301
 /finance/idbi-bank-strike-november-2026/ /finance/idbi-bank-strike-november-2026 301
 
-/how-it-works.html /how-it-works 301
-/how-it-works/ /how-it-works 301
-\n/loan-against-property.html /loan-against-property 301\n/loan-against-property/ /loan-against-property 301\n
+# Explicit internal rewrites: serve the intended HTML file, never the homepage.
+/personal-loan /personal-loan.html 200
+/debt-consolidation /debt-consolidation.html 200
+/emi-calculator /emi-calculator.html 200
+/about /about.html 200
+/contact /contact.html 200
+/how-it-works /how-it-works.html 200
+/loan-against-property /loan-against-property.html 200
+/debt-consolidation-landing /debt-consolidation-landing.html 200
+/terms /terms.html 200
+/privacy-policy /privacy-policy.html 200
+/finance/ /finance/index.html 200
+/finance/news /finance/news.html 200
+/finance/what-is-dpd /finance/what-is-dpd.html 200
+/finance/how-emi-works /finance/how-emi-works.html 200
+/finance/what-is-cibil-score /finance/what-is-cibil-score.html 200
+/finance/credit-card-minimum-due /finance/credit-card-minimum-due.html 200
+/finance/idbi-bank-strike-november-2026 /finance/idbi-bank-strike-november-2026.html 200
+/blog/improve-cibil-score /blog/improve-cibil-score.html 200
+/blog/debt-consolidation-benefits /blog/debt-consolidation-benefits.html 200
+/blog/smart-emi-management /blog/smart-emi-management.html 200
+/loan-consolidation-guide /loan-consolidation-guide.html 200
+/improve-cibil-score /improve-cibil-score.html 200
+/emi-management-tips /emi-management-tips.html 200
+
+# Unknown paths must show a real 404, not silently return the homepage.
+/404.html /404.html 200
+/* /404.html 404
