@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElementById('menu'),links=document.getElementById('links');if(menu&&links){menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'✕':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));}const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();});
 // EMI calculator
-(function(){const amount=document.getElementById('calcAmount'),rate=document.getElementById('calcRate'),tenure=document.getElementById('calcTenure'),current=document.getElementById('currentEmi');if(!amount||!rate||!tenure)return;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');function calculate(){const P=Math.max(0,Number(amount.value)||0),r=(Number(rate.value)||0)/1200,n=Math.max(1,Number(tenure.value)||1);const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const total=emi*n,interest=total-P;document.getElementById('emiResult').textContent=money(emi);document.getElementById('interestResult').textContent=money(interest);document.getElementById('totalResult').textContent=money(total);const old=Number(current?.value)||0;document.getElementById('savingResult').textContent=old>0?(old-emi>=0?'Estimated monthly saving: ':'Estimated monthly increase: ')+money(Math.abs(old-emi)):'Enter your current combined monthly payments to compare';const totalDiff=(old*n)-total;document.getElementById('savingTotalResult').textContent=old>0?(totalDiff>=0?'Potential difference over '+n+' months (before fees): ':'Potential extra cost over '+n+' months (before fees): ')+money(Math.abs(totalDiff)):'Enter current payments to estimate the total difference';} [amount,rate,tenure,current].forEach(x=>x&&x.addEventListener('input',calculate));calculate();})();
+(function(){const amount=document.getElementById('calcAmount'),rate=document.getElementById('calcRate'),tenure=document.getElementById('calcTenure'),current=document.getElementById('currentEmi');if(!amount||!rate||!tenure)return;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');function calculate(){const P=Math.max(0,Number(amount.value)||0),r=(Number(rate.value)||0)/1200,n=Math.max(1,Number(tenure.value)||1);const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const total=emi*n,interest=total-P;document.getElementById('emiResult').textContent=money(emi);document.getElementById('interestResult').textContent=money(interest);document.getElementById('totalResult').textContent=money(total);const old=Number(current?.value)||0;document.getElementById('savingResult').textContent=old>0?(old-emi>=0?'Estimated monthly saving: ':'Estimated monthly increase: ')+money(Math.abs(old-emi)):'Enter your current combined monthly payments to compare';const totalDiff=(old*n)-total;document.getElementById('savingTotalResult').textContent=old>0?(totalDiff>=0?'Potential difference over '+n+' months (before fees): ':'Potential extra cost over '+n+' months (before fees): ')+money(Math.abs(totalDiff)):'Enter current payments to estimate the total difference';const currentBar=document.getElementById('currentBar'),newBar=document.getElementById('newBar');if(currentBar&&newBar){const max=Math.max(old,emi,1);currentBar.style.width=(old/max*100)+'%';newBar.style.width=(emi/max*100)+'%';document.getElementById('currentBarValue').textContent=old>0?money(old):'Not entered';document.getElementById('newBarValue').textContent=money(emi);document.getElementById('comparisonMessage').textContent=old>0?(emi<old?'Illustrative monthly payment is '+money(old-emi)+' lower before fees. Compare total repayment and charges too.':emi>old?'Illustrative monthly payment is '+money(emi-old)+' higher. Check whether the longer tenure is worth the extra total cost.':'Illustrative monthly payment is the same as your current payments.'):'Enter current combined payments to see the comparison.';}} [amount,rate,tenure,current].forEach(x=>x&&x.addEventListener('input',calculate));calculate();})();
 
 
 // LoansBharti shared enquiry confirmation (used by every page with #leadForm)
@@ -22,14 +22,14 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
         <div style="width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#e8f7ee;color:#16834a;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700;">✓</div>
         <div style="font-size:13px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:#2463b8;margin-bottom:10px;">LoansBharti</div>
         <h1 id="lbThankYouTitle" style="font-size:32px;line-height:1.2;color:#142b4e;margin:0 0 12px;">Thank You!</h1>
-        <p style="font-size:17px;line-height:1.6;color:#42536b;margin:0 0 24px;">Your enquiry has been received. Our team will review your details and contact you shortly.</p>
+        <p style="font-size:17px;line-height:1.6;color:#42536b;margin:0 0 24px;">Your browser sent the enquiry request, but this page cannot confirm that it reached our records. If you do not hear from us, contact LoansBharti directly on WhatsApp or phone: +91 95685 80025.</p>
         <div style="background:#f5f8fd;border-radius:16px;padding:20px;text-align:left;margin:0 0 24px;">
           <h2 style="font-size:17px;color:#18345b;margin:0 0 16px;">What happens next?</h2>
           <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:#40516a;font-size:14px;line-height:1.5;"><span style="background:#dceaff;color:#205db1;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-weight:700;">1</span><span>Our team reviews your enquiry.</span></div>
           <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:#40516a;font-size:14px;line-height:1.5;"><span style="background:#dceaff;color:#205db1;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-weight:700;">2</span><span>We contact you to understand your requirements.</span></div>
           <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;color:#40516a;font-size:14px;line-height:1.5;"><span style="background:#dceaff;color:#205db1;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-weight:700;">3</span><span>We explore suitable loan consolidation options based on your profile.</span></div>
         </div>
-        <a href="/" style="display:block;width:100%;box-sizing:border-box;background:#205bb5;color:#fff;text-decoration:none;padding:16px 20px;border-radius:12px;font-size:16px;font-weight:700;box-shadow:0 8px 18px rgba(32,91,181,.2);">Visit LoansBharti Website →</a>
+        <a href="https://wa.me/919568580025" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;background:#16834a;color:#fff;text-decoration:none;padding:16px 20px;border-radius:12px;font-size:16px;font-weight:700;">Contact LoansBharti on WhatsApp →</a>
         <p style="font-size:12px;line-height:1.5;color:#7b8798;margin:18px 0 0;">Your information is handled securely. Never share OTPs, PINs or banking passwords.</p>
         <div style="font-size:13px;color:#8490a1;margin-top:18px;">Many Loans. One EMI.</div>
       </div>`;
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
 
       const payload = new URLSearchParams();
       payload.set('leadSource', 'Website');
-      ['name','phone','company','salary','city','loan','website'].forEach(function(key){
+      ['name','phone','company','salary','city','loan','website','consent'].forEach(function(key){
         payload.set(key, String(data.get(key) || ''));
       });
 
@@ -138,5 +138,18 @@ document.addEventListener('DOMContentLoaded',()=>{
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('lb-in-view');observer.unobserve(entry.target);}});
   },{threshold:.12,rootMargin:'0px 0px -36px 0px'});
+  targets.forEach(el=>observer.observe(el));
+});
+
+
+// Accessible scroll-reveal motion for all LoansBharti pages.
+document.addEventListener('DOMContentLoaded',()=>{
+  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion||!('IntersectionObserver' in window)) return;
+  const targets=document.querySelectorAll('main section .wrap > :is(.heading,.cards,.content,.hero-grid,.tool-grid,.calculator,.apply-grid), main section .wrap > .cards > *, main section .wrap > .content > h2, main section .wrap > .content > p, main section .wrap > .content > ul, main section .wrap > .content > ol');
+  if(!targets.length) return;
+  document.body.classList.add('lb-motion-ready');
+  targets.forEach((el,i)=>{el.setAttribute('data-lb-reveal','');if(el.parentElement&&el.parentElement.classList.contains('cards'))el.setAttribute('data-lb-delay',String((i%4)+1));});
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('lb-in-view');observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:'0px 0px -36px 0px'});
   targets.forEach(el=>observer.observe(el));
 });
