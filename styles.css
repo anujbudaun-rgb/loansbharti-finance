@@ -53,3 +53,46 @@ body.lb-motion-ready [data-lb-reveal][data-lb-delay="3"]{transition-delay:.24s}
 
 /* Clear, accessible enquiry consent control */
 .consent-check{display:flex;align-items:flex-start;gap:10px;margin:14px 0 4px;font-size:12px;line-height:1.5;color:#58677e}.consent-check input{flex:0 0 auto;width:17px;height:17px;margin:2px 0 0;accent-color:#1557bd}.consent-check a{color:#1557bd;text-decoration:underline;text-underline-offset:2px}
+
+
+/* 2026 premium fintech refresh — shared service pages */
+:root{--blue:#1456c5;--navy:#08265f;--orange:#f4a126;--ink:#14213a;--muted:#65738a;--line:#e5ebf5;--bg:#f4f7fc}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+.top{background:#071f50;padding:8px 14px;font-size:11px;letter-spacing:.035em}
+header{box-shadow:0 5px 24px rgba(8,36,87,.06);border-bottom:1px solid #edf1f7}
+.nav{height:78px}.logo img{width:220px}
+.links a{position:relative;padding:9px 0}.links a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--orange);transition:right .22s}.links a:hover:after,.links a.active:after{right:0}
+.btn{border-radius:999px;padding:13px 23px;min-height:46px;box-shadow:0 8px 20px rgba(9,55,130,.12)}
+.btn.blue{background:linear-gradient(120deg,#0d48ae,#2879eb);color:#fff}
+section{padding:68px 0}
+.banner{position:relative;overflow:hidden;background:radial-gradient(ellipse at 88% 0%,rgba(49,127,238,.14),transparent 40%),linear-gradient(120deg,#f1f6ff,#fff 70%);padding:58px 0;border-bottom:1px solid #eaf0f8}
+.banner:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(21,87,189,.10);border-radius:50%;right:-120px;bottom:-245px;box-shadow:0 0 0 32px rgba(21,87,189,.035),0 0 0 68px rgba(21,87,189,.025);pointer-events:none}
+.banner h1{font:800 clamp(36px,5vw,54px)/1.08 Poppins,Inter,sans-serif;letter-spacing:-1.4px;color:#102b60;margin:12px 0}
+.banner p{font-size:16px;max-width:680px;line-height:1.7}
+.tag{letter-spacing:.13em}
+.heading h2,.apply-copy h2,.content h2{font-family:Poppins,Inter,sans-serif;letter-spacing:-.7px;color:#122b5b}
+.cards{gap:20px}
+.card{position:relative;border-radius:18px;padding:26px;border:1px solid #e7edf7;box-shadow:0 10px 30px rgba(13,48,105,.055);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#1557bd,#23b8d7,#f4a126);opacity:.0;transition:opacity .25s}
+.card:hover:before{opacity:1}
+.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#e8f1ff,#f5f8ff);font-size:23px}
+.step{border-radius:16px;padding:22px;border:1px solid #e5ebf5;box-shadow:0 8px 24px rgba(13,48,105,.045)}
+.num{width:36px;height:36px;background:linear-gradient(140deg,#e5efff,#f7faff);font-size:13px}
+.content{max-width:900px}.content h2{font-size:27px;margin-top:34px}.content p,.content li{font-size:15px;line-height:1.8}
+.apply{background:linear-gradient(180deg,#f3f7fd,#f8faff)}
+.apply-grid{gap:44px}.apply-copy h2{font-size:clamp(30px,4vw,44px)}
+.form{border:1px solid #e4ebf5;border-radius:20px;padding:28px;box-shadow:0 18px 48px rgba(8,39,91,.10)}
+.form h3{font:700 23px Poppins,Inter,sans-serif;color:#112d63}
+.field input,.field select,.field textarea{border-radius:10px;padding:13px 14px;border-color:#dce5f1;font:14px Inter,Arial,sans-serif}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#3979d6;outline:3px solid rgba(21,87,189,.10)}
+.form button{min-height:50px}
+.faq{padding:10px 0}.faq details{padding:19px 4px;border-bottom:1px solid #e6edf7}.faq summary{font-size:15px;color:#183565}.faq p{font-size:14px;line-height:1.75}
+.calculator{border-radius:20px;padding:28px;gap:26px;box-shadow:0 16px 42px rgba(10,45,105,.08)}
+.calc-result{border-radius:16px;background:linear-gradient(145deg,#edf4ff,#f8fbff);border:1px solid #dce8fb}
+.calc-result strong{font:800 36px Poppins,Inter,sans-serif}
+footer{background:linear-gradient(145deg,#071f50,#103f91 72%,#075f9e);padding:48px 0 22px}
+.foot{gap:30px}.foot img{border-radius:12px;padding:6px}.foot-links strong{font-size:14px;color:#fff}.foot p,.foot a{font-size:13px;line-height:1.8;color:#d1def2}.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}.legal{font-size:11px;line-height:1.75;border-color:#ffffff28;color:#c2d2ec}.copy{font-size:12px;color:#c2d2ec}
+.wa{width:54px;height:54px;right:18px;bottom:18px;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+@media(max-width:900px){.nav{height:70px}.links{gap:12px}.apply-grid{gap:26px}}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.nav{height:68px}.logo img{width:174px}.menu{border-radius:12px;width:44px;height:44px;font-size:22px}.links{top:67px;left:12px;right:12px;border-radius:15px;padding:10px 14px;box-shadow:0 18px 42px rgba(7,31,80,.16)}.links a{padding:13px 8px;font-size:14px}.banner{padding:40px 0}.banner h1{font-size:36px}.banner p{font-size:14px}.section,.section{padding:48px 0}section{padding:48px 0}.cards,.steps{grid-template-columns:1fr;gap:14px}.card{padding:22px;border-radius:16px}.apply-grid{gap:18px}.form{padding:20px;border-radius:17px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.calculator{padding:17px;border-radius:17px}.calc-fields{grid-template-columns:1fr}.calc-result{padding:19px}.foot{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}.foot>div:first-child{grid-column:1/-1}.foot img{width:160px}.foot-links{gap:8px}.foot p,.foot a{overflow-wrap:anywhere}.legal{margin-top:24px}.wa{right:14px;bottom:14px;width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
