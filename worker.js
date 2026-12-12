@@ -30,6 +30,7 @@ export default {
       "/about/": "/about",
       "/contact.html": "/contact",
       "/contact/": "/contact",
+      "/contact.html": "/contact",
       "/debt-consolidation.html": "/debt-consolidation",
       "/debt-consolidation/": "/debt-consolidation",
       "/personal-loan.html": "/personal-loan",
@@ -37,6 +38,12 @@ export default {
       "/emi-calculator.html": "/emi-calculator",
       "/emi-calculator/": "/emi-calculator",
       "/debt-management/": "/debt-management",
+      "/privacy-policy.html": "/privacy-policy",
+      "/privacy-policy/": "/privacy-policy",
+      "/terms.html": "/terms",
+      "/terms/": "/terms",
+      "/debt-consolidation-landing.html": "/debt-consolidation-landing",
+      "/debt-consolidation-landing/": "/debt-consolidation-landing",
       "/faq/": "/faq",
       "/finance": "/finance/"
     };
