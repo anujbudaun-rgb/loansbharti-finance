@@ -32,3 +32,9 @@
 /finance/credit-card-minimum-due/ /finance/credit-card-minimum-due 301
 /finance/idbi-bank-strike-november-2026.html /finance/idbi-bank-strike-november-2026 301
 /finance/idbi-bank-strike-november-2026/ /finance/idbi-bank-strike-november-2026 301
+
+# Serve new directory-based pages through canonical extensionless URLs.
+/debt-management /debt-management/index.html 200
+/debt-management/ /debt-management/index.html 200
+/faq /faq/index.html 200
+/faq/ /faq/index.html 200
