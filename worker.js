@@ -23,37 +23,46 @@ export default {
       );
     }
 
-    // Explicitly map public page URLs to their intended HTML files.
-    // This prevents a same-named folder/index.html from shadowing the
-    // maintained root-level page (for example /about -> /about/index.html).
+    // Canonicalise legacy .html and directory-index URLs before asset lookup.
+    const canonicalRedirects = {
+      "/index.html": "/",
+      "/about.html": "/about",
+      "/about/": "/about",
+      "/contact.html": "/contact",
+      "/contact/": "/contact",
+      "/debt-consolidation.html": "/debt-consolidation",
+      "/debt-consolidation/": "/debt-consolidation",
+      "/personal-loan.html": "/personal-loan",
+      "/personal-loan/": "/personal-loan",
+      "/emi-calculator.html": "/emi-calculator",
+      "/emi-calculator/": "/emi-calculator",
+      "/debt-management/": "/debt-management",
+      "/faq/": "/faq",
+      "/finance": "/finance/"
+    };
+    const canonicalPath = canonicalRedirects[url.pathname];
+    if (canonicalPath) {
+      url.pathname = canonicalPath;
+      return Response.redirect(url.toString(), 301);
+    }
+
+    // Serve the exact maintained page file for each public route.
+    // This avoids same-named folders shadowing root HTML pages.
     const pageFiles = {
       "/": "/index.html",
       "/about": "/about.html",
-      "/about/": "/about.html",
       "/contact": "/contact.html",
-      "/contact/": "/contact.html",
       "/debt-consolidation": "/debt-consolidation.html",
-      "/debt-consolidation/": "/debt-consolidation.html",
       "/personal-loan": "/personal-loan.html",
-      "/personal-loan/": "/personal-loan.html",
       "/emi-calculator": "/emi-calculator.html",
-      "/emi-calculator/": "/emi-calculator.html",
       "/debt-management": "/debt-management/index.html",
-      "/debt-management/": "/debt-management/index.html",
       "/faq": "/faq/index.html",
-      "/faq/": "/faq/index.html",
-      "/finance": "/finance/index.html",
       "/finance/": "/finance/index.html",
       "/privacy": "/privacy.html",
-      "/privacy/": "/privacy.html",
       "/privacy-policy": "/privacy-policy.html",
-      "/privacy-policy/": "/privacy-policy.html",
       "/terms": "/terms.html",
-      "/terms/": "/terms.html",
       "/disclaimer": "/disclaimer.html",
-      "/disclaimer/": "/disclaimer.html",
-      "/debt-consolidation-landing": "/debt-consolidation-landing.html",
-      "/debt-consolidation-landing/": "/debt-consolidation-landing.html"
+      "/debt-consolidation-landing": "/debt-consolidation-landing.html"
     };
 
     const target = pageFiles[url.pathname];
