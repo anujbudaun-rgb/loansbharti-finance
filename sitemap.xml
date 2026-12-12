@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.loansbharti.com/</loc></url>
-  <url><loc>https://www.loansbharti.com/debt-consolidation</loc></url>
   <url><loc>https://www.loansbharti.com/personal-loan</loc></url>
+  <url><loc>https://www.loansbharti.com/debt-consolidation</loc></url>
+  <url><loc>https://www.loansbharti.com/loan-against-property</loc></url>
   <url><loc>https://www.loansbharti.com/emi-calculator</loc></url>
+  <url><loc>https://www.loansbharti.com/how-it-works</loc></url>
   <url><loc>https://www.loansbharti.com/about</loc></url>
   <url><loc>https://www.loansbharti.com/contact</loc></url>
+  <url><loc>https://www.loansbharti.com/loan-consolidation-guide.html</loc></url>
+  <url><loc>https://www.loansbharti.com/improve-cibil-score.html</loc></url>
+  <url><loc>https://www.loansbharti.com/emi-management-tips.html</loc></url>
+  <url><loc>https://www.loansbharti.com/blog/improve-cibil-score.html</loc></url>
+  <url><loc>https://www.loansbharti.com/blog/debt-consolidation-benefits.html</loc></url>
+  <url><loc>https://www.loansbharti.com/blog/smart-emi-management.html</loc></url>
   <url><loc>https://www.loansbharti.com/finance/</loc></url>
   <url><loc>https://www.loansbharti.com/finance/news</loc></url>
   <url><loc>https://www.loansbharti.com/finance/what-is-dpd</loc></url>
@@ -16,17 +24,4 @@
   <url><loc>https://www.loansbharti.com/privacy.html</loc></url>
   <url><loc>https://www.loansbharti.com/terms.html</loc></url>
   <url><loc>https://www.loansbharti.com/disclaimer.html</loc></url>
-  <url><loc>https://www.loansbharti.com/blog/improve-cibil-score.html</loc></url>
-  <url><loc>https://www.loansbharti.com/blog/debt-consolidation-benefits.html</loc></url>
-  <url><loc>https://www.loansbharti.com/blog/smart-emi-management.html</loc></url>
-  <url><loc>https://www.loansbharti.com/personal-loan/</loc></url>
-  <url><loc>https://www.loansbharti.com/debt-consolidation/</loc></url>
-  <url><loc>https://www.loansbharti.com/debt-management/</loc></url>
-  <url><loc>https://www.loansbharti.com/emi-calculator/</loc></url>
-  <url><loc>https://www.loansbharti.com/about/</loc></url>
-  <url><loc>https://www.loansbharti.com/contact/</loc></url>
-  <url><loc>https://www.loansbharti.com/how-it-works</loc></url>
-  <url><loc>https://www.loansbharti.com/loan-consolidation-guide.html</loc></url>
-  <url><loc>https://www.loansbharti.com/improve-cibil-score.html</loc></url>
-  <url><loc>https://www.loansbharti.com/emi-management-tips.html</loc></url>
-  <url><loc>https://www.loansbharti.com/loan-against-property</loc></url>\n</urlset>
+</urlset>
