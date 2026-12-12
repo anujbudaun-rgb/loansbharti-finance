@@ -96,3 +96,76 @@ footer{background:linear-gradient(145deg,#071f50,#103f91 72%,#075f9e);padding:48
 @media(max-width:900px){.nav{height:70px}.links{gap:12px}.apply-grid{gap:26px}}
 @media(max-width:650px){.wrap{width:calc(100% - 32px)}.nav{height:68px}.logo img{width:174px}.menu{border-radius:12px;width:44px;height:44px;font-size:22px}.links{top:67px;left:12px;right:12px;border-radius:15px;padding:10px 14px;box-shadow:0 18px 42px rgba(7,31,80,.16)}.links a{padding:13px 8px;font-size:14px}.banner{padding:40px 0}.banner h1{font-size:36px}.banner p{font-size:14px}.section,.section{padding:48px 0}section{padding:48px 0}.cards,.steps{grid-template-columns:1fr;gap:14px}.card{padding:22px;border-radius:16px}.apply-grid{gap:18px}.form{padding:20px;border-radius:17px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.calculator{padding:17px;border-radius:17px}.calc-fields{grid-template-columns:1fr}.calc-result{padding:19px}.foot{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}.foot>div:first-child{grid-column:1/-1}.foot img{width:160px}.foot-links{gap:8px}.foot p,.foot a{overflow-wrap:anywhere}.legal{margin-top:24px}.wa{right:14px;bottom:14px;width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* LoansBharti visual refresh — premium responsive service pages */
+:root{--blue:#1558c9;--navy:#092c68;--orange:#f5a623;--ink:#13233e;--muted:#66758d;--line:#e5ebf4;--bg:#f5f8fd;--shadow:0 18px 48px rgba(13,48,105,.10)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.top{background:#082b67;font-size:11px;letter-spacing:.035em;padding:8px 12px}
+header{box-shadow:0 8px 26px rgba(10,39,86,.055);border-bottom:1px solid #edf1f7}
+.nav{min-height:78px}
+.logo img{width:225px}
+.links{gap:clamp(12px,1.7vw,23px);font-size:13px}
+.links a{position:relative;padding:8px 0}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--orange);transition:right .22s ease}
+.links a:hover:after,.links a.active:after{right:0}
+.btn{border-radius:12px;padding:13px 21px;min-height:48px;font-size:13px;letter-spacing:.01em}
+.btn.blue{background:linear-gradient(120deg,#1558c9,#2879ed);box-shadow:0 9px 22px rgba(21,88,201,.22)}
+.btn:not(.blue){background:#fff;border:1px solid #dce5f2;color:#17417f}
+.hero{position:relative;isolation:isolate;background-color:#edf4ff;border-radius:0 0 28px 28px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(245,249,255,.98) 0%,rgba(245,249,255,.93) 42%,rgba(245,249,255,.24) 100%)}
+.hero-copy{z-index:1}
+.hero h1,.banner h1{letter-spacing:-1.3px;font-weight:800}
+section{padding:64px 0}
+.heading{margin-bottom:34px}
+.heading small,.tag{letter-spacing:.12em}
+.heading h2{font-weight:800;letter-spacing:-1px}
+.cards{gap:20px}
+.card{border-radius:18px;padding:25px;border-color:#e7edf6;box-shadow:0 9px 30px rgba(18,54,108,.055)}
+.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#e8f1ff,#f5f8ff);font-size:23px}
+.card h3{font-size:18px;letter-spacing:-.25px}
+.step{border-radius:16px;padding:22px;border-color:#e6edf7;box-shadow:0 8px 24px rgba(18,54,108,.045)}
+.num{width:36px;height:36px;border-radius:12px}
+.banner{background:radial-gradient(circle at 88% 15%,rgba(62,142,255,.16),transparent 30%),linear-gradient(120deg,#eef5ff,#fff 65%);padding:54px 0}
+.banner h1{font-size:clamp(34px,4.3vw,50px)}
+.apply{background:linear-gradient(180deg,#f4f8ff,#f9fbff)}
+.apply-grid{gap:48px}
+.apply-copy h2{letter-spacing:-1px}
+.form{border:1px solid #e4ebf5;border-radius:20px;padding:28px;box-shadow:0 20px 55px rgba(13,48,105,.09)}
+.form h3{letter-spacing:-.5px}
+.field input,.field select,.field textarea{border-radius:10px;padding:13px 14px;border-color:#dce5f1;min-height:48px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#4b88e8;box-shadow:0 0 0 4px rgba(40,121,237,.10);outline:0}
+.form button{border-radius:12px;min-height:50px}
+.faq details{padding:18px 4px;border-color:#e7edf5}
+.faq summary{font-size:14px}
+footer{background:linear-gradient(135deg,#092c68 0%,#124a9d 58%,#0d397e 100%);padding:48px 0 22px}
+.foot{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:30px}
+.foot>div:first-child{max-width:260px}
+.foot>div:first-child img{width:178px;max-width:100%;padding:7px 9px;border-radius:10px}
+.foot>div:first-child p{font-size:13px;line-height:1.7;color:#d3e2f8}
+.foot-links{align-content:start;gap:11px}
+.foot-links strong{font-size:14px;color:#fff;margin-bottom:4px}
+.foot-links a,.foot-links p{font-size:13px;line-height:1.65;color:#d0def3}
+.foot-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.legal{border-top:1px solid rgba(255,255,255,.2);margin-top:30px;padding-top:20px;font-size:11px;line-height:1.75;color:#d0def3}
+.copy{font-size:11px;color:#d0def3;margin-top:18px}
+.wa{right:20px;bottom:20px;width:54px;height:54px;box-shadow:0 10px 28px rgba(0,0,0,.2);z-index:80}
+@media(max-width:900px){.foot{grid-template-columns:1fr 1fr;gap:28px}.foot>div:first-child{max-width:none}.apply-grid{gap:28px}}
+@media(max-width:650px){
+ .nav{height:68px;min-height:68px}.logo img{width:176px}
+ .hero{border-radius:0 0 22px 22px;background-position:58% center}
+ section{padding:46px 0}
+ .banner{padding:38px 0}
+ .banner h1{font-size:36px}
+ .cards,.steps{gap:13px}
+ .card{padding:21px;border-radius:16px}
+ .form{padding:20px;border-radius:17px}
+ .foot{grid-template-columns:1fr 1fr;gap:25px 18px}
+ .foot>div:first-child{grid-column:1/-1}
+ .foot>div:first-child img{width:160px}
+ .foot-links{gap:9px;min-width:0;overflow-wrap:anywhere}
+ .foot-links a,.foot-links p{font-size:12px}
+ .legal{margin-top:24px;padding-top:17px}
+ .wa{width:50px;height:50px;right:14px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){.links a:after{transition:none}}
