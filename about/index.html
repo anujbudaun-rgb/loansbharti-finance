@@ -32,7 +32,7 @@ section.content-section{padding:76px 0}.soft{background:var(--paper)}.section-he
 footer{background:#092f75;color:#d9e6fa;padding:38px 0 22px}.footgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}.footbrand img{width:230px;max-width:100%;background:#fff;border-radius:7px;padding:5px}.footgrid h3{font:700 15px Poppins;color:#fff;margin:0 0 12px}.footgrid p,.footgrid a{font-size:13px;color:#d9e6fa}.footlinks{display:grid;gap:8px}.footlinks a{text-decoration:none}.footlinks a:hover{text-decoration:underline}.legal{border-top:1px solid #ffffff35;margin-top:28px;padding-top:18px;font-size:11px;color:#c4d5ef}.copy{border-top:1px solid #ffffff25;margin-top:18px;padding-top:16px;font-size:12px;color:#c4d5ef}
 @media(max-width:850px){.nav{display:none;position:absolute;top:75px;left:0;right:0;background:#fff;padding:15px 22px 20px;box-shadow:var(--shadow);grid-template-columns:1fr 1fr}.nav.open{display:grid}.menu{display:block}.intro-card{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}.footbrand{grid-column:1/-1}}
 @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.head{min-height:68px}.nav{top:67px}.hero{padding:54px 0 78px}.hero p{font-size:15px}.intro-card{padding:22px;margin-top:-30px}.content-section{padding:55px 0!important}.story-grid,.cards,.steps,.values,.footgrid{grid-template-columns:1fr}.footbrand{grid-column:auto}.section-head{margin-bottom:25px}.card{padding:20px}}
-</style>
+ .lb-about-form{max-width:780px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}.lb-about-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lb-about-fields label{font-size:13px;font-weight:700}.lb-about-fields input,.lb-about-fields select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d9e2ef;border-radius:10px;font:inherit;min-height:45px}.lb-about-consent{display:flex;gap:9px;font-size:12px;color:var(--muted);margin:17px 0}.lb-about-form button{border:0;border-radius:30px;background:linear-gradient(110deg,#1455c5,#2384e8);color:#fff;padding:14px 23px;font-weight:800}.lb-about-fine{font-size:11px;color:var(--muted)}@media(max-width:560px){.lb-about-fields{grid-template-columns:1fr}}\n</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -88,6 +88,22 @@ footer{background:#092f75;color:#d9e6fa;padding:38px 0 22px}.footgrid{display:gr
 <p>Customers should continue paying existing loan and credit-card dues unless the relevant lender confirms otherwise in writing. Never share OTPs, UPI PINs, passwords or remote-access codes with anyone claiming to arrange a loan.</p>
 <p>For details, read our <a href="/disclaimer.html">Disclaimer</a>, <a href="/terms.html">Terms &amp; Conditions</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
 </div></div></section>
+<section class="content-section soft"><div class="wrap">
+<div class="section-head"><div class="kicker">Talk to LoansBharti</div><h2>Tell us what you need help with</h2><p>Share a few details and our team can respond to your enquiry.</p></div>
+<form class="lb-about-form" id="leadForm" data-lead-source="About Us Page" novalidate>
+<input type="hidden" name="loan" value="General Enquiry"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div class="lb-about-fields">
+<label>Full name *<input name="name" required minlength="2" autocomplete="name" placeholder="Your full name"></label>
+<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel" placeholder="10-digit mobile"></label>
+<label>Company name *<input name="company" required autocomplete="organization" placeholder="Your employer / company"></label>
+<label>Monthly salary (₹) *<input name="salary" type="number" min="1" required placeholder="Monthly salary"></label>
+<label>City *<input name="city" required autocomplete="address-level2" placeholder="Your city"></label>
+<label>What can we help with? *<select name="enquiryType" required><option value="">Select a topic</option><option>Debt Consolidation</option><option>Personal Loan</option><option>EMI / Repayment Planning</option><option>General Enquiry</option></select></label>
+</div>
+<label class="lb-about-consent"><input type="checkbox" name="consent" required><span>I agree that LoansBharti may contact me about this enquiry. I have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+<button type="submit">Submit Enquiry →</button><div class="status" id="formStatus" role="status" aria-live="polite"></div>
+<p class="lb-about-fine">LoansBharti is a loan facilitation and enquiry platform, not a lender. Approval and loan terms are decided by the relevant lender. Never share OTPs or passwords.</p>
+</form></div></section>
 <section class="cta"><div class="wrap"><h2>Have a loan-related question?</h2><p>Tell us what you are looking for. Our team can help you understand the enquiry process and the information you may need.</p><a class="btn primary" href="/contact/">Contact LoansBharti →</a></div></section>
 </main>
 <footer><div class="wrap">
@@ -102,4 +118,4 @@ footer{background:#092f75;color:#d9e6fa;padding:38px 0 22px}.footgrid{display:gr
 <script>
 (function(){const menu=document.getElementById('menu'),nav=document.getElementById('nav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));}const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();})();
 </script>
-</body></html>
+<script src="/script.js"></script></body></html>
