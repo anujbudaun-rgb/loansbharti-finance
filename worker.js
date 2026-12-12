@@ -62,7 +62,7 @@ export default {
       "/debt-consolidation": "/debt-consolidation.html",
       "/personal-loan": "/personal-loan.html",
       "/emi-calculator": "/emi-calculator.html",
-      "/debt-management": "/debt-management/index.html",
+      "/debt-management": "/debt-management.html",
       "/faq": "/faq/index.html",
       "/finance/": "/finance/index.html",
       "/privacy": "/privacy.html",
