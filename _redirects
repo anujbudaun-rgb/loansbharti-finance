@@ -1,5 +1,5 @@
-# Permanent redirects to the canonical, extensionless URLs.
-# Keep these before any future wildcard rules.
+# Finance article redirects only. Root page routing and canonical page URLs are handled by worker.js.
+# Do not add .html-to-extensionless redirects here: Worker asset fetches use those .html files.
 
 /finance/news.html /finance/news 301
 /finance/news/ /finance/news 301
