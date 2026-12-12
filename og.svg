@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">LoansBharti — Combine your EMIs into one</title><desc id="desc">Explore debt consolidation options. Subject to lender assessment and approval.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07183d"/><stop offset=".58" stop-color="#103c9c"/><stop offset="1" stop-color="#075fd2"/></linearGradient><linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1161d6"/><stop offset="1" stop-color="#16b8eb"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1080" cy="80" r="250" fill="#1688ff" opacity=".12"/><circle cx="1040" cy="550" r="340" fill="#0b8be9" opacity=".13"/>
+<path d="M0 565 C230 510 390 640 640 555 S990 430 1200 470 V630 H0Z" fill="#0a2b70" opacity=".7"/>
+<path d="M0 610 C260 530 430 620 700 535 S1020 430 1200 360" fill="none" stroke="url(#wave)" stroke-width="5" opacity=".9"/>
+<path d="M0 630 C280 565 440 645 735 555 S1030 455 1200 405" fill="none" stroke="#55d7ff" stroke-width="2" opacity=".75"/>
+<text x="78" y="165" font-family="Arial,Helvetica,sans-serif" font-size="86" font-weight="800" fill="#fff" letter-spacing="-4">Loans<tspan fill="#ff9200">Bharti</tspan></text>
+<path d="M80 190 Q330 150 590 190" fill="none" stroke="#ff9200" stroke-width="7" stroke-linecap="round"/>
+<rect x="80" y="250" width="9" height="190" rx="4" fill="#ff9200"/>
+<text x="122" y="330" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="800" fill="#fff" letter-spacing="-2">Combine your</text>
+<text x="122" y="405" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="800" fill="#fff" letter-spacing="-2">EMIs into one</text>
+<text x="80" y="485" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="600" fill="#9de8ff">Explore debt consolidation options</text>
+<text x="80" y="565" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#fff">Subject to lender assessment and approval</text>
+</svg>
