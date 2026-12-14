@@ -173,10 +173,20 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
 }
 .assistant-fab,.assistant-box,#continueWithLoansBharti{pointer-events:auto}
 .assistant-box.open{display:block}
+
+/* Homepage-only festive season treatment. Remove after the holiday campaign. */
+.lb-festive-top{position:absolute;z-index:2;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);overflow:hidden;pointer-events:none;color:#ffe7a0;font-size:clamp(15px,3vw,21px);text-shadow:0 2px 8px #001a48}
+.lb-festive-top:before{content:"";position:absolute;left:-2%;right:-2%;top:-21px;height:48px;border-bottom:3px solid #24734b;border-radius:0 0 50% 50%;box-shadow:0 4px 0 #1a593b;opacity:.95}
+.lb-festive-top span{position:relative;z-index:1;filter:drop-shadow(0 2px 3px #001a48)}
+.lb-festive-top span:nth-child(3n){color:#ff7777}.lb-festive-top span:nth-child(3n+1){color:#ffe19a}
+.lb-xmas-note{display:table;margin:8px auto 12px;padding:7px 15px;border:1px solid #f5d68b80;border-radius:30px;background:linear-gradient(100deg,#a91f32,#d13b42);color:#fff8e8;font:700 11px/1.3 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 5px 18px #001b4933}
+#lb-christmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none;opacity:.72}
+@media(max-width:650px){.lb-festive-top{height:30px;gap:9px}.lb-xmas-note{margin-top:8px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){#lb-christmas-snow{display:none}}
 </style></head><body>
 <header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI."></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu">☰</a><nav class="nav" id="mobile-navigation" aria-label="Main navigation"><a class="menu-close-link" href="#top">Close ×</a><a href="/">Home</a><a href="/personal-loan/">Personal Loan</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/debt-management/">Debt Management Hub</a><a href="/emi-calculator/">EMI Calculator</a><a href="/about/">About Us</a><a href="/faq/">FAQs</a><a href="/contact/">Contact</a><a href="/#apply">Apply Now</a></nav></div></header>
 <main id="top">
-<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow" style="color:#cde6ff">Many loans. One EMI.</span><h1>Get a clearer path to <span>loan consolidation</span></h1><p class="sub">Explore options to combine eligible personal loan EMIs and credit card dues into one repayment through partner banks and NBFCs. Any offer is subject to lender assessment.</p><div class="hero-actions"><a class="btn btn-white" href="#apply">Apply Now →</a><a class="btn btn-outline" href="#calculator">▦ EMI Calculator</a></div><div class="hero-points"><span>Free enquiry</span><span>Single EMI options</span><span>Credit profile review</span></div></div>
+<section class="hero"><div class="lb-festive-top" aria-hidden="true"><span>✦</span><span>●</span><span>✧</span><span>●</span><span>✦</span><span>●</span><span>✧</span></div><div class="wrap hero-grid"><div class="lb-xmas-note">🎄 Season’s Greetings · Many Loans. One EMI.</div><div><span class="eyebrow" style="color:#cde6ff">Many loans. One EMI.</span><h1>Get a clearer path to <span>loan consolidation</span></h1><p class="sub">Explore options to combine eligible personal loan EMIs and credit card dues into one repayment through partner banks and NBFCs. Any offer is subject to lender assessment.</p><div class="hero-actions"><a class="btn btn-white" href="#apply">Apply Now →</a><a class="btn btn-outline" href="#calculator">▦ EMI Calculator</a></div><div class="hero-points"><span>Free enquiry</span><span>Single EMI options</span><span>Credit profile review</span></div></div>
 <div class="carousel"><div class="product-slide active"><div class="slide-copy"><small>Bring repayments together</small><h3>Loan Consolidation</h3><strong>One EMI</strong><p>Explore combining eligible repayments through a partner lender.</p><a class="btn btn-white" href="#apply">Apply Now →</a></div><div class="consolidate-art" aria-label="Personal Loan, Card Bill, Other EMI and Other EMI rotating around Single EMI"><div class="orbit-track"><span class="orbit-tag t1">Personal Loan</span><span class="orbit-tag t2">Card Bill</span><span class="orbit-tag t3">Card Bill Loan</span></div><span class="center">SINGLE<br>EMI</span></div></div>
 <div class="product-slide"><div class="slide-copy"><small>Explore flexible options</small><h3>Personal Loan</h3><strong>From partner lenders</strong><p>Check options for eligible personal loan requirements.</p><a class="btn btn-white" href="/personal-loan/#leadForm">Apply Now →</a></div><div class="slide-art">💳</div></div>
 <div class="product-slide"><div class="slide-copy"><small>Manage repayments</small><h3>Credit Card Dues</h3><strong>Explore repayment options</strong><p>Understand routes to manage eligible card balances.</p><a class="btn btn-white" href="#apply">Apply Now →</a></div><div class="slide-art">💳</div></div>
@@ -445,4 +455,19 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",updateLoansBhartiXray);else updateLoansBhartiXray();
  window.updateLoansBhartiXray=updateLoansBhartiXray;
 })();
-</script></body></html>
+</script>
+<script>
+/* Lightweight homepage-only snowfall. Respects reduced motion and never blocks interaction. */
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var canvas=document.createElement('canvas');canvas.id='lb-christmas-snow';canvas.setAttribute('aria-hidden','true');
+  document.body.appendChild(canvas);
+  var ctx=canvas.getContext('2d');if(!ctx){canvas.remove();return;}
+  var flakes=[],width=0,height=0,dpr=1,raf=0,paused=false;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);var count=width<650?28:58;while(flakes.length<count)flakes.push(makeFlake(true));if(flakes.length>count)flakes.length=count;}
+  function makeFlake(randomY){return{x:Math.random()*width,y:randomY?Math.random()*height:-8,r:Math.random()*2.1+.7,s:Math.random()*.75+.35,drift:(Math.random()-.5)*.55,phase:Math.random()*Math.PI*2,alpha:Math.random()*.45+.3}}
+  function draw(){if(paused)return;ctx.clearRect(0,0,width,height);for(var i=0;i<flakes.length;i++){var f=flakes[i];f.phase+=.012;f.y+=f.s;f.x+=f.drift+Math.sin(f.phase)*.22;if(f.y>height+8){flakes[i]=makeFlake(false);continue}if(f.x<-8)f.x=width+8;if(f.x>width+8)f.x=-8;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+f.alpha+')';ctx.fill()}raf=requestAnimationFrame(draw)}
+  resize();draw();window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',function(){if(document.hidden){paused=true;cancelAnimationFrame(raf)}else if(paused){paused=false;draw()}});
+})();
+</script>
+</body></html>
