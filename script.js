@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
       <div style="width:100%;max-width:520px;background:#fff;border:1px solid #e5eaf3;border-radius:24px;padding:32px 24px;box-shadow:0 20px 60px rgba(20,55,110,.12);text-align:center;box-sizing:border-box;">
         <div style="width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#e8f7ee;color:#16834a;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700;">✓</div>
         <div style="font-size:13px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:#2463b8;margin-bottom:10px;">LoansBharti</div>
-        <h1 id="lbThankYouTitle" style="font-size:32px;line-height:1.2;color:#142b4e;margin:0 0 12px;">Thank You!</h1>
-        <p style="font-size:17px;line-height:1.6;color:#42536b;margin:0 0 24px;">Your enquiry has been received. Our team will review your details and contact you shortly.</p>
+        <h1 id="lbThankYouTitle" style="font-size:32px;line-height:1.2;color:#142b4e;margin:0 0 12px;">Thank you for your enquiry</h1>
+        <p style="font-size:17px;line-height:1.6;color:#42536b;margin:0 0 24px;">Your browser has sent the enquiry request, but this page cannot confirm that it reached our team. If you do not hear from us by the next working day, please contact us on WhatsApp or call +91 95685 80025.</p>
         <div style="background:#f5f8fd;border-radius:16px;padding:20px;text-align:left;margin:0 0 24px;">
           <h2 style="font-size:17px;color:#18345b;margin:0 0 16px;">What happens next?</h2>
           <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:#40516a;font-size:14px;line-height:1.5;"><span style="background:#dceaff;color:#205db1;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-weight:700;">1</span><span>Our team reviews your enquiry.</span></div>
