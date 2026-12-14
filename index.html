@@ -174,8 +174,11 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
 .assistant-fab,.assistant-box,#continueWithLoansBharti{pointer-events:auto}
 .assistant-box.open{display:block}
 
-/* Homepage-only festive season treatment. Remove after the holiday campaign. */
-.lb-festive-top{position:absolute;z-index:2;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);overflow:hidden;pointer-events:none;color:#ffe7a0;font-size:clamp(15px,3vw,21px);text-shadow:0 2px 8px #001a48}
+/* Homepage-only festive season treatment. Active through 25 Dec 2026 (India time). */
+.lb-festive-top,.lb-xmas-note{display:none}
+html.lb-festive-active .lb-festive-top{display:flex}
+html.lb-festive-active .lb-xmas-note{display:table}
+.lb-festive-top{position:absolute;z-index:2;top:0;left:0;right:0;height:38px;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);overflow:hidden;pointer-events:none;color:#ffe7a0;font-size:clamp(15px,3vw,21px);text-shadow:0 2px 8px #001a48}
 .lb-festive-top:before{content:"";position:absolute;left:-2%;right:-2%;top:-21px;height:48px;border-bottom:3px solid #24734b;border-radius:0 0 50% 50%;box-shadow:0 4px 0 #1a593b;opacity:.95}
 .lb-festive-top span{position:relative;z-index:1;filter:drop-shadow(0 2px 3px #001a48)}
 .lb-festive-top span:nth-child(3n){color:#ff7777}.lb-festive-top span:nth-child(3n+1){color:#ffe19a}
@@ -457,8 +460,12 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
 })();
 </script>
 <script>
-/* Lightweight homepage-only snowfall. Respects reduced motion and never blocks interaction. */
+/* Homepage Christmas effect automatically ends at midnight after 25 Dec 2026, India time. */
 (function(){
+  var dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var dateKey=dateParts.find(function(p){return p.type==='year'}).value+'-'+dateParts.find(function(p){return p.type==='month'}).value+'-'+dateParts.find(function(p){return p.type==='day'}).value;
+  if(dateKey>='2026-12-26')return;
+  document.documentElement.classList.add('lb-festive-active');
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var canvas=document.createElement('canvas');canvas.id='lb-christmas-snow';canvas.setAttribute('aria-hidden','true');
   document.body.appendChild(canvas);
