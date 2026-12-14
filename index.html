@@ -178,6 +178,11 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
 .lb-festive-top,.lb-xmas-note{display:none}
 html.lb-festive-active .lb-festive-top{display:flex}
 html.lb-festive-active .lb-xmas-note{display:table}
+/* Tiny Santa hat perched on the LoansBharti logo during the Christmas campaign. */
+html.lb-festive-active .brand{position:relative;display:inline-block}
+html.lb-festive-active .brand:after{content:"";position:absolute;left:9px;top:-9px;width:22px;height:21px;background:linear-gradient(145deg,#ff6a62 0%,#d71932 72%);clip-path:polygon(4% 100%,100% 100%,73% 0);transform:rotate(-8deg);filter:drop-shadow(0 2px 2px #061c4630);pointer-events:none}
+html.lb-festive-active .brand:before{content:"";position:absolute;left:7px;top:9px;width:23px;height:6px;border-radius:8px;background:linear-gradient(90deg,#fff,#e9f2ff);box-shadow:15px -17px 0 -1px #fff;z-index:1;pointer-events:none}
+
 .lb-festive-top{position:absolute;z-index:2;top:0;left:0;right:0;height:38px;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);overflow:hidden;pointer-events:none;color:#ffe7a0;font-size:clamp(15px,3vw,21px);text-shadow:0 2px 8px #001a48}
 .lb-festive-top:before{content:"";position:absolute;left:-2%;right:-2%;top:-21px;height:48px;border-bottom:3px solid #24734b;border-radius:0 0 50% 50%;box-shadow:0 4px 0 #1a593b;opacity:.95}
 .lb-festive-top span{position:relative;z-index:1;filter:drop-shadow(0 2px 3px #001a48)}
