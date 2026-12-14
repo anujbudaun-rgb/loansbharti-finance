@@ -1,6 +1,15 @@
-# Finance article redirects only. Root page routing and canonical page URLs are handled by worker.js.
-# Do not add .html-to-extensionless redirects here: Worker asset fetches use those .html files.
+# Canonical routes for primary site pages use trailing slashes.
+# Cloudflare Static Assets serves folder index.html files at these paths.
+# Legacy standalone HTML copies redirect to the canonical folder URLs.
 
+/about.html /about/ 301
+/contact.html /contact/ 301
+/debt-consolidation.html /debt-consolidation/ 301
+/personal-loan.html /personal-loan/ 301
+/emi-calculator.html /emi-calculator/ 301
+/debt-management.html /debt-management/ 301
+
+# Finance articles use clean extensionless URLs.
 /finance/news.html /finance/news 301
 /finance/news/ /finance/news 301
 /finance/what-is-dpd.html /finance/what-is-dpd 301
@@ -13,10 +22,3 @@
 /finance/credit-card-minimum-due/ /finance/credit-card-minimum-due 301
 /finance/idbi-bank-strike-november-2026.html /finance/idbi-bank-strike-november-2026 301
 /finance/idbi-bank-strike-november-2026/ /finance/idbi-bank-strike-november-2026 301
-
-/faq /faq/index.html 200
-/faq/ /faq/index.html 200
-
-# Serve Debt Management Hub from a standalone HTML asset.
-/debt-management /debt-management.html 200
-/debt-management/ /debt-management.html 200
