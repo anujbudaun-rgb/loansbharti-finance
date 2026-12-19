@@ -149,3 +149,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   },{threshold:.12,rootMargin:'0px 0px -36px 0px'});
   targets.forEach(el=>observer.observe(el));
 });
+
+
+// Privacy-safe CRO tracking for contact intent and service CTA clicks.
+document.addEventListener('click',function(event){
+ const link=event.target.closest('a[href]'); if(!link) return;
+ const href=link.getAttribute('href')||''; let eventName='';
+ if(/^tel:/i.test(href)) eventName='lb_call_click';
+ else if(/wa\.me|api\.whatsapp\.com/i.test(href)) eventName='lb_whatsapp_click';
+ else if(href.indexOf('/personal-loan/')!==-1) eventName='lb_personal_loan_cta_click';
+ else if(href.indexOf('/debt-consolidation/')!==-1) eventName='lb_debt_consolidation_cta_click';
+ else if(href.indexOf('/overdraft/')!==-1) eventName='lb_overdraft_cta_click';
+ else if(href.indexOf('/emi-calculator/')!==-1) eventName='lb_emi_calculator_cta_click';
+ if(eventName){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:eventName,link_url:href,page_path:location.pathname});}
+},true);
