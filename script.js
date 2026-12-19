@@ -100,6 +100,8 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
       }
 
       const payload = new URLSearchParams();
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event:'lb_lead_submit_attempt',lead_source:form.getAttribute('data-lead-source') || 'Website',page_path:window.location.pathname});
       payload.set('leadSource', form.getAttribute('data-lead-source') || 'Website');
       payload.set('pageUrl', window.location.href);
       data.forEach(function(value, key){
@@ -121,6 +123,7 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
           body: payload.toString()
         });
         form.reset();
+        window.dataLayer.push({event:'lb_lead_request_dispatched',lead_source:form.getAttribute('data-lead-source') || 'Website',page_path:window.location.pathname});
         showThankYouScreen();
       } catch (error) {
         showStatus('Unable to submit right now. Please try again or call +91 95685 80025.', false);
