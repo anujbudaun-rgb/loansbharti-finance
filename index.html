@@ -520,7 +520,20 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
 </script>
 
 <script>
-// Keep the Smart Help bubble out of the first-screen hero; reveal it after the visitor scrolls beyond the hero.
+
+// Privacy-safe click events for homepage contact and service navigation.
+document.addEventListener('click',function(event){
+ var link=event.target.closest('a[href]');if(!link)return;
+ var href=link.getAttribute('href')||'',name='';
+ if(/^tel:/i.test(href))name='lb_call_click';
+ else if(/wa\\.me|api\\.whatsapp\\.com/i.test(href))name='lb_whatsapp_click';
+ else if(href.indexOf('/personal-loan/')!==-1)name='lb_personal_loan_cta_click';
+ else if(href.indexOf('/debt-consolidation/')!==-1)name='lb_debt_consolidation_cta_click';
+ else if(href.indexOf('/overdraft/')!==-1)name='lb_overdraft_cta_click';
+ else if(href.indexOf('/emi-calculator/')!==-1)name='lb_emi_calculator_cta_click';
+ if(name){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:name,link_url:href,page_path:location.pathname});}
+},true);
+\n// Keep the Smart Help bubble out of the first-screen hero; reveal it after the visitor scrolls beyond the hero.
 document.addEventListener('DOMContentLoaded',function(){
  var fab=document.getElementById('assistantToggle'),hero=document.querySelector('.hero');
  if(!fab||!hero||!('IntersectionObserver' in window)) return;
