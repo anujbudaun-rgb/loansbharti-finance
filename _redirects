@@ -22,3 +22,6 @@
 /finance/credit-card-minimum-due/ /finance/credit-card-minimum-due 301
 /finance/idbi-bank-strike-november-2026.html /finance/idbi-bank-strike-november-2026 301
 /finance/idbi-bank-strike-november-2026/ /finance/idbi-bank-strike-november-2026 301
+
+# Legacy overdraft route redirects to the dedicated service page.
+/overdraft.html /overdraft/ 301
