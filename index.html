@@ -358,6 +358,54 @@ header .nav{z-index:1004}
  @keyframes lbCardEnter{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
+
+<style id="loansbharti-mobile-drawer-final-fix">
+/* Final mobile drawer correction: isolate the drawer from older grid/dropdown rules. */
+@media (max-width:759px) {
+  header { height:68px!important; position:sticky!important; top:0!important; z-index:1000!important; isolation:isolate; }
+  header .head { position:relative!important; z-index:1001!important; display:flex!important; align-items:center!important; justify-content:space-between!important; width:calc(100% - 28px)!important; height:68px!important; margin-inline:auto!important; gap:10px!important; }
+  header .brand { display:block!important; flex:0 1 auto!important; min-width:0!important; }
+  header .brand img { display:block!important; width:clamp(150px,44vw,190px)!important; max-width:calc(100vw - 100px)!important; height:auto!important; max-height:48px!important; object-fit:contain!important; }
+  header .menu-open-link { display:flex!important; flex:0 0 44px!important; width:44px!important; height:42px!important; align-items:center!important; justify-content:center!important; flex-direction:column!important; gap:5px!important; padding:8px!important; margin:0!important; }
+  header .menu-open-link span { display:block!important; width:22px!important; height:2px!important; border-radius:3px!important; background:#173d85!important; }
+  header .nav#mobile-navigation {
+    position:fixed!important; inset:0 auto 0 0!important; width:min(86vw,360px)!important;
+    height:100vh!important; height:100dvh!important; max-height:100dvh!important;
+    display:flex!important; flex-direction:column!important; flex-wrap:nowrap!important;
+    align-items:stretch!important; justify-content:flex-start!important; align-content:flex-start!important;
+    grid-template-columns:minmax(0,1fr)!important; gap:0!important;
+    margin:0!important; padding:12px 16px calc(24px + env(safe-area-inset-bottom))!important;
+    overflow-x:hidden!important; overflow-y:auto!important; overscroll-behavior:contain!important;
+    background:#fff!important; border:0!important; border-radius:0 18px 18px 0!important;
+    box-shadow:18px 0 45px rgba(4,24,58,.2)!important;
+    transform:translateX(-105%)!important; visibility:hidden!important; opacity:0!important;
+    transition:transform .28s ease,visibility .28s ease,opacity .28s ease!important;
+    z-index:1004!important;
+  }
+  header .nav#mobile-navigation:target { display:flex!important; transform:translateX(0)!important; visibility:visible!important; opacity:1!important; }
+  header .nav#mobile-navigation .drawer-head {
+    display:flex!important; flex:0 0 64px!important; width:100%!important; min-height:64px!important;
+    align-items:center!important; justify-content:space-between!important; gap:12px!important;
+    margin:0!important; padding:0 0 10px!important; border:0!important; border-bottom:1px solid #e7edf6!important;
+  }
+  header .nav#mobile-navigation .drawer-head a { display:flex!important; flex:0 1 auto!important; align-items:center!important; justify-content:flex-start!important; min-height:0!important; margin:0!important; padding:0!important; border:0!important; }
+  header .nav#mobile-navigation .drawer-head img { display:block!important; width:min(160px,calc(100% - 56px))!important; max-width:160px!important; height:auto!important; max-height:42px!important; object-fit:contain!important; object-position:left center!important; }
+  header .nav#mobile-navigation .menu-close-link { display:grid!important; flex:0 0 40px!important; place-items:center!important; width:40px!important; height:40px!important; min-height:40px!important; margin:0!important; padding:0!important; border:0!important; border-radius:50%!important; color:#173d85!important; font-size:30px!important; line-height:1!important; }
+  header .nav#mobile-navigation > .drawer-link { display:flex!important; flex:0 0 auto!important; width:100%!important; min-height:54px!important; align-items:center!important; justify-content:flex-start!important; gap:14px!important; margin:0!important; padding:10px 5px!important; border:0!important; border-bottom:1px solid #e5edf7!important; color:#203653!important; font-size:15px!important; font-weight:650!important; text-align:left!important; text-decoration:none!important; }
+  header .nav#mobile-navigation .drawer-product-group { display:block!important; flex:0 0 auto!important; width:100%!important; margin:0!important; padding:0!important; border:0!important; border-bottom:1px solid #e5edf7!important; }
+  header .nav#mobile-navigation .drawer-products { display:flex!important; width:100%!important; min-height:54px!important; align-items:center!important; justify-content:space-between!important; margin:0!important; padding:10px 5px!important; border:0!important; color:#203653!important; font-size:15px!important; font-weight:650!important; text-align:left!important; }
+  header .nav#mobile-navigation .drawer-submenu { display:grid!important; grid-template-columns:minmax(0,1fr)!important; width:100%!important; gap:0!important; margin:0!important; padding:4px 8px 8px 28px!important; background:#f7fbff!important; }
+  header .nav#mobile-navigation .drawer-submenu a { display:flex!important; width:100%!important; min-height:40px!important; align-items:center!important; justify-content:flex-start!important; margin:0!important; padding:8px 4px!important; border:0!important; border-bottom:1px solid #e4edf7!important; color:#29466f!important; font-size:13px!important; text-align:left!important; }
+  header .nav#mobile-navigation .drawer-offer { display:flex!important; flex:0 0 auto!important; width:auto!important; min-height:126px!important; align-items:center!important; justify-content:space-between!important; gap:8px!important; margin:14px 0 0!important; padding:10px!important; }
+  header .nav-backdrop { display:none!important; position:fixed!important; inset:0!important; z-index:1002!important; }
+  header .nav#mobile-navigation:target ~ .nav-backdrop { display:block!important; }
+  body:has(#mobile-navigation:target) { overflow:hidden!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  header .nav#mobile-navigation { transition:none!important; }
+}
+</style>
+
 </head><body>
 <header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388" loading="lazy" decoding="async"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
