@@ -19,6 +19,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   '<a class="lb-drawer-apply" href="/contact/#leadForm">Apply Now</a>';
  nav.setAttribute('aria-label','Main navigation');
  nav.classList.add('lb-mobile-drawer');
+ const originalParent=nav.parentElement;
+ const originalNext=nav.nextSibling;
+ const syncDrawerLayer=()=>{
+  if(window.innerWidth<=900&&nav.parentElement!==document.body)document.body.appendChild(nav);
+  else if(window.innerWidth>900&&nav.parentElement===document.body)originalParent.insertBefore(nav,originalNext&&originalNext.parentNode===originalParent?originalNext:null);
+ };
+ syncDrawerLayer();
  const close=nav.querySelector('.lb-drawer-close');
  const backdrop=document.createElement('button');
  backdrop.type='button';backdrop.className='lb-drawer-backdrop';backdrop.setAttribute('aria-label','Close navigation menu');
@@ -35,7 +42,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  backdrop.addEventListener('click',()=>setOpen(false));
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
  document.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false);});
- window.addEventListener('resize',()=>{if(window.innerWidth>900)setOpen(false);},{passive:true});
+ window.addEventListener('resize',()=>{if(window.innerWidth>900)setOpen(false);syncDrawerLayer();},{passive:true});
 });
 // EMI calculator
 (function(){const amount=document.getElementById('calcAmount'),rate=document.getElementById('calcRate'),tenure=document.getElementById('calcTenure'),current=document.getElementById('currentEmi');if(!amount||!rate||!tenure)return;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');function calculate(){const P=Math.max(0,Number(amount.value)||0),r=(Number(rate.value)||0)/1200,n=Math.max(1,Number(tenure.value)||1);const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const total=emi*n,interest=total-P;document.getElementById('emiResult').textContent=money(emi);document.getElementById('interestResult').textContent=money(interest);document.getElementById('totalResult').textContent=money(total);const old=Number(current?.value)||0;document.getElementById('savingResult').textContent=old>0?(old-emi>=0?'Estimated monthly saving: ':'Estimated monthly increase: ')+money(Math.abs(old-emi)):'Enter your current combined monthly payments to compare';const totalDiff=(old*n)-total;document.getElementById('savingTotalResult').textContent=old>0?(totalDiff>=0?'Potential difference over '+n+' months (before fees): ':'Potential extra cost over '+n+' months (before fees): ')+money(Math.abs(totalDiff)):'Enter current payments to estimate the total difference';} [amount,rate,tenure,current].forEach(x=>x&&x.addEventListener('input',calculate));calculate();})();
