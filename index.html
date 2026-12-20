@@ -275,8 +275,91 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
 </style><meta property="og:image:secure_url" content="https://www.loansbharti.com/assets/loansbharti-logo.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="LoansBharti - Loan consolidation and enquiry services">
+
+<style id="lb-responsive-polish">
+/* Consistent responsive homepage layout: phone, tablet and desktop */
+html{width:100%;overflow-x:hidden}
+body{width:100%;min-width:320px;overflow-x:hidden}
+img,svg,video{max-width:100%}
+header .head{width:min(1240px,calc(100% - 40px));margin-inline:auto;gap:18px}
+.brand img{width:220px;max-width:min(42vw,220px)}
+header .menu-open-link{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:46px;height:44px;flex:0 0 46px;padding:9px;border:1px solid #dce6f4;border-radius:12px;background:#fff;box-shadow:0 3px 12px #123b7510}
+header .menu-open-link span{display:block;width:22px;height:2.5px;border-radius:3px;background:#173d85;transition:transform .22s,opacity .22s}
+header .nav{z-index:1004}
+.hero-grid{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.solution-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.solution,.product-slide,.flow-card,.calc-card{min-width:0}
+@media(min-width:760px){
+ header{height:76px}
+ header .head{height:76px}
+ header .menu-open-link{margin-left:auto}
+ .hero{min-height:500px;padding:58px 0 50px}
+ .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+ .hero h1{font-size:clamp(38px,4vw,58px);line-height:1.08}
+ .solution-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ .solution{padding:23px;min-height:190px}
+ .product-slide.active:first-child{min-height:410px}
+ .sticky-promo{min-height:72px}
+}
+@media(max-width:759px){
+ header{height:68px}
+ header .head{height:68px;width:calc(100% - 28px);gap:10px}
+ .brand img{width:clamp(165px,48vw,205px);max-width:calc(100vw - 100px)}
+ header .menu-open-link{width:44px;height:42px;flex-basis:44px}
+ .hero{padding:35px 0 32px;min-height:0}
+ .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;width:calc(100% - 36px)}
+ .hero h1{font-size:clamp(31px,7.2vw,43px);line-height:1.12;max-width:650px}
+ .hero .sub{font-size:15px;line-height:1.6}
+ .hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+ .hero-actions .btn{min-height:44px;padding:11px 15px}
+ .lb-santa-flight{width:min(100%,390px);min-height:190px;margin:0 auto}
+ .solution-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .solution{padding:14px;min-height:170px}
+ .solution h3{font-size:14px}
+ .solution p{font-size:12px;line-height:1.5}
+ .flow-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}
+ .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .blogs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footgrid{grid-template-columns:1fr 1fr}
+ .sticky-promo{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+ .promo-text{display:flex}
+ .promo-logo{width:42px}
+ .promo-copy b{font-size:9px}
+ .promo-copy small{font-size:8px}
+ .promo-cta{gap:4px}
+ .promo-cta>a{min-height:36px;padding:0 8px;font-size:10px}
+ .assistant-fab{bottom:calc(90px + env(safe-area-inset-bottom));right:10px}
+ .assistant-box{bottom:calc(145px + env(safe-area-inset-bottom))}
+}
+@media(max-width:480px){
+ .solution-grid,.blogs{grid-template-columns:1fr}
+ .solution{min-height:0;padding:17px}
+ .hero-grid{width:calc(100% - 32px)}
+ .hero h1{font-size:clamp(29px,8vw,36px)}
+ .hero-points{gap:7px 12px;font-size:10px}
+ .flow-chips,.how-grid,.why,.footgrid{grid-template-columns:1fr}
+ .sticky-promo{grid-template-columns:1fr auto}
+ .promo-text{display:none}
+ .promo-cta>a{flex:1}
+}
+/* Visible, restrained motion: hero illustration, product cards and festive lights */
+@media(prefers-reduced-motion:no-preference){
+ .lb-santa-flight{animation:lbSantaFloat 5s ease-in-out infinite}
+ .lb-santa-flight svg{overflow:visible}
+ .lb-xmas-garland .bulb{animation:lbFestiveGlow 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+ .lb-xmas-garland .bulb:nth-of-type(3n){animation-delay:.45s}
+ .lb-xmas-garland .bulb:nth-of-type(3n + 1){animation-delay:.9s}
+ .solution{animation:lbCardEnter .7s both}
+ .solution:nth-child(2){animation-delay:.1s}
+ .solution:nth-child(3){animation-delay:.2s}
+ @keyframes lbSantaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+ @keyframes lbFestiveGlow{from{opacity:.5;filter:drop-shadow(0 0 1px currentColor)}to{opacity:1;filter:drop-shadow(0 0 7px currentColor)}}
+ @keyframes lbCardEnter{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
 </head><body>
-<header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu">☰</a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
+<header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388" loading="lazy" decoding="async"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
   <a class="drawer-link" href="/"><span class="drawer-icon" aria-hidden="true">⌂</span><span>Home</span></a>
   <details class="drawer-product-group">
