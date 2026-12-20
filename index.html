@@ -242,12 +242,21 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
   header .nav .drawer-products{display:flex;align-items:center;justify-content:space-between;min-height:76px;padding:14px 22px;border-bottom:3px solid #d9eaff;color:#4a8edc;text-decoration:none;font-size:17px;font-weight:600}
   .drawer-products:before{content:"";position:absolute}
   .drawer-products span{font-size:25px}
+  .drawer-product-group{border-bottom:3px solid #d9eaff}
+  .drawer-product-group summary{list-style:none;cursor:pointer}
+  .drawer-product-group summary::-webkit-details-marker{display:none}
+  .drawer-product-group[open] .drawer-products>span{transform:rotate(90deg)}
+  .drawer-submenu{display:grid;gap:0;padding:0 18px 10px 58px;background:#f7fbff}
+  .drawer-submenu a{display:flex;align-items:center;gap:11px;min-height:46px;border-bottom:1px solid #e2edf9;color:#29466f;font-size:14px;font-weight:600;text-decoration:none}
+  .drawer-submenu a:last-child{border-bottom:0}
+  .drawer-submenu a span{width:20px;color:#3786dc;font-size:18px;text-align:center}
+
   .drawer-offer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:150px;margin:18px 18px 0;padding:13px 11px;border:1px solid #bfe3f6;border-radius:22px;background:linear-gradient(115deg,#e8f7ff,#d8efff);overflow:hidden}
   .offer-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:68%;color:#182b48}
   .offer-copy small{font-size:9px;letter-spacing:1px;font-weight:800;color:#3577c4}
   .offer-copy strong{font-size:16px;line-height:1.35;font-weight:600}
   .offer-copy b{font-size:12px;color:#2674cf}
-  .offer-copy>a{display:inline-flex;align-items:center;gap:10px;margin-top:5px;padding:9px 12px;border-radius:28px;background:#2878e7;color:white;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .offer-copy>a{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:4px;padding:7px 10px;min-height:32px;border-radius:28px;background:#2878e7;color:#fff!important;font-size:10px!important;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.1}
   .offer-copy>a span{font-size:20px;line-height:12px}
   .offer-art{position:absolute;right:6px;bottom:12px;width:32%;height:112px;display:grid;place-items:center}
   .offer-art .rupee{display:grid;place-items:center;width:62px;height:78px;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#ffd46a,#e99519);color:#fff;font-size:38px;font-weight:800;text-shadow:0 2px 3px #a05a14;box-shadow:inset -8px -5px 0 #d88919;transform:rotate(8deg)}
@@ -267,7 +276,15 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
 <header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu">☰</a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
   <a class="drawer-link" href="/"><span class="drawer-icon" aria-hidden="true">⌂</span><span>Home</span></a>
-  <a class="drawer-products" href="#solutions">Explore Products <span aria-hidden="true">›</span></a>
+  <details class="drawer-product-group">
+    <summary class="drawer-products">Explore Products <span aria-hidden="true">›</span></summary>
+    <div class="drawer-submenu">
+      <a href="/personal-loan/"><span aria-hidden="true">◉</span> Personal Loan</a>
+      <a href="/debt-consolidation/"><span aria-hidden="true">↔</span> Debt Consolidation</a>
+      <a href="/overdraft/"><span aria-hidden="true">▣</span> Overdraft Options</a>
+      <a href="/emi-calculator/"><span aria-hidden="true">▤</span> EMI Calculator</a>
+    </div>
+  </details>
   <a class="drawer-link" href="/about/"><span class="drawer-icon" aria-hidden="true">♧</span><span>About Us</span></a>
   <a class="drawer-link" href="/contact/"><span class="drawer-icon" aria-hidden="true">☏</span><span>Contact Us</span></a>
   <a class="drawer-link" href="/finance/"><span class="drawer-icon" aria-hidden="true">▤</span><span>Learning Center</span></a>
