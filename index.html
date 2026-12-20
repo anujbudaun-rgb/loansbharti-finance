@@ -273,11 +273,79 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
 @media(max-height:650px) and (max-width:759px){.drawer-offer{min-height:155px}.drawer-head{min-height:95px!important}.drawer-link{min-height:76px!important}.drawer-products{min-height:82px!important}}
 @media(prefers-reduced-motion:reduce){header .nav{transition:none!important}}
 
+
+/* LoansBharti premium visual system — homepage */
+:root{--lb-ink:#17243b;--lb-muted:#66748a;--lb-blue:#1556c0;--lb-deep:#0b2857;--lb-line:#e8edf4;--lb-paper:#f6f8fb;--lb-orange:#f2a12c}
+body{font-family:Inter,Arial,sans-serif;color:var(--lb-ink);background:#fff}
+header{height:78px;box-shadow:0 2px 14px rgba(18,39,75,.045);border-bottom:1px solid #edf0f5}
+header .head{gap:24px}
+.brand img{width:210px;max-width:48vw}
+.desktop-nav{display:none;align-items:center;gap:clamp(13px,1.7vw,25px);white-space:nowrap}
+.desktop-nav a{font-size:12px;font-weight:650;color:#35445d;text-decoration:none;transition:color .2s}
+.desktop-nav a:hover{color:var(--lb-blue)}
+.desktop-nav .desktop-apply{padding:12px 20px;border-radius:30px;background:var(--lb-blue);color:#fff;box-shadow:0 5px 14px #1556c022}
+.hero-premium{padding:64px 0 0;background:linear-gradient(180deg,#f7f9fc 0%,#fff 100%);color:var(--lb-ink);overflow:hidden}
+.hero-premium:before{background-image:radial-gradient(#b7c9e3 1px,transparent 1px);background-size:22px 22px;opacity:.18}
+.hero-premium:after{width:560px;height:560px;right:-260px;top:-160px;border-color:#dbe6f4;box-shadow:0 0 0 42px #eaf0f8,0 0 0 92px #f0f4fa}
+.hero-layout{display:grid;grid-template-columns:1fr;gap:34px;align-items:center;position:relative;z-index:1;padding-bottom:52px}
+.hero-copy{max-width:640px}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #dce6f4;border-radius:30px;background:#fff;color:#315b96;font-size:10px;font-weight:800;letter-spacing:.11em}
+.kicker-dot{width:7px;height:7px;border-radius:50%;background:#f2a12c;box-shadow:0 0 0 4px #fff1d9}
+.hero-premium h1{font:750 clamp(36px,5.2vw,60px)/1.09 Poppins,Inter,sans-serif;letter-spacing:-1.9px;text-align:left;color:#17243b;margin:22px 0 18px;text-shadow:none;max-width:620px}
+.hero-premium h1 span{background:none;color:#1556c0;-webkit-text-fill-color:initial}
+.hero-premium .hero-lead{max-width:560px;margin:0;color:#64718a;font-size:16px;line-height:1.75;text-align:left}
+.hero-premium .hero-actions{display:flex;align-items:center;justify-content:flex-start;gap:23px;flex-wrap:wrap;margin:28px 0 0}
+.hero-premium .hero-actions .btn{min-height:52px;padding:0 23px;border-radius:10px;font-size:13px;gap:12px}
+.hero-premium .btn-blue{background:#1556c0;box-shadow:0 8px 18px #1556c026}
+.hero-secondary{font-size:13px;font-weight:750;color:#23446f;text-decoration:none}
+.hero-secondary span{color:#e49a26;margin-left:5px}
+.hero-assurances{display:flex;flex-wrap:wrap;gap:11px 18px;margin-top:26px;color:#68768b;font-size:10px;font-weight:600}
+.hero-assurances span{display:inline-flex;align-items:center;gap:6px}
+.hero-assurances i{font-style:normal;color:#138b61;font-weight:900}
+.hero-visual{width:100%;max-width:470px;justify-self:center;padding:23px 23px 17px;background:#fff;border:1px solid #e5ebf3;border-radius:19px;box-shadow:0 24px 65px rgba(23,48,86,.11);position:relative;overflow:hidden}
+.hero-visual:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1556c0,#43a6d8,#f2a12c)}
+.visual-topline{display:flex;align-items:center;gap:9px;color:#8793a5;font-size:9px;font-weight:800;letter-spacing:.1em}
+.visual-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#edf4ff;color:#1556c0;font-size:10px;letter-spacing:-.03em}
+.visual-live{margin-left:auto;display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:20px;background:#f4f7fb;color:#8490a2;font-size:8px}
+.visual-live i{width:5px;height:5px;border-radius:50%;background:#e6a12f}
+.visual-heading{display:flex;align-items:center;justify-content:space-between;margin:23px 0 16px}
+.visual-heading small,.visual-total small{display:block;color:#8290a3;font-size:10px;font-weight:600}
+.visual-heading strong{display:block;margin-top:4px;color:#1b2b46;font:700 18px Poppins,Inter,sans-serif;letter-spacing:-.3px}
+.visual-arrow{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#f1f6fd;color:#1556c0;font-size:19px}
+.emi-list{display:grid;gap:9px}
+.emi-row{display:flex;align-items:center;gap:11px;padding:12px 11px;border:1px solid #edf0f5;border-radius:11px;background:#fff}
+.emi-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;font-size:12px;font-weight:800}
+.emi-icon.personal{background:#edf3ff;color:#1556c0}.emi-icon.card{background:#fff5e8;color:#c47b18}.emi-icon.other{background:#eaf7f3;color:#168663}
+.emi-name{min-width:0;flex:1}.emi-name b{display:block;font-size:11px;color:#273750}.emi-name small{display:block;margin-top:2px;color:#96a0af;font-size:9px}
+.emi-row>strong{font-size:12px;color:#2a3850;font-weight:750;font-variant-numeric:tabular-nums}
+.visual-total{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:15px 13px;border-radius:12px;background:#f3f7fd;border:1px solid #e6eef9}
+.visual-total small{font-size:9px}.visual-total b{display:block;margin-top:3px;color:#1556c0;font:750 25px Poppins,Inter,sans-serif;letter-spacing:-.6px}
+.total-lines{display:flex;align-items:flex-end;gap:4px;height:28px}.total-lines i{display:block;width:5px;border-radius:4px;background:#9cbce8;animation:lbBars 1.9s ease-in-out infinite alternate}.total-lines i:nth-child(1){height:12px}.total-lines i:nth-child(2){height:21px;animation-delay:.2s}.total-lines i:nth-child(3){height:27px;animation-delay:.4s}
+.visual-foot{display:flex;align-items:center;justify-content:space-between;margin-top:13px;color:#77859a;font-size:9px}.visual-foot span:last-child{color:#e9a12b}
+.visual-disclaimer{margin-top:11px;padding-top:10px;border-top:1px solid #eff2f6;color:#9aa4b2;font-size:8px}
+@keyframes lbBars{from{transform:scaleY(.58);transform-origin:bottom;opacity:.65}to{transform:scaleY(1);transform-origin:bottom;opacity:1}}
+.hero-bottom{background:#fff;border-top:1px solid #edf1f6}
+.hero-bottom-inner{display:flex;justify-content:space-between;gap:15px;padding:17px 0;color:#8190a4;font-size:10px;font-weight:600}
+.hero-bottom-inner b{color:#38567e}
+.section{padding:72px 0}
+.section h2{font-size:clamp(25px,3.1vw,36px);letter-spacing:-1px;color:#17243b}
+.section .intro{font-size:14px;line-height:1.75}
+.solution-grid{gap:16px}
+.solution{border-radius:14px;box-shadow:0 5px 18px rgba(22,48,88,.045);padding:21px;min-height:170px}
+.solution:hover{box-shadow:0 14px 32px rgba(22,48,88,.09);transform:translateY(-3px)}
+.solution .ico{border-radius:11px;background:#f0f5fc}
+.blog{border:1px solid #e8edf4;border-radius:14px;box-shadow:0 5px 18px rgba(22,48,88,.04);overflow:hidden}
+.blog h3{font-size:15px;line-height:1.45}
+.blog p{line-height:1.7}
+footer{background:#10284e}
+@media(min-width:980px){.desktop-nav{display:flex}.menu-open-link{display:none}.hero-premium{padding-top:75px}.hero-layout{grid-template-columns:1.08fr .92fr;gap:55px;padding-bottom:66px}.hero-visual{justify-self:end}.hero-premium h1{font-size:clamp(44px,4.5vw,60px)}}
+@media(max-width:759px){header{height:68px}.hero-premium{padding-top:42px}.hero-layout{gap:28px;padding-bottom:35px}.hero-premium h1{font-size:clamp(35px,9vw,47px);letter-spacing:-1.2px;margin:17px 0 13px}.hero-premium .hero-lead{font-size:14px;line-height:1.7}.hero-premium .hero-actions{gap:15px;margin-top:21px}.hero-premium .hero-actions .btn{width:100%}.hero-secondary{padding:5px 0}.hero-assurances{display:grid;gap:8px;margin-top:20px}.hero-visual{max-width:520px;padding:19px 16px 14px;border-radius:16px}.visual-heading{margin:17px 0 13px}.visual-heading strong{font-size:16px}.emi-row{padding:10px 9px}.hero-bottom-inner{display:grid;gap:4px;padding:13px 0}.section{padding:55px 0}}
+@media(max-width:380px){.hero-premium h1{font-size:34px}.hero-visual{padding-left:13px;padding-right:13px}.emi-row>strong{font-size:11px}}
 </style><meta property="og:image:secure_url" content="https://www.loansbharti.com/assets/loansbharti-logo.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="LoansBharti - Loan consolidation and enquiry services">
 </head><body>
-<header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu">☰</a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
+<header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><nav class="desktop-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/finance/">Debt Hub</a><a href="/emi-calculator/">EMI Calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="desktop-apply" href="/debt-consolidation/">Apply Now</a></nav><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu">☰</a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
   <a class="drawer-link" href="/"><span class="drawer-icon" aria-hidden="true">⌂</span><span>Home</span></a>
   <details class="drawer-product-group">
@@ -295,12 +363,37 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
   <div class="drawer-offer"><div class="offer-copy"><small>LOANSBHARTI</small><strong>Explore debt<br>consolidation</strong><b>One monthly repayment</b><a href="/debt-consolidation/">Check Options <span aria-hidden="true">›</span></a></div><div class="offer-art" aria-hidden="true"><span class="rupee">₹</span><span class="coin coin-one">₹</span><span class="coin coin-two">₹</span></div></div>
 </nav><a class="nav-backdrop" href="#top" aria-label="Close navigation menu"></a></div></header>
 <main id="top">
-<section class="hero"><div class="lb-xmas-garland" aria-hidden="true"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path class="wire" d="M0 3 Q180 58 360 19 T720 19 T1080 19 T1440 3"/><g><circle class="bulb" cx="85" cy="22" r="5" fill="#ff5c62" style="color:#ff5c62"/><circle class="bulb" cx="205" cy="35" r="5" fill="#ffd66b" style="color:#ffd66b"/><circle class="bulb" cx="330" cy="27" r="5" fill="#7be3bd" style="color:#7be3bd"/><circle class="bulb" cx="465" cy="16" r="5" fill="#ff5c62" style="color:#ff5c62"/><circle class="bulb" cx="590" cy="20" r="5" fill="#ffd66b" style="color:#ffd66b"/><circle class="bulb" cx="720" cy="19" r="5" fill="#7be3bd" style="color:#7be3bd"/><circle class="bulb" cx="850" cy="20" r="5" fill="#ff5c62" style="color:#ff5c62"/><circle class="bulb" cx="980" cy="27" r="5" fill="#ffd66b" style="color:#ffd66b"/><circle class="bulb" cx="1115" cy="35" r="5" fill="#7be3bd" style="color:#7be3bd"/><circle class="bulb" cx="1250" cy="22" r="5" fill="#ff5c62" style="color:#ff5c62"/><circle class="bulb" cx="1370" cy="8" r="5" fill="#ffd66b" style="color:#ffd66b"/></g></svg></div><div class="wrap hero-grid"><div><div class="lb-xmas-greeting"><span class="star">✦</span> Merry Christmas 2026 <span class="star">✦</span></div><span class="eyebrow" style="color:#cde6ff">Many loans. One EMI.</span><h1>Debt Consolidation in India: Combine Eligible EMIs and Card Dues into <span>One Monthly Repayment</span></h1><p class="sub">Explore options to combine eligible personal loan EMIs and credit card dues into one repayment through partner banks and NBFCs. Any offer is subject to lender assessment.</p><div class="hero-actions"><a class="btn btn-white" href="/debt-consolidation/">Apply Now →</a><a class="btn btn-outline" href="/emi-calculator/">▦ EMI Calculator</a></div><div class="hero-points"><span>Enquiry only · No approval promise</span><span>Partner-lender options</span><span>Review rates and fees before accepting</span></div></div>
-<div class="lb-santa-flight" aria-hidden="true"><svg viewBox="0 0 260 110"><g fill="none" stroke="#f4dfb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 50 Q18 35 27 20 M27 20 Q35 11 40 24 M43 49 Q38 30 49 16 M49 16 Q58 10 60 23"/><path d="M28 50 18 44 12 49 19 56 32 57"/><path d="M55 46 48 37 44 42 50 53"/></g><g fill="#b88b58" stroke="#f6d9a2" stroke-width="1.5"><ellipse cx="35" cy="49" rx="15" ry="8"/><ellipse cx="67" cy="43" rx="13" ry="7"/><circle cx="46" cy="31" r="7"/><circle cx="76" cy="28" r="6"/><path d="M44 25 40 13 48 21 53 11 54 27Z"/><path d="M75 23 72 12 79 19 84 11 84 26Z"/></g><g class="reindeer-leg" stroke="#f2d4a2" stroke-width="3" stroke-linecap="round"><path d="M27 54 22 68 17 73"/><path d="M42 54 44 67 40 73"/><path d="M61 48 58 61 54 66"/><path d="M74 48 79 60 76 66"/></g><path d="M82 42 Q105 35 123 47" fill="none" stroke="#f5d9a5" stroke-width="2"/><g fill="#c92339" stroke="#ffd66b" stroke-width="2"><path d="M128 44 Q151 30 174 42 L168 55 Q145 52 128 51Z"/><path d="M128 44 119 33 139 37Z"/><circle cx="175" cy="45" r="6"/></g><path d="M130 52 Q150 61 172 53" fill="none" stroke="#ffe7b0" stroke-width="3"/><circle cx="151" cy="34" r="8" fill="#f2c6a0"/><path d="M143 30 Q151 16 160 29 L158 34 144 35Z" fill="#fff" stroke="#fff" stroke-width="2"/><path d="M151 38 Q144 44 149 51" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M179 48 Q198 39 211 48" fill="none" stroke="#ffd66b" stroke-width="2"/><g fill="#ffd66b"><circle cx="218" cy="31" r="2"/><circle cx="235" cy="47" r="2"/><circle cx="204" cy="20" r="2"/></g></svg></div><div class="carousel"><div class="product-slide active"><div class="slide-copy"><small>Bring repayments together</small><h3>Loan Consolidation</h3><strong>One EMI</strong><p>Explore combining eligible repayments through a partner lender.</p><a class="btn btn-white" href="/debt-consolidation/">Apply Now →</a></div><div class="consolidate-art" aria-label="Personal Loan, Card Bill, Other EMI and Other EMI rotating around Single EMI"><div class="orbit-track"><span class="orbit-tag t1">Personal Loan</span><span class="orbit-tag t2">Card Bill</span><span class="orbit-tag t3">Card Bill Loan</span></div><span class="center">SINGLE<br>EMI</span></div></div>
-<div class="product-slide"><div class="slide-copy"><small>Explore flexible options</small><h3>Personal Loan</h3><strong>From partner lenders</strong><p>Check options for eligible personal loan requirements.</p><a class="btn btn-white" href="/personal-loan/">Apply Now →</a></div><div class="slide-art">💳</div></div>
-<div class="product-slide"><div class="slide-copy"><small>Manage repayments</small><h3>Credit Card Dues</h3><strong>Explore repayment options</strong><p>Understand routes to manage eligible card balances.</p><a class="btn btn-white" href="/debt-consolidation/">Apply Now →</a></div><div class="slide-art">💳</div></div>
-<div class="product-slide"><div class="slide-copy"><small>Flexible credit</small><h3>Overdraft Loan</h3><strong>Subject to lender terms</strong><p>Explore whether an overdraft facility may fit your needs.</p><a class="btn btn-white" href="/overdraft/">Explore Overdraft →</a></div><div class="slide-art">📊</div></div>
-<div class="slide-dots" id="slideDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button></div></div></div></section>
+<section class="hero hero-premium">
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <div class="hero-kicker"><span class="kicker-dot"></span> DEBT CONSOLIDATION IN INDIA</div>
+      <h1>Multiple EMIs?<br><span>Find a clearer way forward.</span></h1>
+      <p class="hero-lead">Explore whether eligible personal-loan EMIs and credit-card dues could be brought together into one monthly repayment through a partner lender.</p>
+      <div class="hero-actions">
+        <a class="btn btn-blue" href="/debt-consolidation/">Explore debt consolidation <span aria-hidden="true">→</span></a>
+        <a class="hero-secondary" href="/emi-calculator/">Try EMI calculator <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-assurances">
+        <span><i aria-hidden="true">✓</i> For eligible salaried applicants</span>
+        <span><i aria-hidden="true">✓</i> Compare costs before deciding</span>
+        <span><i aria-hidden="true">✓</i> Lender approval applies</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="Illustrative example of several monthly repayments">
+      <div class="visual-topline"><span class="visual-mark">LB</span><span>YOUR EMI OVERVIEW</span><span class="visual-live"><i></i> ILLUSTRATIVE</span></div>
+      <div class="visual-heading"><div><small>Current monthly payments</small><strong>See the bigger picture.</strong></div><span class="visual-arrow" aria-hidden="true">↗</span></div>
+      <div class="emi-list">
+        <div class="emi-row"><span class="emi-icon personal">P</span><span class="emi-name"><b>Personal loan</b><small>Monthly EMI</small></span><strong>₹18,500</strong></div>
+        <div class="emi-row"><span class="emi-icon card">C</span><span class="emi-name"><b>Credit card</b><small>Monthly payment</small></span><strong>₹7,500</strong></div>
+        <div class="emi-row"><span class="emi-icon other">+</span><span class="emi-name"><b>Other EMI</b><small>Monthly payment</small></span><strong>₹6,000</strong></div>
+      </div>
+      <div class="visual-total"><span><small>Illustrative total per month</small><b>₹32,000</b></span><span class="total-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="visual-foot"><span>One enquiry. A clearer view of your options.</span><span aria-hidden="true">✦</span></div>
+      <div class="visual-disclaimer">Example figures only. Not a loan offer or savings estimate.</div>
+    </div>
+  </div>
+  <div class="hero-bottom"><div class="wrap hero-bottom-inner"><span>Built around clarity, not promises.</span><span>Understand your options <b>before you decide.</b></span></div></div>
+</section>
 <div class="partners"><div class="wrap"><div class="partner-title">Our Lending Partners</div><div class="marquee"><span>✦ BANKING PARTNERS</span><span>NBFC NETWORK</span><span>FINANCIAL PARTNERS</span><span>TRUSTED LENDERS</span><span>✦ BANKING PARTNERS</span><span>NBFC NETWORK</span><span>FINANCIAL PARTNERS</span><span>TRUSTED LENDERS</span></div></div></div>
 <section class="section solutions" id="solutions"><div class="wrap"><span class="eyebrow">Explore financial solutions</span><h2>Financial solutions, made simpler.</h2><p class="intro">Pick the product that fits your goal — we can help you understand possible options.</p><div class="solution-grid"><article class="solution"><div class="ico">💰</div><h3>Personal Loan</h3><p>Explore personal loan options from partner lenders.</p><a href="/personal-loan/">Apply Now →</a></article><article class="solution"><div class="ico">🔁</div><h3>Loan Consolidation</h3><p>Single EMI options for eligible existing loan and card dues.</p><a href="/debt-consolidation/">Apply Now →</a></article><article class="solution"><div class="ico">📊</div><h3>Overdraft Loan</h3><p>Explore flexible credit options subject to lender assessment.</p><a href="/overdraft/">Explore Overdraft →</a></article></div></div></section>
 <section class="section flow-section" id="consolidation"><div class="wrap"><span class="eyebrow">Simplify your repayments</span><h2>What is Debt Consolidation?</h2><p class="intro">Combine eligible loan EMIs and credit card dues into a single loan and monthly repayment, if a partner lender approves your application.</p><div class="flow-card reveal"><div class="flow-chips"><span>Personal Loan</span><span>Credit Card</span><span>Other EMI</span></div><div class="flow-arrow">↓</div><div class="flow-single">SINGLE EMI</div><div class="tick">✓</div><div class="flow-benefits"><span>Single EMI</span><span>Lower interest may be possible</span><span>Improve repayment visibility</span><span>Easy payment tracking</span></div></div></div></section>
