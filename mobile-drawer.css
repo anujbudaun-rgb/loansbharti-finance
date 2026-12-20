@@ -72,3 +72,6 @@
   .lb-shared-brand img{width:168px}
 }
 @media(prefers-reduced-motion:reduce){body nav.lb-mobile-drawer,.lb-global-backdrop{transition:none!important}}
+
+/* Information-first navigation: remove promotional enquiry card from shared inner-page drawer. */
+.lb-global-nav>.drawer-offer,body nav.lb-mobile-drawer>.drawer-offer{display:none!important}
