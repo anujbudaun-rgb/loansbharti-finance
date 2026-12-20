@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',()=>{const menu=document.getElement
 // Accessible scroll-reveal motion for all LoansBharti pages.
 document.addEventListener('DOMContentLoaded',()=>{
   const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduceMotion||!('IntersectionObserver' in window)) return;
+  if(reduceMotion||window.innerWidth<=760||!('IntersectionObserver' in window)) return;
   const targets=document.querySelectorAll('main section .wrap > :is(.heading,.cards,.content,.hero-grid,.tool-grid,.calculator,.apply-grid), main section .wrap > .cards > *, main section .wrap > .content > h2, main section .wrap > .content > p, main section .wrap > .content > ul, main section .wrap > .content > ol');
   if(!targets.length) return;
   document.body.classList.add('lb-motion-ready');
