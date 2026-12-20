@@ -1,23 +1,33 @@
 document.addEventListener('DOMContentLoaded',()=>{
- const menu=document.getElementById('menu'),links=document.getElementById('links');
- const backdrop=document.getElementById('navBackdrop'),close=document.getElementById('drawerClose');
+ const menu=document.getElementById('menu');
+ const links=document.getElementById('links')||document.getElementById('nav');
+ const backdrop=document.getElementById('navBackdrop');
+ const close=document.getElementById('drawerClose');
  if(menu&&links){
   let opened=false;
+  // Rich drawer pages: move drawer and backdrop out of header stacking contexts.
+  if(backdrop){
+   document.body.appendChild(backdrop);
+   document.body.appendChild(links);
+  }
   const setMenu=(open)=>{
    opened=!!open;
    links.classList.toggle('open',opened);
    menu.setAttribute('aria-expanded',String(opened));
    menu.setAttribute('aria-label',opened?'Close menu':'Open menu');
-   menu.textContent=opened?'×':'☰';
+   if(menu.tagName!=='A') menu.textContent=opened?'×':'☰';
    if(backdrop)backdrop.hidden=!opened;
    document.body.classList.toggle('drawer-open',opened);
   };
-  menu.addEventListener('click',()=>setMenu(!opened));
+  menu.addEventListener('click',event=>{
+   if(menu.tagName==='A')event.preventDefault();
+   setMenu(!opened);
+  });
   if(close)close.addEventListener('click',()=>setMenu(false));
-  if(backdrop)backdrop.addEventListener('click',(event)=>{event.preventDefault();setMenu(false);});
+  if(backdrop)backdrop.addEventListener('click',event=>{event.preventDefault();setMenu(false);});
   links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&opened)setMenu(false);});
-  window.addEventListener('resize',()=>{if(window.innerWidth>760&&opened)setMenu(false);},{passive:true});
+  window.addEventListener('resize',()=>{if(window.innerWidth>900&&opened)setMenu(false);},{passive:true});
  }
  const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
 });
