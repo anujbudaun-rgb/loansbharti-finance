@@ -66,6 +66,22 @@
  body #navBackdrop:not([hidden]){display:block!important}
  body.drawer-open #menu{position:fixed!important;top:12px!important;left:calc(min(78vw,340px) - 54px)!important;z-index:10030!important;background:#fff!important}
 }
+
+/* Fix legacy #links drawer rules conflicting with the shared drawer controller. */
+@media(max-width:1000px){
+ body #links.nav.lb-mobile-drawer{position:fixed!important;inset:0 auto 0 0!important;width:min(82vw,360px)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:0 0 calc(22px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;z-index:10020!important;transform:translateX(-105%)!important;visibility:hidden!important;opacity:0!important;background:#fff!important;border-radius:0 24px 24px 0!important}
+ body #links.nav.lb-mobile-drawer.lb-drawer-open{transform:translateX(0)!important;visibility:visible!important;opacity:1!important}
+ body #links.nav.lb-mobile-drawer>.drawer-head{display:flex!important;position:relative!important;align-items:center!important;justify-content:space-between!important;min-height:76px!important;padding:12px 18px 10px!important}
+ body #links.nav.lb-mobile-drawer>.drawer-link{display:flex!important;align-items:center!important;min-height:56px!important;padding:10px 20px!important;border:0!important;border-bottom:2px solid #d9eaff!important;color:#171d28!important;font-size:15px!important;background:#fff!important}
+ body #links.nav.lb-mobile-drawer>.drawer-product-group{display:block!important;border-bottom:2px solid #d9eaff!important}
+ body #links.nav.lb-mobile-drawer>.drawer-product-group>.drawer-products{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;padding:10px 20px!important;color:#4a8edc!important}
+ body #links.nav.lb-mobile-drawer .drawer-submenu{position:static!important;display:grid!important;padding:0 16px 7px 52px!important;background:#f7fbff!important}
+ body #links.nav.lb-mobile-drawer .drawer-submenu a{display:flex!important;align-items:center!important;min-height:39px!important;padding:8px 0!important;color:#29466f!important}
+ body #links.nav.lb-mobile-drawer .drawer-head img{display:block!important;width:min(160px,calc(100% - 52px))!important;max-height:42px!important;object-fit:contain!important}
+ body #links.nav.lb-mobile-drawer .menu-close-link{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-height:42px!important;border:0!important;background:transparent!important;color:#152238!important;font-size:34px!important}
+ body #links.nav.lb-mobile-drawer>.drawer-offer{display:flex!important}
+ body #navBackdrop[hidden]{display:none!important}
+}
 </style>
 <script type="application/ld+json">
 {
