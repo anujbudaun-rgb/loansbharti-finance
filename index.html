@@ -597,3 +597,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 </body></html>
+<script>
+/* Light Christmas snowfall, contained to the viewport and never affecting layout. */
+(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas');c.id='lb-christmas-snow';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:58';document.body.appendChild(c);var x=c.getContext('2d');if(!x){c.remove();return}var w=0,h=0,d=1,flakes=[],raf=0,paused=false;function make(init){return{x:Math.random()*w,y:init?Math.random()*h:-8,r:Math.random()*2+.6,vy:Math.random()*.7+.3,vx:Math.random()*.4-.2,a:Math.random()*.45+.25,p:Math.random()*6.28}}function size(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);var n=w<650?32:65;while(flakes.length<n)flakes.push(make(true));flakes.length=n}function draw(){if(paused)return;x.clearRect(0,0,w,h);flakes.forEach(function(f,i){f.p+=.012;f.x+=f.vx+Math.sin(f.p)*.2;f.y+=f.vy;if(f.y>h+8)flakes[i]=make(false);else{x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fillStyle='rgba(255,255,255,'+f.a+')';x.fill()}});raf=requestAnimationFrame(draw)}size();draw();addEventListener('resize',size,{passive:true});document.addEventListener('visibilitychange',function(){if(document.hidden){paused=true;cancelAnimationFrame(raf)}else if(paused){paused=false;draw()}})})();
+</script>
