@@ -224,45 +224,39 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   let host=header.querySelector('.headin,.head,.bar,.lb-shared-header-inner,.wrap')||header;
   let nav=header.querySelector('nav');
-  if(!nav){
-    nav=document.createElement('nav');
-    nav.className='nav lb-global-nav';
-    nav.setAttribute('aria-label','Main navigation');
-    nav.innerHTML='<a href="/">Home</a><a href="/personal-loan/">Personal Loan</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/overdraft/">Overdraft</a><a href="/emi-calculator/">EMI Calculator</a><a href="/debt-management/">Debt Hub</a><a href="/finance/">Finance Hub</a><a href="/about/">About Us</a><a href="/contact/">Contact</a><a href="/faq/">FAQs</a><a class="lb-nav-apply" href="/contact/#leadForm">Apply Now</a>';
-    host.appendChild(nav);
-  }
+  if(!nav){nav=document.createElement('nav');nav.className='nav';nav.setAttribute('aria-label','Main navigation');host.appendChild(nav);}
   nav.classList.add('lb-mobile-drawer','lb-global-nav');
-  if(!nav.id) nav.id='lb-main-navigation';
+  if(!nav.id)nav.id='lb-main-navigation';
+  nav.innerHTML='<div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="396" height="100"></a><button class="menu-close-link" type="button" aria-label="Close navigation menu">×</button></div>'+
+    '<a class="drawer-link" href="/"><span class="drawer-icon" aria-hidden="true">⌂</span><span>Home</span></a>'+
+    '<details class="drawer-product-group"><summary class="drawer-products">Explore Products <span aria-hidden="true">›</span></summary><div class="drawer-submenu">'+
+    '<a href="/personal-loan/"><span>◉</span>Personal Loan</a><a href="/debt-consolidation/"><span>↔</span>Debt Consolidation</a><a href="/overdraft/"><span>▣</span>Overdraft Options</a><a href="/emi-calculator/"><span>▤</span>EMI Calculator</a></div></details>'+
+    '<a class="drawer-link" href="/debt-management/"><span class="drawer-icon" aria-hidden="true">▤</span><span>Debt Management Hub</span></a>'+
+    '<a class="drawer-link" href="/finance/"><span class="drawer-icon" aria-hidden="true">▧</span><span>Learning Center</span></a>'+
+    '<a class="drawer-link" href="/about/"><span class="drawer-icon" aria-hidden="true">♧</span><span>About Us</span></a>'+
+    '<a class="drawer-link" href="/contact/"><span class="drawer-icon" aria-hidden="true">☏</span><span>Contact Us</span></a>'+
+    '<a class="drawer-link" href="/faq/"><span class="drawer-icon" aria-hidden="true">?</span><span>FAQs</span></a>'+
+    '<div class="drawer-offer"><div class="offer-copy"><small>LOANSBHARTI</small><strong>Explore debt consolidation</strong><b>One monthly repayment</b><a href="/debt-consolidation/">Check Options <span>›</span></a></div><div class="offer-art" aria-hidden="true"><span class="rupee">₹</span><span class="coin coin-one">₹</span><span class="coin coin-two">₹</span></div></div>';
   nav.querySelectorAll('a[href]').forEach(function(link){
     try{if(new URL(link.href,location.href).pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'')&&location.pathname!=='/')link.setAttribute('aria-current','page');}catch(e){}
   });
   let trigger=header.querySelector('button.menu,button[aria-controls]');
   if(!trigger){
-    trigger=document.createElement('button');
-    trigger.type='button';trigger.className='menu lb-global-menu';trigger.textContent='☰';
-    trigger.setAttribute('aria-label','Open navigation menu');
-    host.insertBefore(trigger,nav);
-  }else{
-    trigger.classList.add('lb-global-menu');trigger.type='button';
-  }
-  trigger.setAttribute('aria-controls',nav.id);
-  trigger.setAttribute('aria-expanded','false');
-  trigger.setAttribute('aria-label','Open navigation menu');
+    trigger=document.createElement('button');trigger.type='button';trigger.className='menu lb-global-menu';trigger.textContent='☰';
+    trigger.setAttribute('aria-label','Open navigation menu');host.insertBefore(trigger,nav);
+  }else{trigger.classList.add('lb-global-menu');trigger.type='button';}
+  trigger.setAttribute('aria-controls',nav.id);trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','Open navigation menu');
   let backdrop=header.querySelector('.lb-global-backdrop');
   if(!backdrop){backdrop=document.createElement('div');backdrop.className='lb-global-backdrop';backdrop.setAttribute('aria-hidden','true');header.appendChild(backdrop);}
   function setOpen(open){
-    document.body.classList.toggle('lb-drawer-open',open);
-    nav.classList.toggle('lb-drawer-open',open);
-    backdrop.classList.toggle('lb-drawer-open',open);
-    trigger.setAttribute('aria-expanded',String(open));
-    trigger.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
-    trigger.textContent=open?'×':'☰';
-    if(open){const first=nav.querySelector('a');if(first)first.focus();}
+    document.body.classList.toggle('lb-drawer-open',open);nav.classList.toggle('lb-drawer-open',open);backdrop.classList.toggle('lb-drawer-open',open);
+    trigger.setAttribute('aria-expanded',String(open));trigger.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');trigger.textContent=open?'×':'☰';
+    if(open){const first=nav.querySelector('.drawer-link');if(first)first.focus();}
     else trigger.focus({preventScroll:true});
   }
   trigger.addEventListener('click',function(){setOpen(!nav.classList.contains('lb-drawer-open'));});
   backdrop.addEventListener('click',function(){setOpen(false);});
-  nav.addEventListener('click',function(event){if(event.target.closest('a[href]'))setOpen(false);});
+  nav.addEventListener('click',function(event){if(event.target.closest('a[href],.menu-close-link'))setOpen(false);});
   document.addEventListener('keydown',function(event){if(event.key==='Escape'&&nav.classList.contains('lb-drawer-open'))setOpen(false);});
-  window.addEventListener('resize',function(){if(window.innerWidth>900&&nav.classList.contains('lb-drawer-open'))setOpen(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>1000&&nav.classList.contains('lb-drawer-open'))setOpen(false);});
 });
