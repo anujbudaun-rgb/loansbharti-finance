@@ -341,6 +341,23 @@ footer{background:#10284e}
 @media(min-width:980px){.desktop-nav{display:flex}.menu-open-link{display:none}.hero-premium{padding-top:75px}.hero-premium .wrap{max-width:1120px}.hero-layout{grid-template-columns:1.08fr .92fr;gap:55px;padding-bottom:66px}.hero-visual{justify-self:end}.hero-premium h1{font-size:clamp(44px,4.5vw,60px)}}
 @media(max-width:759px){header{height:68px}.hero-premium{padding-top:42px}.hero-layout{gap:28px;padding-bottom:35px}.hero-premium h1{font-size:clamp(35px,9vw,47px);letter-spacing:-1.2px;margin:17px 0 13px}.hero-premium .hero-lead{font-size:14px;line-height:1.7}.hero-premium .hero-actions{gap:15px;margin-top:21px}.hero-premium .hero-actions .btn{width:100%}.hero-secondary{padding:5px 0}.hero-assurances{display:grid;gap:8px;margin-top:20px}.hero-visual{max-width:520px;padding:19px 16px 14px;border-radius:16px}.visual-heading{margin:17px 0 13px}.visual-heading strong{font-size:16px}.emi-row{padding:10px 9px}.hero-bottom-inner{display:grid;gap:4px;padding:13px 0}.section{padding:55px 0}}
 @media(max-width:380px){.hero-premium h1{font-size:34px}.hero-visual{padding-left:13px;padding-right:13px}.emi-row>strong{font-size:11px}}
+
+/* Signature LoansBharti rotating EMI consolidation visual */
+.lb-orbit{height:174px;width:100%;display:grid;place-items:center;position:relative;margin:6px auto 9px;isolation:isolate}
+.lb-orbit:before{content:"";position:absolute;width:150px;height:150px;border:1px dashed #d5e3f5;border-radius:50%;box-shadow:0 0 0 15px #f7faff}
+.lb-orbit-ring{position:absolute;width:150px;height:150px;border-radius:50%;animation:lbOrbitSpin 14s linear infinite}
+.lb-orbit-ring:before{content:"";position:absolute;inset:14px;border:1px solid #d9e6f6;border-radius:50%}
+.lb-orbit-tag{position:absolute;display:grid;place-items:center;min-width:91px;min-height:32px;padding:5px 9px;border:1px solid #e3eaf4;border-radius:9px;background:#fff;color:#38506f;box-shadow:0 5px 13px rgba(23,48,86,.09);font-size:9px;font-weight:800;white-space:nowrap;animation:lbOrbitCounter 14s linear infinite}
+.lb-orbit-tag.tag-a{left:50%;top:-1px;transform:translateX(-50%)}
+.lb-orbit-tag.tag-b{right:-19px;bottom:16px}
+.lb-orbit-tag.tag-c{left:-19px;bottom:16px}
+.lb-orbit-core{position:relative;z-index:2;width:78px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(145deg,#1556c0,#0b347c);color:#fff;box-shadow:0 10px 25px rgba(21,86,192,.24);text-align:center}
+.lb-orbit-core small{font-size:7px;letter-spacing:.12em;color:#c9e2ff;font-weight:800}
+.lb-orbit-core b{font:800 14px/1.05 Poppins,Inter,sans-serif;letter-spacing:.01em;margin-top:3px}
+@keyframes lbOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes lbOrbitCounter{to{rotate:-360deg}}
+@media(max-width:759px){.lb-orbit{height:160px}.lb-orbit:before,.lb-orbit-ring{width:136px;height:136px}.lb-orbit-tag{min-width:83px;font-size:8px}.lb-orbit-tag.tag-b{right:-12px}.lb-orbit-tag.tag-c{left:-12px}}
+@media(prefers-reduced-motion:reduce){.lb-orbit-ring,.lb-orbit-tag{animation:none!important}}
 </style><meta property="og:image:secure_url" content="https://www.loansbharti.com/assets/loansbharti-logo.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="LoansBharti - Loan consolidation and enquiry services">
@@ -387,7 +404,10 @@ footer{background:#10284e}
         <div class="emi-row"><span class="emi-icon card">C</span><span class="emi-name"><b>Credit card</b><small>Monthly payment</small></span><strong>₹7,500</strong></div>
         <div class="emi-row"><span class="emi-icon other">+</span><span class="emi-name"><b>Other EMI</b><small>Monthly payment</small></span><strong>₹6,000</strong></div>
       </div>
-      <div class="visual-total"><span><small>Illustrative total per month</small><b>₹32,000</b></span><span class="total-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="lb-orbit" aria-label="Personal loan, credit card and other EMI revolving into one single EMI">
+ <div class="lb-orbit-ring"><span class="lb-orbit-tag tag-a">Personal Loan</span><span class="lb-orbit-tag tag-b">Card Bill</span><span class="lb-orbit-tag tag-c">Other EMI</span></div>
+ <div class="lb-orbit-core"><small>TOGETHER</small><b>SINGLE<br>EMI</b></div>
+</div><div class="visual-total"><span><small>Illustrative total per month</small><b>₹32,000</b></span><span class="total-lines" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <div class="visual-foot"><span>One enquiry. A clearer view of your options.</span><span aria-hidden="true">✦</span></div>
       <div class="visual-disclaimer">Example figures only. Not a loan offer or savings estimate.</div>
     </div>
