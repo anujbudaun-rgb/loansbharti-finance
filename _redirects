@@ -1,4 +1,14 @@
 # Canonical routes for primary site pages use trailing slashes.
+# Explicit static-page rewrites keep the main information routes resolvable.
+/about /about/index.html 200
+/about/ /about/index.html 200
+/faq /faq/index.html 200
+/faq/ /faq/index.html 200
+/contact /contact/index.html 200
+/contact/ /contact/index.html 200
+/overdraft /overdraft/index.html 200
+/overdraft/ /overdraft/index.html 200
+
 # Cloudflare Static Assets serves folder index.html files at these paths.
 # Legacy standalone HTML copies redirect to the canonical folder URLs.
 
