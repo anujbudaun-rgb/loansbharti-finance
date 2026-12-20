@@ -211,3 +211,51 @@ document.addEventListener('click',function(event){
  else if(href.indexOf('/emi-calculator/')!==-1) eventName='lb_emi_calculator_cta_click';
  if(eventName){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:eventName,link_url:href,page_path:location.pathname});}
 },true);
+
+/* Shared accessible mobile drawer for inner pages. The homepage keeps its custom menu. */
+document.addEventListener('DOMContentLoaded',function(){
+  const header=document.querySelector('header');
+  if(!header||header.querySelector('.menu-open-link')) return;
+  const nav=header.querySelector('nav.nav');
+  if(!nav) return;
+  nav.classList.add('lb-mobile-drawer');
+  if(!nav.id) nav.id='lb-main-navigation';
+  let trigger=header.querySelector('button.menu,button[aria-controls]');
+  if(!trigger){
+    trigger=document.createElement('button');
+    trigger.type='button';
+    trigger.className='menu lb-global-menu';
+    trigger.textContent='☰';
+    trigger.setAttribute('aria-label','Open navigation menu');
+    const host=nav.parentElement||header;
+    host.insertBefore(trigger,nav);
+  }else{
+    trigger.classList.add('lb-global-menu');
+    trigger.setAttribute('type','button');
+  }
+  trigger.setAttribute('aria-controls',nav.id);
+  trigger.setAttribute('aria-expanded','false');
+  trigger.setAttribute('aria-label','Open navigation menu');
+  let backdrop=header.querySelector('.lb-global-backdrop');
+  if(!backdrop){
+    backdrop=document.createElement('div');
+    backdrop.className='lb-global-backdrop';
+    backdrop.setAttribute('aria-hidden','true');
+    header.appendChild(backdrop);
+  }
+  function setOpen(open){
+    document.body.classList.toggle('lb-drawer-open',open);
+    nav.classList.toggle('lb-drawer-open',open);
+    backdrop.classList.toggle('lb-drawer-open',open);
+    trigger.setAttribute('aria-expanded',String(open));
+    trigger.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+    trigger.textContent=open?'×':'☰';
+  }
+  trigger.addEventListener('click',function(){setOpen(!nav.classList.contains('lb-drawer-open'));});
+  backdrop.addEventListener('click',function(){setOpen(false);});
+  nav.addEventListener('click',function(event){
+    if(event.target.closest('a[href]')) setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')setOpen(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)setOpen(false);});
+});
