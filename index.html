@@ -565,56 +565,7 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
 })();
 </script>
 
-<script>
-/* Light Christmas snowfall, contained to the viewport and never affecting layout. */
-(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas');c.id='lb-christmas-snow';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:58';document.body.appendChild(c);var x=c.getContext('2d');if(!x){c.remove();return}var w=0,h=0,d=1,flakes=[],raf=0,paused=false;function make(init){return{x:Math.random()*w,y:init?Math.random()*h:-8,r:Math.random()*2+.6,vy:Math.random()*.7+.3,vx:Math.random()*.4-.2,a:Math.random()*.45+.25,p:Math.random()*6.28}}function size(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);var n=w<650?32:65;while(flakes.length<n)flakes.push(make(true));flakes.length=n}function draw(){if(paused)return;x.clearRect(0,0,w,h);flakes.forEach(function(f,i){f.p+=.012;f.x+=f.vx+Math.sin(f.p)*.2;f.y+=f.vy;if(f.y>h+8)flakes[i]=make(false);else{x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fillStyle='rgba(255,255,255,'+f.a+')';x.fill()}});raf=requestAnimationFrame(draw)}size();draw();addEventListener('resize',size,{passive:true});document.addEventListener('visibilitychange',function(){if(document.hidden){paused=true;cancelAnimationFrame(raf)}else if(paused){paused=false;draw()}})})();
-</script><script>
-/* Homepage EMI calculator: bind the visible range controls to the live estimate. */
-(function(){
-  function initLoansBhartiEmi(){
-    var amount=document.getElementById('amount');
-    var rate=document.getElementById('rate');
-    var tenure=document.getElementById('tenure');
-    if(!amount||!rate||!tenure||!document.getElementById('emiOut'))return;
-    var money=function(v){return '₹'+Math.round(v).toLocaleString('en-IN');};
-    function update(){
-      var principal=Math.max(0,Number(amount.value)||0);
-      var annualRate=Math.max(0,Number(rate.value)||0);
-      var months=Math.max(1,Number(tenure.value)||1);
-      var monthlyRate=annualRate/1200;
-      var emi=monthlyRate===0?principal/months:principal*monthlyRate*Math.pow(1+monthlyRate,months)/(Math.pow(1+monthlyRate,months)-1);
-      var total=emi*months;
-      var interest=Math.max(0,total-principal);
-      var years=months/12;
-      var amountOut=document.getElementById('amountOut');
-      var rateOut=document.getElementById('rateOut');
-      var tenureOut=document.getElementById('tenureOut');
-      var emiOut=document.getElementById('emiOut');
-      var principalOut=document.getElementById('principalOut');
-      var interestOut=document.getElementById('interestTotalOut');
-      var totalOut=document.getElementById('totalOut');
-      var emiSmall=document.getElementById('emiSmallOut');
-      if(amountOut)amountOut.textContent=money(principal);
-      if(rateOut)rateOut.textContent=annualRate.toFixed(2).replace(/\\.00$/,'').replace(/(\\.\\d)0$/,'$1')+'%';
-      if(tenureOut)tenureOut.textContent=months%12===0?(months/12)+' '+(months===12?'Year':'Years'):months+' Months';
-      if(emiOut)emiOut.textContent=money(emi);
-      if(principalOut)principalOut.textContent=money(principal);
-      if(interestOut)interestOut.textContent=money(interest);
-      if(totalOut)totalOut.textContent=money(total);
-      if(emiSmall)emiSmall.textContent=money(emi);
-      var circumference=2*Math.PI*48;
-      var principalArc=document.getElementById('principalArc');
-      var interestArc=document.getElementById('interestArc');
-      var principalShare=total>0?principal/total:1;
-      if(principalArc)principalArc.setAttribute('stroke-dasharray',(circumference*principalShare)+' '+circumference);
-      if(interestArc)interestArc.setAttribute('stroke-dasharray',(circumference*(1-principalShare))+' '+circumference);
-    }
-    [amount,rate,tenure].forEach(function(el){el.addEventListener('input',update);el.addEventListener('change',update);});
-    update();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLoansBhartiEmi);else initLoansBhartiEmi();
-})();
-</script>
+
 
 <script>
 
