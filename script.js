@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   ['/about/','About'],
   ['/contact/','Contact']
  ];
- const current=location.pathname.replace(/index\\.html$/,'').replace(/\\/$/,'')||'/';
+ const current=location.pathname.replace('index.html','').replace(/\/$/,'')||'/';
  nav.innerHTML='<div class="lb-drawer-top"><button class="lb-drawer-close" type="button" aria-label="Close menu">×</button></div>'+
-  drawerLinks.map(([href,label])=>'<a class="lb-drawer-link" href="'+href+'"'+(current===href.replace(/\\/$/,'')?' aria-current="page"':'')+'>'+label+'</a>').join('')+
+  drawerLinks.map(([href,label])=>'<a class="lb-drawer-link" href="'+href+'"'+(current===(href.endsWith('/')?href.slice(0,-1):href)?' aria-current="page"':'')+'>'+label+'</a>').join('')+
   '<a class="lb-drawer-apply" href="/contact/#leadForm">Apply Now</a>';
  nav.setAttribute('aria-label','Main navigation');
  nav.classList.add('lb-mobile-drawer');
