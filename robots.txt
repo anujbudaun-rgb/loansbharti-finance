@@ -1,3 +1,17 @@
 User-agent: *
 Allow: /
+
+# Search and answer-engine crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://www.loansbharti.com/sitemap.xml
