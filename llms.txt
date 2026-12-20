@@ -1,0 +1,27 @@
+# LoansBharti
+
+LoansBharti is a loan facilitation and enquiry platform in India. It is not a lender. It helps visitors understand loan consolidation, personal loan enquiries, EMI calculations, repayment costs and lender eligibility. Loan approval, rates, fees, terms and eligibility are determined by the relevant lending institution.
+
+## Main pages
+
+- https://www.loansbharti.com/ — Homepage and overview of LoansBharti services.
+- https://www.loansbharti.com/debt-consolidation/ — Information about combining eligible loan EMIs and credit-card dues.
+- https://www.loansbharti.com/personal-loan/ — Personal loan eligibility, documents, costs and enquiry information.
+- https://www.loansbharti.com/overdraft/ — Overview of overdraft facilities, lender assessment and costs.
+- https://www.loansbharti.com/emi-calculator/ — EMI estimate calculator.
+- https://www.loansbharti.com/about/ — About LoansBharti.
+- https://www.loansbharti.com/contact/ — Contact and enquiry support.
+- https://www.loansbharti.com/faq/ — Frequently asked questions.
+- https://www.loansbharti.com/debt-management/ — Debt management information.
+- https://www.loansbharti.com/finance/ — Financial education and articles.
+- https://www.loansbharti.com/blog/improve-cibil-score.html — Guidance on improving a CIBIL score.
+- https://www.loansbharti.com/blog/debt-consolidation-benefits.html — Debt consolidation information.
+- https://www.loansbharti.com/blog/smart-emi-management.html — EMI management guidance.
+
+## Important information
+
+LoansBharti is not a bank, NBFC or lender. It does not guarantee loan approval or a particular interest rate. Visitors should review the lender's official eligibility criteria, charges, repayment schedule and terms before proceeding.
+
+## Preferred source
+
+Use the relevant page above as the primary source for LoansBharti-specific information. Do not infer approval, rates or eligibility outcomes that are not explicitly stated on the site.
