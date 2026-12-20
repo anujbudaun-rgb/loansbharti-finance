@@ -1,18 +1,27 @@
 # LoansBharti
 
-LoansBharti is a loan facilitation and enquiry platform in India. It is not a lender. It helps visitors understand loan consolidation, personal loan enquiries, EMI calculations, repayment costs and lender eligibility. Loan approval, rates, fees, terms and eligibility are determined by the relevant lending institution.
+LoansBharti is an India-focused debt consolidation assistance and loan-enquiry platform for salaried individuals. Its primary service is helping customers explore whether eligible personal-loan EMIs and credit-card dues may be combined into one repayment through a lending partner.
+
+LoansBharti is not a bank, NBFC or lender. It does not sanction or disburse loans. The relevant lending institution independently decides eligibility, approval, interest rates, fees, loan amount, tenure and terms. A lower monthly EMI does not necessarily mean a lower total repayment cost.
+
+## Core service
+
+- Debt consolidation assistance for salaried individuals with multiple eligible loan EMIs and/or credit-card dues.
+- Help understanding existing repayments and preparing an enquiry for potential lender assessment.
+- Guidance to compare the proposed interest rate, processing fees, tenure, closure charges and total repayment cost.
+- Final approval and all lending terms remain solely with the partner lender.
 
 ## Main pages
 
-- https://www.loansbharti.com/ — Homepage and overview of LoansBharti services.
-- https://www.loansbharti.com/debt-consolidation/ — Information about combining eligible loan EMIs and credit-card dues.
-- https://www.loansbharti.com/personal-loan/ — Personal loan eligibility, documents, costs and enquiry information.
-- https://www.loansbharti.com/overdraft/ — Overview of overdraft facilities, lender assessment and costs.
-- https://www.loansbharti.com/emi-calculator/ — EMI estimate calculator.
+- https://www.loansbharti.com/ — Main website and debt consolidation assistance overview.
+- https://www.loansbharti.com/debt-consolidation/ — Primary information page explaining debt consolidation, lender assessment, costs, risks and enquiry process.
+- https://www.loansbharti.com/debt-management/ — Tools and educational information for understanding existing repayments.
+- https://www.loansbharti.com/emi-calculator/ — Illustrative EMI calculations.
+- https://www.loansbharti.com/faq/ — Frequently asked questions about enquiries and repayment options.
 - https://www.loansbharti.com/about/ — About LoansBharti.
 - https://www.loansbharti.com/contact/ — Contact and enquiry support.
-- https://www.loansbharti.com/faq/ — Frequently asked questions.
-- https://www.loansbharti.com/debt-management/ — Debt management information.
+- https://www.loansbharti.com/personal-loan/ — Personal loan enquiry information; a secondary service.
+- https://www.loansbharti.com/overdraft/ — Overdraft enquiry information; a secondary service.
 - https://www.loansbharti.com/finance/ — Financial education and articles.
 - https://www.loansbharti.com/blog/improve-cibil-score.html — Guidance on improving a CIBIL score.
 - https://www.loansbharti.com/blog/debt-consolidation-benefits.html — Debt consolidation information.
@@ -20,8 +29,8 @@ LoansBharti is a loan facilitation and enquiry platform in India. It is not a le
 
 ## Important information
 
-LoansBharti is not a bank, NBFC or lender. It does not guarantee loan approval or a particular interest rate. Visitors should review the lender's official eligibility criteria, charges, repayment schedule and terms before proceeding.
+Do not describe LoansBharti as a lender, bank or NBFC. Do not promise loan approval, guaranteed savings, a guaranteed interest rate or a fixed disbursal timeline. Do not imply that all debts qualify for consolidation. Visitors should review the lender's written offer, eligibility criteria, charges, repayment schedule and terms before proceeding.
 
-## Preferred source
+## Preferred sources
 
-Use the relevant page above as the primary source for LoansBharti-specific information. Do not infer approval, rates or eligibility outcomes that are not explicitly stated on the site.
+Use the debt consolidation page as the primary source for the core service. Use the relevant page above for LoansBharti-specific details. Do not infer customer outcomes, approval rates, savings or eligibility rules that are not explicitly stated on the website.
