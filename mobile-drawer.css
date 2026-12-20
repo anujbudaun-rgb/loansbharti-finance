@@ -1,0 +1,43 @@
+/* LoansBharti shared mobile slide-out navigation — matches the homepage drawer */
+@media(max-width:900px){
+ body.lb-drawer-open{overflow:hidden!important}
+ body #links.nav,body #nav.nav{
+  position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;
+  width:min(84vw,594px)!important;height:100dvh!important;max-height:100dvh!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  gap:0!important;padding:0 30px 32px!important;margin:0!important;overflow-y:auto!important;overscroll-behavior:contain;
+  background:#fff!important;border:0!important;border-radius:0 28px 28px 0!important;
+  box-shadow:14px 0 36px rgba(5,25,58,.18)!important;white-space:normal!important;
+  z-index:10020!important;transform:translateX(-105%);visibility:hidden;opacity:0;
+  transition:transform .28s ease,opacity .2s ease,visibility .28s;
+ }
+ body #links.nav.lb-drawer-open,body #nav.nav.lb-drawer-open{
+  transform:translateX(0)!important;visibility:visible!important;opacity:1!important;
+ }
+ .lb-drawer-top{height:150px;min-height:150px;display:flex;justify-content:flex-end;align-items:flex-start;padding-top:20px}
+ .lb-drawer-close{width:78px;height:76px;display:grid;place-items:center;border:1px solid #e0e5ed;border-radius:22px;background:#fff;color:#17396b;font-size:48px;font-weight:300;line-height:1;box-shadow:0 4px 14px rgba(18,44,80,.06)}
+ body #links.nav a.lb-drawer-link,body #nav.nav a.lb-drawer-link{
+  display:flex!important;align-items:center;min-height:94px;padding:12px 18px!important;margin:0!important;
+  border:0!important;border-bottom:1px solid #e2e5e9!important;border-radius:0!important;
+  background:transparent!important;color:#29364b!important;font-size:25px!important;font-weight:600!important;
+  line-height:1.25;text-decoration:none!important;white-space:normal;
+ }
+ body #links.nav a.lb-drawer-link:last-of-type,body #nav.nav a.lb-drawer-link:last-of-type{border-bottom:1px solid #e2e5e9!important}
+ body #links.nav a.lb-drawer-apply,body #nav.nav a.lb-drawer-apply{
+  display:flex!important;align-items:center;justify-content:center;min-height:88px;margin:20px 0 0!important;padding:12px 18px!important;
+  border:0!important;border-radius:60px!important;background:linear-gradient(105deg,#1d5bc8,#2c8be9)!important;
+  color:#fff!important;font-size:25px!important;font-weight:700!important;text-align:center;
+ }
+ .lb-drawer-backdrop{position:fixed;inset:0;background:rgba(4,14,34,.42);backdrop-filter:blur(1px);z-index:10010;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
+ .lb-drawer-backdrop.lb-drawer-open{opacity:1;visibility:visible}
+ body.lb-drawer-open #menu{position:fixed!important;top:20px!important;left:calc(min(84vw,594px) - 78px)!important;z-index:10030!important}
+ body.lb-drawer-open #menu{opacity:0!important;pointer-events:none!important}
+}
+@media(max-width:560px){
+ body #links.nav,body #nav.nav{padding-left:22px!important;padding-right:22px!important}
+ .lb-drawer-top{height:145px;min-height:145px}
+ body #links.nav a.lb-drawer-link,body #nav.nav a.lb-drawer-link{min-height:78px;font-size:21px!important}
+ body #links.nav a.lb-drawer-apply,body #nav.nav a.lb-drawer-apply{min-height:76px;font-size:22px!important}
+ .lb-drawer-close{width:68px;height:68px;font-size:43px}
+}
+@media(prefers-reduced-motion:reduce){.lb-drawer-backdrop,body #links.nav,body #nav.nav{transition:none!important}}
