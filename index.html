@@ -566,6 +566,92 @@ header .nav{z-index:1004}
 }
 </style>
 
+
+<style id="lb-premium-homepage-sections">
+.lb-proof-strip{background:#fff;border-bottom:1px solid #e8edf5;padding:17px 0}
+.lb-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lb-proof-grid>div{display:flex;align-items:center;gap:12px;min-width:0;padding:4px 14px;border-right:1px solid #e8edf5}
+.lb-proof-grid>div:last-child{border:0}
+.lb-proof-icon{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:12px;background:#edf4ff;color:#1558bf;font:800 12px Poppins,sans-serif}
+.lb-proof-grid b,.lb-proof-grid small{display:block}
+.lb-proof-grid b{font-size:13px;color:#172b4d}
+.lb-proof-grid small{font-size:11px;line-height:1.45;color:#718099;margin-top:2px}
+.lb-health-section{padding:64px 0 58px;background:linear-gradient(180deg,#f5f8fd 0%,#fff 100%)}
+.lb-health-heading,.lb-journey-heading{text-align:center;max-width:720px;margin:0 auto 26px}
+.lb-health-heading h2,.lb-journey-heading h2{font:800 clamp(25px,3.2vw,36px)/1.15 Poppins,sans-serif;letter-spacing:-.8px;color:#12264a;margin:9px 0}
+.lb-health-heading p,.lb-journey-heading p{font-size:14px;color:#687892;margin:0 auto;max-width:620px}
+.lb-health-card{max-width:960px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid #e2e9f4;border-radius:24px;overflow:hidden;box-shadow:0 20px 55px rgba(14,47,100,.09)}
+.lb-health-inputs{padding:30px 34px}
+.lb-health-kicker{font-size:10px;font-weight:800;letter-spacing:.15em;color:#6780a4;margin-bottom:20px}
+.lb-health-inputs label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:750;color:#233957;margin:0 0 8px}
+.lb-health-inputs label span{font-size:10px;color:#8391a6;font-weight:600}
+.lb-health-field{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #dce5f1;border-radius:12px;margin-bottom:19px;background:#fbfcff}
+.lb-health-field:focus-within{border-color:#3779dc;box-shadow:0 0 0 3px #e8f1ff}
+.lb-health-field>span{font-weight:800;color:#54709b}
+.lb-health-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#142b50;font:700 17px Inter,Arial,sans-serif}
+.lb-health-field input::-webkit-inner-spin-button,.lb-health-field input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.lb-health-note{font-size:11px;line-height:1.6;color:#78869b;margin:0}
+.lb-health-result{padding:30px 34px;background:linear-gradient(145deg,#0b2d6d,#1456b9 70%,#087bb9);color:#fff;display:grid;grid-template-columns:132px minmax(0,1fr);align-content:center;align-items:center;gap:14px 20px}
+.lb-health-ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#5ce0c0 0deg 133deg,rgba(255,255,255,.17) 133deg 360deg);position:relative}
+.lb-health-ring:before{content:"";position:absolute;inset:9px;background:#0d397e;border-radius:50%}
+.lb-health-ring>div{position:relative;z-index:1;text-align:center}
+.lb-health-ring strong{display:block;font:800 31px/1 Poppins,sans-serif}
+.lb-health-ring small{display:block;font-size:10px;color:#d4e5ff;margin-top:7px}
+.lb-health-status{display:inline-flex;padding:5px 9px;border:1px solid #ffffff45;border-radius:30px;color:#c5f5e8;font-size:10px;font-weight:750}
+.lb-health-result-copy h3{font:700 19px/1.25 Poppins,sans-serif;margin:9px 0 7px}
+.lb-health-result-copy p{font-size:11px;line-height:1.65;color:#e0ecff;margin:0}
+.lb-health-remaining{grid-column:1/-1;border-top:1px solid #ffffff2e;padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lb-health-remaining span{font-size:11px;color:#d2e4ff}
+.lb-health-remaining b{font:700 17px Poppins,sans-serif;color:#fff}
+.lb-health-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:2px}
+.lb-health-foot span{display:flex;align-items:center;gap:6px;font-size:10px;color:#d4e5ff}
+.lb-health-foot i{width:6px;height:6px;border-radius:50%;background:#68e0bf}
+.lb-health-actions{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:22px}
+.lb-health-actions .btn{min-height:46px;padding:0 23px}
+.lb-text-link{font-size:12px;font-weight:750;color:#1859b8;text-decoration:none}
+.lb-text-link:hover{text-decoration:underline}
+.lb-journey-section{padding:58px 0 62px;background:#fff}
+.lb-journey-heading{margin-bottom:28px}
+.lb-journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lb-journey-grid article{position:relative;min-height:205px;padding:24px;border:1px solid #e4eaf3;border-radius:18px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:0 8px 26px rgba(17,48,92,.045)}
+.lb-journey-grid article>span{position:absolute;right:18px;top:16px;font:800 12px Poppins,sans-serif;color:#a8b8ce}
+.lb-journey-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#eaf2ff;color:#1455c5;font:800 24px Inter,sans-serif}
+.lb-journey-grid h3{font:700 16px Poppins,sans-serif;color:#172d52;margin:17px 0 7px}
+.lb-journey-grid p{font-size:12px;line-height:1.65;color:#687892;margin:0}
+.lb-journey-disclaimer{max-width:900px;margin:20px auto 0;text-align:center;font-size:10px;line-height:1.6;color:#8490a3}
+@media(max-width:759px){
+ .lb-proof-strip{padding:12px 0}
+ .lb-proof-grid{grid-template-columns:1fr;gap:0}
+ .lb-proof-grid>div{padding:10px 4px;border-right:0;border-bottom:1px solid #edf1f7}
+ .lb-proof-grid>div:last-child{border-bottom:0}
+ .lb-proof-icon{width:34px;height:34px;flex-basis:34px}
+ .lb-health-section{padding:42px 0 40px}
+ .lb-health-heading{margin-bottom:20px}
+ .lb-health-heading h2,.lb-journey-heading h2{font-size:25px}
+ .lb-health-heading p,.lb-journey-heading p{font-size:12px}
+ .lb-health-card{grid-template-columns:1fr;border-radius:19px}
+ .lb-health-inputs{padding:22px 19px 18px}
+ .lb-health-result{padding:22px 19px;grid-template-columns:104px minmax(0,1fr);gap:12px}
+ .lb-health-ring{width:104px;height:104px}
+ .lb-health-ring strong{font-size:26px}
+ .lb-health-result-copy h3{font-size:16px}
+ .lb-health-result-copy p{font-size:10px}
+ .lb-health-remaining{padding-top:12px}
+ .lb-health-actions{flex-direction:column;gap:12px;margin-top:18px}
+ .lb-journey-section{padding:42px 0}
+ .lb-journey-grid{grid-template-columns:1fr;gap:10px}
+ .lb-journey-grid article{min-height:0;padding:18px}
+ .lb-journey-grid h3{margin:12px 0 5px}
+}
+@media(max-width:380px){
+ .lb-health-result{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:18px 14px}
+ .lb-health-ring{width:88px;height:88px}
+ .lb-health-ring strong{font-size:23px}
+ .lb-health-foot{gap:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){.lb-health-field,.lb-text-link{transition:none!important}}
+</style>
+
 </head><body>
 <header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388" loading="lazy" decoding="async"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
@@ -591,6 +677,52 @@ header .nav{z-index:1004}
 <div class="product-slide"><div class="slide-copy"><small>Manage repayments</small><h3>Credit Card Dues</h3><strong>Explore repayment options</strong><p>Understand routes to manage eligible card balances.</p><a class="btn btn-white" href="/debt-consolidation/#leadForm">Apply Now →</a></div><div class="slide-art">💳</div></div>
 <div class="product-slide"><div class="slide-copy"><small>Flexible credit</small><h3>Overdraft Loan</h3><strong>Subject to lender terms</strong><p>Explore whether an overdraft facility may fit your needs.</p><a class="btn btn-white" href="/overdraft/">Explore Overdraft →</a></div><div class="slide-art">📊</div></div>
 <div class="slide-dots" id="slideDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button></div></div></div></section>
+
+<section class="lb-proof-strip" aria-label="How LoansBharti helps">
+ <div class="wrap lb-proof-grid">
+  <div><span class="lb-proof-icon">01</span><span><b>Understand your EMIs</b><small>Bring loans and card dues into one clear view.</small></span></div>
+  <div><span class="lb-proof-icon">02</span><span><b>Compare the full cost</b><small>Look beyond the monthly instalment.</small></span></div>
+  <div><span class="lb-proof-icon">03</span><span><b>Choose with clarity</b><small>Review written lender terms before deciding.</small></span></div>
+ </div>
+</section>
+<section class="lb-health-section" id="lb-emi-health-check">
+ <div class="wrap">
+  <div class="lb-health-heading">
+   <span class="eyebrow">A clearer picture starts here</span>
+   <h2>How much of your salary goes into EMIs?</h2>
+   <p>Check your monthly EMI share in seconds. No login, no credit-score check and no details are sent anywhere by this calculator.</p>
+  </div>
+  <div class="lb-health-card">
+   <div class="lb-health-inputs">
+    <div class="lb-health-kicker">YOUR MONTHLY NUMBERS</div>
+    <label for="lbMonthlyIncome">Monthly take-home income <span>₹</span></label>
+    <div class="lb-health-field"><span>₹</span><input id="lbMonthlyIncome" type="number" inputmode="numeric" min="1" max="100000000" placeholder="e.g. 75000" value="75000"></div>
+    <label for="lbMonthlyEmi">Total monthly loan + card EMIs <span>₹</span></label>
+    <div class="lb-health-field"><span>₹</span><input id="lbMonthlyEmi" type="number" inputmode="numeric" min="0" max="100000000" placeholder="e.g. 28000" value="28000"></div>
+    <p class="lb-health-note">Add the monthly payments you currently make. Use the total of all active loans and card instalments.</p>
+   </div>
+   <div class="lb-health-result" aria-live="polite">
+    <div class="lb-health-ring" id="lbHealthRing"><div><strong id="lbHealthRatio">37%</strong><small>of take-home pay</small></div></div>
+    <div class="lb-health-result-copy"><span class="lb-health-status" id="lbHealthStatus">Your EMI snapshot</span><h3 id="lbHealthTitle">A useful starting point</h3><p id="lbHealthMessage">Your entered EMIs use 37% of your take-home income. Review your full repayment commitments before taking on more credit.</p></div>
+    <div class="lb-health-remaining"><span>Income left after listed EMIs</span><b id="lbHealthRemaining">₹47,000</b></div>
+   </div>
+   <div class="lb-health-foot"><span><i></i> Private on this device</span><span><i></i> Instant estimate</span><span><i></i> Not a lender eligibility check</span></div>
+  </div>
+  <div class="lb-health-actions"><a class="btn btn-blue" href="/debt-management/#debt-hub">Explore repayment tools <span aria-hidden="true">→</span></a><a class="lb-text-link" href="/debt-consolidation/">Understand debt consolidation <span aria-hidden="true">↗</span></a></div>
+ </div>
+</section>
+<section class="lb-journey-section">
+ <div class="wrap">
+  <div class="lb-journey-heading"><span class="eyebrow">A guided, transparent process</span><h2>From multiple dues to a clearer plan.</h2><p>LoansBharti helps you organise the enquiry. The lending institution assesses and decides every application.</p></div>
+  <div class="lb-journey-grid">
+   <article><span>01</span><div class="lb-journey-icon">⌕</div><h3>Share your picture</h3><p>Tell us about your existing EMIs, card dues and repayment requirement.</p></article>
+   <article><span>02</span><div class="lb-journey-icon">⇄</div><h3>Explore relevant options</h3><p>With your consent, our team can help check available partner-lender routes.</p></article>
+   <article><span>03</span><div class="lb-journey-icon">✓</div><h3>Review before deciding</h3><p>Compare rate, fees, tenure and total repayment in the lender's written offer.</p></article>
+  </div>
+  <p class="lb-journey-disclaimer">LoansBharti is a loan enquiry and facilitation platform, not a bank or NBFC. We do not approve loans or guarantee savings. Final eligibility, terms and approval are decided by the lender.</p>
+ </div>
+</section>
+
 <div class="partners"><div class="wrap"><div class="partner-title">Lender options</div><p style="max-width:760px;margin:8px auto 0;text-align:center;color:#64718a;font-size:13px;line-height:1.6">Lender availability varies by profile. We share lender names and offer details only when a verified option is relevant to your enquiry.</p></div></div>
 <section class="section solutions" id="solutions"><div class="wrap"><span class="eyebrow">Explore financial solutions</span><h2>Financial solutions, made simpler.</h2><p class="intro">Pick the product that fits your goal — we can help you understand possible options.</p><div class="solution-grid"><article class="solution"><div class="ico">💰</div><h3>Personal Loan</h3><p>Explore personal loan options from partner lenders.</p><a href="/personal-loan/#leadForm">Apply Now →</a></article><article class="solution"><div class="ico">🔁</div><h3>Loan Consolidation</h3><p>Single EMI options for eligible existing loan and card dues.</p><a href="/debt-consolidation/#leadForm">Apply Now →</a></article><article class="solution"><div class="ico">📊</div><h3>Overdraft Loan</h3><p>Explore flexible credit options subject to lender assessment.</p><a href="/overdraft/">Explore Overdraft →</a></article></div></div></section>
 <section class="section flow-section" id="consolidation"><div class="wrap"><span class="eyebrow">Simplify your repayments</span><h2>What is Debt Consolidation?</h2><p class="intro">Combine eligible loan EMIs and credit card dues into a single loan and monthly repayment, if a partner lender approves your application.</p><div class="flow-card reveal"><div class="flow-chips"><span>Personal Loan</span><span>Credit Card</span><span>Other EMI</span></div><div class="flow-arrow">↓</div><div class="flow-single">SINGLE EMI</div><div class="tick">✓</div><div class="flow-benefits"><span>Single EMI</span><span>Compare interest, fees and total repayment</span><span>Improve repayment visibility</span><span>Easy payment tracking</span></div></div></div></section>
@@ -935,4 +1067,34 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <!-- Intrusive full-screen popup disabled: keep the page visible and usable. -->
+
+<script>
+/* Local-only EMI share calculator: no network request and no lead submission. */
+(function(){
+ function init(){
+  var income=document.getElementById('lbMonthlyIncome'),emi=document.getElementById('lbMonthlyEmi');
+  if(!income||!emi)return;
+  var ratio=document.getElementById('lbHealthRatio'),ring=document.getElementById('lbHealthRing');
+  var status=document.getElementById('lbHealthStatus'),title=document.getElementById('lbHealthTitle');
+  var message=document.getElementById('lbHealthMessage'),remaining=document.getElementById('lbHealthRemaining');
+  var money=function(n){return '₹'+Math.round(n).toLocaleString('en-IN');};
+  function update(){
+   var pay=Math.max(0,Number(income.value)||0),dues=Math.max(0,Number(emi.value)||0);
+   var valid=pay>0,share=valid?dues/pay*100:0,shown=Math.min(100,Math.round(share));
+   ratio.textContent=valid?Math.round(share)+'%':'—';
+   remaining.textContent=valid?money(pay-dues):'—';
+   var deg=Math.max(0,Math.min(360,share*3.6));
+   ring.style.background='conic-gradient(#5ce0c0 0deg '+deg+'deg,rgba(255,255,255,.17) '+deg+'deg 360deg)';
+   if(!valid){status.textContent='Add your income';title.textContent='Start with your monthly take-home';message.textContent='Enter your take-home income and total monthly EMIs to see the share.';return;}
+   if(share<30){status.textContent='Lower EMI share';title.textContent='Room to review your budget';message.textContent='Your entered EMIs use '+Math.round(share)+'% of take-home income. Keep an eye on essential expenses and future commitments.';}
+   else if(share<40){status.textContent='Moderate EMI share';title.textContent='Review the full monthly picture';message.textContent='Your entered EMIs use '+Math.round(share)+'% of take-home income. Check whether the remaining amount comfortably covers essentials and savings.';}
+   else{status.textContent='Higher EMI share';title.textContent='Take a closer look at commitments';message.textContent='Your entered EMIs use '+Math.round(share)+'% of take-home income. Review due dates, charges and total repayment before considering any new borrowing.';}
+  }
+  [income,emi].forEach(function(el){el.addEventListener('input',update);el.addEventListener('change',update);});
+  update();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body></html>
