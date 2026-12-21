@@ -62,6 +62,19 @@
 }
 </script>
 <link rel="stylesheet" href="/mobile-drawer.css">
+
+<style id="lb-blog-reading-popup-style">
+.lb-reading-cta{position:fixed;z-index:9990;left:50%;bottom:18px;width:min(620px,calc(100% - 32px));display:flex;align-items:center;gap:15px;padding:13px 15px 13px 18px;border:1px solid #34558a;border-radius:17px;background:linear-gradient(110deg,#071c42,#123c80 72%,#1457ad);box-shadow:0 14px 42px #061b3d45;color:#fff;opacity:0;visibility:hidden;transform:translate(-50%,18px);transition:opacity .28s ease,transform .28s ease,visibility .28s}
+.lb-reading-cta.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.lb-reading-cta-copy{min-width:0;flex:1}
+.lb-reading-cta-copy strong{display:block;font:700 13px/1.35 Inter,Arial,sans-serif;color:#fff}
+.lb-reading-cta-copy span{display:block;margin-top:3px;font:400 10px/1.45 Inter,Arial,sans-serif;color:#d8e7ff}
+.lb-reading-cta-action{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 16px;border-radius:30px;background:#fff;color:#123d85!important;text-decoration:none;font:800 11px Inter,Arial,sans-serif;white-space:nowrap}
+.lb-reading-cta-close{flex:0 0 27px;width:27px;height:27px;padding:0;border:0;border-radius:50%;background:#ffffff18;color:#fff;font:20px/1 Arial,sans-serif;cursor:pointer}
+.lb-reading-cta-close:focus-visible,.lb-reading-cta-action:focus-visible{outline:3px solid #ffbd3c;outline-offset:3px}
+@media(max-width:520px){.lb-reading-cta{bottom:12px;width:calc(100% - 20px);gap:9px;padding:11px 10px 11px 13px;border-radius:14px}.lb-reading-cta-copy strong{font-size:11px}.lb-reading-cta-copy span{font-size:9px}.lb-reading-cta-action{min-height:35px;padding:0 12px;font-size:10px}.lb-reading-cta-close{flex-basis:23px;width:23px;height:23px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.lb-reading-cta{transition:none}}
+</style>
 </head><body><header><div class="bar"><a class="brand" href="/" aria-label="LoansBharti home">Loans<span>Bharti</span></a><a class="back" href="/#knowledge-centre">← All guides</a></div></header><section class="hero"><div class="hero-inner"><div class="eyebrow">LoansBharti Knowledge Centre</div><h1>Benefits of Debt Consolidation</h1><p>Understand when combining eligible repayments may help, what it can cost and what to compare before making a decision.</p><div class="meta">Educational guide · LoansBharti</div></div></section><main class="wrap"><article class="article">
 <h2>What is debt consolidation?</h2><p>Debt consolidation means replacing or combining multiple eligible debts into one repayment arrangement, often through a new loan. Depending on lender approval, the new facility may be used to repay existing personal loans or credit-card balances. It is not automatically available to every borrower.</p>
 <h2>Potential benefits</h2><p>The value of consolidation depends on the balances being refinanced and the exact offer. It is a comparison exercise—not a promise that every borrower will save money. Read our <a href="/debt-consolidation/">debt consolidation guide</a> for an overview of the process and considerations.</p><ul><li><strong>Simpler repayment tracking:</strong> One scheduled repayment may be easier to manage than several due dates.</li><li><strong>Clearer monthly planning:</strong> A known EMI can make budgeting more predictable.</li><li><strong>Possible interest savings:</strong> If the new effective rate and charges are lower, the total cost may reduce.</li><li><strong>Structured repayment:</strong> A fixed tenure may help you plan when the debt is expected to finish.</li></ul>
@@ -70,4 +83,44 @@
 <div class="tip"><strong>Important:</strong> Do not compare offers only by the monthly EMI. Compare the total rupee cost and the time required to become debt-free.</div>
 <h2>When consolidation may not be right</h2><p>If the new rate is higher, fees are substantial, or the tenure becomes much longer, consolidation may cost more. It may also be unsuitable if the underlying spending pattern is unchanged and new card balances continue to build after consolidation.</p>
 <h2>How to prepare</h2><p>List every outstanding balance, current EMI, interest rate, remaining tenure and any closure charge. Check your income and essential monthly expenses, then compare written lender offers side by side. Approval and final terms are always decided by the lender after its assessment.</p><div class="cta"><h2>Want to understand your repayment options?</h2><p>Share your requirement with LoansBharti. Our team can help you understand possible options. Any offer is subject to lender assessment.</p><a href="/#apply">Request a review →</a></div><div class="related"><strong>Related resources:</strong><ul><li><a href="/debt-consolidation/">Debt consolidation options and process</a></li><li><a href="/debt-management/">Organise existing EMIs and debt</a></li><li><a href="/emi-calculator/">Estimate a monthly EMI</a></li></ul><a href="/#knowledge-centre">← Back to all guides</a> · <a href="/">LoansBharti home</a></div></article></main><footer>LoansBharti is a loan-facilitation platform, not a lender. Approval, rates, fees and terms are decided by the lender.</footer><script src="/script.js"></script>
+
+<script id="lb-blog-reading-popup">
+(function(){
+ var article=document.querySelector('main .article');
+ if(!article||!('IntersectionObserver' in window))return;
+ var key='lb_blog_reading_cta_dismissed';
+ try{if(sessionStorage.getItem(key)==='1')return;}catch(e){}
+ var started=Date.now(),shown=false;
+ var popup=document.createElement('aside');
+ popup.className='lb-reading-cta';
+ popup.setAttribute('aria-label','LoansBharti repayment options');
+ popup.innerHTML='<div class="lb-reading-cta-copy"><strong>Want help understanding your EMI options?</strong><span>Explore possible repayment options with LoansBharti. Lender approval applies.</span></div><a class="lb-reading-cta-action" href="/debt-consolidation/#leadForm">Apply Now <span aria-hidden="true">→</span></a><button class="lb-reading-cta-close" type="button" aria-label="Close this message">×</button>';
+ document.body.appendChild(popup);
+ var close=popup.querySelector('.lb-reading-cta-close');
+ close.addEventListener('click',function(){
+  popup.classList.remove('is-visible');
+  try{sessionStorage.setItem(key,'1');}catch(e){}
+ });
+ popup.querySelector('a').addEventListener('click',function(){try{sessionStorage.setItem(key,'1');}catch(e){}});
+ var articleRect,cta=document.querySelector('.article .cta');
+ function maybeShow(){
+  if(shown)return;
+  articleRect=article.getBoundingClientRect();
+  var total=Math.max(1,article.offsetHeight);
+  var progressed=Math.max(0,Math.min(total,window.innerHeight-articleRect.top));
+  var ratio=progressed/total;
+  var ctaVisible=false;
+  if(cta){var r=cta.getBoundingClientRect();ctaVisible=r.top<window.innerHeight&&r.bottom>0;}
+  if(ratio>=0.32&&Date.now()-started>=8000&&!ctaVisible){
+   shown=true;
+   requestAnimationFrame(function(){popup.classList.add('is-visible');});
+   window.removeEventListener('scroll',maybeShow);
+   window.removeEventListener('resize',maybeShow);
+  }
+ }
+ window.addEventListener('scroll',maybeShow,{passive:true});
+ window.addEventListener('resize',maybeShow,{passive:true});
+ window.setTimeout(maybeShow,8500);
+})();
+</script>
 </body></html>
