@@ -1102,4 +1102,74 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
+
+<script id="lb-xray-add-fix">
+/* Reliable EMI X-Ray row controls. Replace the old button to discard stale listeners. */
+(function(){
+ function init(){
+  var host=document.getElementById('debtRows');
+  var oldButton=document.getElementById('addDebt');
+  if(!host||!oldButton)return;
+  var addButton=oldButton.cloneNode(true);
+  oldButton.replaceWith(addButton);
+  function refresh(){
+   if(typeof window.updateLoansBhartiXray==='function')window.updateLoansBhartiXray();
+   if(typeof window.loansBhartiRefreshDebtSnapshot==='function')window.loansBhartiRefreshDebtSnapshot();
+  }
+  function makeInput(label,cls,type,placeholder){
+   var input=document.createElement('input');
+   input.type=type;
+   input.min='0';
+   input.setAttribute('aria-label',label);
+   input.placeholder=placeholder;
+   if(cls)input.className=cls;
+   if(type==='number')input.inputMode='decimal';
+   return input;
+  }
+  addButton.addEventListener('click',function(event){
+   event.preventDefault();
+   var count=host.querySelectorAll('.debt-row').length;
+   if(count>=15){
+    var note=document.getElementById('lbXrayLimitNote');
+    if(!note){note=document.createElement('p');note.id='lbXrayLimitNote';note.setAttribute('role','status');note.style.cssText='margin:9px 0 0;color:#a34b12;font-size:12px';addButton.insertAdjacentElement('afterend',note);}
+    note.textContent='You can add up to 15 EMI or card entries.';
+    return;
+   }
+   var row=document.createElement('div');
+   row.className='debt-row';
+   var name=makeInput('Obligation name','', 'text','Loan / card');
+   var emi=makeInput('Monthly EMI','debt-emi','number','EMI');
+   var outstanding=makeInput('Outstanding amount','debt-out','number','Outstanding');
+   var remove=document.createElement('button');
+   remove.type='button';
+   remove.className='remove-debt';
+   remove.setAttribute('aria-label','Remove this EMI');
+   remove.textContent='×';
+   row.append(name,emi,outstanding,remove);
+   host.appendChild(row);
+   refresh();
+   name.focus({preventScroll:true});
+   row.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  host.addEventListener('click',function(event){
+   var remove=event.target.closest('.remove-debt');
+   if(!remove||!host.contains(remove))return;
+   event.preventDefault();
+   var rows=host.querySelectorAll('.debt-row');
+   if(rows.length<=1){
+    rows[0].querySelectorAll('input').forEach(function(input){input.value='';});
+   }else{
+    remove.closest('.debt-row').remove();
+   }
+   refresh();
+  });
+  host.addEventListener('input',function(event){
+   if(event.target.matches('input'))refresh();
+  });
+  refresh();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body></html>
