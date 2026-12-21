@@ -39,20 +39,23 @@ src="https://www.facebook.com/tr?id=1700171258494787&ev=PageView&noscript=1"
 <a class="btn" href="#apply">Get a Call Back →</a>
 </div>
 <div class="lp-form-wrap" id="apply">
-<form class="form" id="leadForm" novalidate>
+<form class="form" id="leadForm" data-lead-source="Debt Consolidation Landing Page" data-eligibility-gate="yes" novalidate>
 <h2>Check Your Options</h2><p>Share a few details. Our team will contact you.</p>
 <input type="text" name="website" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="fields">
-<div class="field"><label for="name">Full Name *</label><input id="name" name="name" required minlength="2" placeholder="Enter your full name"></div>
-<div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number"></div>
-<div class="field"><label for="company">Company Name *</label><input id="company" name="company" required minlength="2" placeholder="Enter your company name"></div>
-<div class="field"><label for="salary">Monthly Salary (₹) *</label><input id="salary" name="salary" type="number" min="1" inputmode="numeric" required placeholder="Enter monthly salary"></div>
-<div class="field"><label for="city">City *</label><input id="city" name="city" required placeholder="Enter your city"></div>
-<div class="field full"><label for="loan">What do you need help with? *</label><select id="loan" name="loan" required><option value="">Select an option</option><option>Debt Consolidation</option><option>Personal Loan</option></select></div>
+<div class="field"><label for="name">Full Name *</label><input id="name" name="name" required minlength="2" autocomplete="name" placeholder="Enter your full name"></div>
+<div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="phone" type="tel" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"></div>
+<div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="company">Company Name *</label><input id="company" name="company" required minlength="2" autocomplete="organization" placeholder="Enter your company name"></div>
+<div class="field"><label for="city">City *</label><input id="city" name="city" required autocomplete="address-level2" placeholder="Enter your city"></div>
+<div class="field"><label for="salary">Monthly In-hand Salary (₹) *</label><input id="salary" name="salary" type="number" min="1" inputmode="numeric" required placeholder="Enter monthly take-home salary"></div>
+<div class="field"><label for="employmentType">Employment Type *</label><select id="employmentType" name="employmentType" required><option value="">Select</option><option value="Salaried">Salaried</option><option value="Self-employed">Self-employed</option><option value="Other">Other</option></select></div>
+<div class="field"><label for="outstanding">Total Outstanding Amount (₹) *</label><input id="outstanding" name="outstanding" type="number" min="0" required placeholder="Loans + credit-card dues"></div>
+<div class="field full"><label for="cibil">Approximate CIBIL Score *</label><select id="cibil" name="cibil" required><option value="">Select your CIBIL range</option><option value="700 or above">700 or above</option><option value="Below 700">Below 700</option><option value="Not sure">Not sure</option></select></div>
 </div>
 <button class="btn blue" type="submit">Submit Enquiry →</button>
 <div class="status" id="formStatus" role="status" aria-live="polite"></div>
-<p class="fine">By submitting, you agree that LoansBharti may contact you about this enquiry. Never share OTPs, passwords or remote-access codes.</p>
+<label class="fine" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" name="consent" value="Yes" required style="margin-top:3px"> <span>I agree that LoansBharti may contact me about this enquiry. I have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><p class="fine">For salaried applicants with CIBIL 700+. LoansBharti is not a lender; approval and terms are subject to lender assessment. Never share OTPs or passwords.</p>
 </form>
 </div>
 </div></section>
