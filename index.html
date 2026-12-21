@@ -502,6 +502,70 @@ header .nav{z-index:1004}
 @media(prefers-reduced-motion:reduce){.lb-santa-flight{animation:none!important}}
 </style>
 
+
+<style id="loansbharti-desktop-hero-two-column">
+/* Desktop: copy and CTA on the left, rotating Single EMI visual on the right. */
+@media (min-width:760px) {
+  .hero { min-height:0!important; padding:38px 0 30px!important; }
+  .hero-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr)!important;
+    grid-template-rows:auto auto!important;
+    grid-template-areas:
+      "copy visual"
+      "reindeer visual"!important;
+    column-gap:clamp(28px,4vw,58px)!important;
+    row-gap:0!important;
+    align-items:center!important;
+    width:min(1120px,calc(100% - 56px))!important;
+  }
+  .hero-grid > div:first-child {
+    grid-area:copy!important;
+    min-width:0!important;
+    align-self:center!important;
+  }
+  .hero-grid > .lb-santa-flight {
+    grid-area:reindeer!important;
+    justify-self:start!important;
+    align-self:start!important;
+    width:108px!important;
+    height:40px!important;
+    margin:6px 0 0 8px!important;
+  }
+  .hero-grid > .carousel {
+    grid-area:visual!important;
+    width:100%!important;
+    max-width:510px!important;
+    min-width:0!important;
+    justify-self:end!important;
+    align-self:center!important;
+    margin:0!important;
+    padding:0 2px 18px!important;
+  }
+  .hero-grid .product-slide.active:first-child {
+    min-height:390px!important;
+    padding:26px!important;
+  }
+  .hero-grid .product-slide.active:first-child .consolidate-art {
+    width:clamp(190px,22vw,245px)!important;
+    height:clamp(190px,22vw,245px)!important;
+  }
+  .hero-grid .product-slide.active:first-child .consolidate-art .center {
+    width:112px!important;height:94px!important;
+  }
+  .hero-grid .slide-dots { margin-top:12px!important; }
+  .hero h1 { text-align:left!important; margin:12px 0!important; }
+  .hero .sub { text-align:left!important; margin:0 0 16px!important; }
+  .hero-actions,.hero-points { justify-content:flex-start!important; }
+}
+@media (min-width:760px) and (max-width:900px) {
+  .hero-grid { grid-template-columns:minmax(0,1fr) minmax(290px,.9fr)!important;column-gap:22px!important;width:calc(100% - 40px)!important; }
+  .hero h1 { font-size:clamp(30px,4vw,39px)!important; }
+  .hero-grid .product-slide.active:first-child { min-height:340px!important;padding:17px!important; }
+  .hero-grid .product-slide.active:first-child .consolidate-art { width:190px!important;height:190px!important; }
+}
+</style>
+
 </head><body>
 <header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388" loading="lazy" decoding="async"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
