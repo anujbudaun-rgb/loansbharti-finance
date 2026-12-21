@@ -59,12 +59,10 @@
 <div class="lb-fields">
 <label>Full name *<input name="name" autocomplete="name" required minlength="2" placeholder="Your full name"></label>
 <label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="10-digit mobile number"></label>
-<label>Company name *<input name="company" autocomplete="organization" required placeholder="Your employer / company"></label>
-<label>Monthly take-home salary (₹) *<input name="salary" type="number" min="1" required placeholder="Monthly salary"></label>
-<label>City *<input name="city" autocomplete="address-level2" required placeholder="Your city"></label>
-<label>I'm interested in<select name="loan" required><option value="">Select a topic</option><option>Debt Consolidation</option><option>Personal Loan</option><option>EMI / Repayment Planning</option><option>Website / General Enquiry</option></select></label><label>Preferred contact method<select name="preferredContact"><option>Phone call</option><option>WhatsApp</option><option>Email</option></select></label><label>Message<textarea name="message" rows="3" placeholder="Briefly describe your question"></textarea></label>
+<label>What do you need help with? *<select name="loan" required><option value="">Choose a topic</option><option>Debt Consolidation</option><option>Personal Loan</option><option>EMI / Repayment Planning</option><option>Existing Enquiry</option><option>General Question</option></select></label>
+<label>Message (optional)<textarea name="message" rows="3" placeholder="Add a short note (optional)"></textarea></label>
 </div>
-<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree that LoansBharti may contact me about this enquiry. I have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>I consent to LoansBharti contacting me about this request by phone or WhatsApp. My details will be handled as explained in the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I understand this is an enquiry, not a loan application or approval.</span></label>
 <button type="submit">Submit Enquiry →</button><div class="status" id="formStatus" role="status" aria-live="polite"></div>
 <p class="fine">LoansBharti is a loan facilitation and enquiry platform, not a lender. Loan approval, rates, fees and terms are decided by the relevant lender. Never share OTPs, PINs or passwords.</p>
 </form></section></main><footer class="lb-footer"><div class="lb-footer-grid">
