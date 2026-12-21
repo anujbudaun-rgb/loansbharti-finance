@@ -467,6 +467,41 @@ header .nav{z-index:1004}
 }
 </style>
 
+
+<style id="loansbharti-compact-festive-hero">
+/* Keep the festive reindeer as a small accent; reclaim the oversized blank hero space. */
+.hero-grid{row-gap:0!important}
+.lb-santa-flight{
+  width:clamp(112px,22vw,160px)!important;
+  height:58px!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  animation:none!important;
+}
+.lb-santa-flight svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;overflow:visible!important}
+.carousel{margin-top:0!important}
+@media(min-width:760px){
+  .hero{min-height:0!important;padding-top:30px!important;padding-bottom:22px!important}
+  .hero-grid{row-gap:0!important}
+  .lb-santa-flight{width:145px!important;height:54px!important;justify-self:end!important;margin:0 0 0 auto!important}
+}
+@media(max-width:759px){
+  .hero{min-height:0!important;padding-top:24px!important;padding-bottom:14px!important}
+  .hero-grid{gap:0!important}
+  .hero-points{margin-bottom:4px!important}
+  .lb-santa-flight{width:132px!important;height:48px!important;margin:0 auto!important}
+  .carousel{margin-top:0!important}
+}
+@media(max-width:390px){
+  .lb-santa-flight{width:112px!important;height:42px!important}
+}
+@media(prefers-reduced-motion:reduce){.lb-santa-flight{animation:none!important}}
+</style>
+
 </head><body>
 <header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388" loading="lazy" decoding="async"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
