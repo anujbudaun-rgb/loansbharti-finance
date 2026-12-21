@@ -59,9 +59,8 @@
  function maybeShow(){
   if(shown)return;
   articleRect=article.getBoundingClientRect();
-  var total=Math.max(1,article.offsetHeight);
-  var progressed=Math.max(0,Math.min(total,window.innerHeight-articleRect.top));
-  var ratio=progressed/total;
+  var articleTop=articleRect.top+window.scrollY;
+  var ratio=Math.max(0,window.scrollY-articleTop)/Math.max(1,article.offsetHeight);
   var ctaVisible=false;
   if(cta){var r=cta.getBoundingClientRect();ctaVisible=r.top<window.innerHeight&&r.bottom>0;}
   if(ratio>=0.32&&Date.now()-started>=8000&&!ctaVisible){
