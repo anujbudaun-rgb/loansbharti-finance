@@ -80,6 +80,18 @@ document.addEventListener('DOMContentLoaded',()=>{const year=document.getElement
         });
       }
       if (!form.reportValidity()) return;
+      if (form.dataset.eligibilityGate === 'yes') {
+        const employment = String(form.querySelector('[name="employmentType"]')?.value || '');
+        const cibil = String(form.querySelector('[name="cibil"]')?.value || '');
+        if (employment !== 'Salaried') {
+          showStatus('This enquiry is currently intended for salaried applicants only.', false);
+          return;
+        }
+        if (cibil !== '700 or above') {
+          showStatus('Please apply when your CIBIL score is 700 or above.', false);
+          return;
+        }
+      }
 
       const data = new FormData(form);
       if (String(data.get('website') || '').trim()) return;
