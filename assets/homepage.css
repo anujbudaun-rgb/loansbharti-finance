@@ -902,3 +902,35 @@ header .nav-backdrop{display:block!important;position:fixed!important;inset:0!im
 header .nav-backdrop.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 body.lb-nav-locked{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){header .nav#mobile-navigation{transition:none!important}}
+
+
+/* Zoom-safe drawer: preserve readable items and allow independent vertical scrolling. */
+header .nav#mobile-navigation.is-open{
+  overflow-y:scroll!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  overscroll-behavior-y:contain!important;
+  scrollbar-width:thin!important;
+}
+header .nav#mobile-navigation.is-open *{
+  visibility:visible!important;
+}
+header .nav#mobile-navigation.is-open .drawer-head,
+header .nav#mobile-navigation.is-open>.drawer-link,
+header .nav#mobile-navigation.is-open>.drawer-product-group,
+header .nav#mobile-navigation.is-open .drawer-offer{
+  opacity:1!important;
+  color:#203653!important;
+}
+header .nav#mobile-navigation.is-open .drawer-head{display:flex!important}
+header .nav#mobile-navigation.is-open>.drawer-link{display:flex!important;color:#203653!important;font-size:15px!important}
+header .nav#mobile-navigation.is-open .drawer-product-group{display:block!important}
+header .nav#mobile-navigation.is-open .drawer-products{display:flex!important;color:#203653!important;font-size:15px!important;cursor:pointer!important}
+header .nav#mobile-navigation.is-open .drawer-submenu{display:grid!important}
+header .nav#mobile-navigation.is-open .drawer-submenu a{display:flex!important;color:#29466f!important;font-size:13px!important}
+header .nav#mobile-navigation.is-open .drawer-offer{display:flex!important}
+header .nav#mobile-navigation.is-open a,
+header .nav#mobile-navigation.is-open summary{color:#203653!important}
+@media(min-width:901px){
+ header .nav#mobile-navigation.is-open{max-height:100dvh!important}
+}
