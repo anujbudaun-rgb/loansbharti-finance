@@ -784,6 +784,15 @@ header .nav{z-index:1004}
 @media(prefers-reduced-motion:reduce){.lb-2027-glint{animation:none!important}}
 </style>
 
+
+<style id="lb-newyear-fireworks-style">
+.hero{position:relative;isolation:isolate}
+#lb-newyear-fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.88}
+.hero>.wrap{z-index:1}
+@media(max-width:759px){#lb-newyear-fireworks{opacity:.62}}
+@media(prefers-reduced-motion:reduce){#lb-newyear-fireworks{display:none!important}}
+</style>
+
 </head><body>
 <header><div class="wrap head"><a class="brand" href="#top"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="1536" height="388" fetchpriority="high" decoding="async"></a><a class="menu menu-open-link" href="#mobile-navigation" aria-label="Open navigation menu"><span></span><span></span><span></span></a><nav class="nav" id="mobile-navigation" aria-label="Main navigation">
   <div class="drawer-head"><a href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="1536" height="388" loading="lazy" decoding="async"></a><a class="menu-close-link" href="#top" aria-label="Close menu">×</a></div>
@@ -1351,4 +1360,30 @@ html.lb-seasonal-expired .hero-grid > .carousel { grid-area:visual!important; }
   document.querySelectorAll(".lb-xmas-garland,.lb-xmas-greeting,.lb-santa-flight,#lb-christmas-snow").forEach(function(el){el.remove();});if(indiaDate>"2027-01-02"){document.querySelectorAll(".lb-newyear-kicker,.lb-newyear-mark").forEach(function(el){el.remove();});}
 })();
 </script>
+
+<script id="lb-newyear-fireworks-script">
+(function(){
+ var date=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ if(date<"2026-12-26"||date>"2027-01-02")return;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var hero=document.querySelector(".hero");if(!hero)return;
+ var canvas=document.createElement("canvas");canvas.id="lb-newyear-fireworks";canvas.setAttribute("aria-hidden","true");hero.insertBefore(canvas,hero.firstChild);
+ var ctx=canvas.getContext("2d");if(!ctx){canvas.remove();return;}
+ var w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0,raf=0,paused=false;
+ var colors=["255,211,107","104,220,255","255,255,255","105,161,255"];
+ function resize(){var r=hero.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+ function burst(x,y){var count=w<600?24:38;for(var i=0;i<count;i++){var a=Math.PI*2*i/count+Math.random()*.08, speed=1.1+Math.random()*2.5;particles.push({x:x,y:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:48+Math.random()*24,max:72,size:1+Math.random()*1.6,color:colors[Math.floor(Math.random()*colors.length)]});}}
+ function launch(){var x=w*(.16+Math.random()*.68),y=h*(.18+Math.random()*.55);rockets.push({x:x,y:h+4,target:y,vy:-(3.2+Math.random()*1.6),color:colors[Math.floor(Math.random()*colors.length)]});}
+ function frame(now){if(paused)return;ctx.clearRect(0,0,w,h);
+  if(now-lastLaunch>(w<600?2100:1650)){launch();lastLaunch=now;}
+  rockets=rockets.filter(function(r){r.y+=r.vy;if(r.y<=r.target){burst(r.x,r.y);return false;}ctx.beginPath();ctx.arc(r.x,r.y,2,0,Math.PI*2);ctx.fillStyle="rgba("+r.color+",.9)";ctx.fill();return true;});
+  particles=particles.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.life--;var alpha=Math.max(0,p.life/p.max);ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fillStyle="rgba("+p.color+","+alpha*.88+")";ctx.shadowBlur=8;ctx.shadowColor="rgba("+p.color+","+alpha+")";ctx.fill();ctx.shadowBlur=0;return p.life>0;});
+  raf=requestAnimationFrame(frame);
+ }
+ resize();var timer=setTimeout(function(){burst(w*.72,h*.25);},500);frame(0);
+ window.addEventListener("resize",resize,{passive:true});
+ document.addEventListener("visibilitychange",function(){if(document.hidden){paused=true;cancelAnimationFrame(raf);}else if(paused){paused=false;frame(0);}});
+})();
+</script>
+
 </body></html>
