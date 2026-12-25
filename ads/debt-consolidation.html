@@ -104,6 +104,7 @@ button.disabled=true;button.textContent="Sending…";status.textContent="";
 var data=new URLSearchParams(new FormData(form));data.append("leadSource","Meta Ads Landing Page");data.append("page","loansbharti.com/ads/debt-consolidation.html");data.append("time",new Date().toISOString());
 try{
 await fetch(endpoint,{method:"POST",mode:"no-cors",body:data});
+    if (typeof window.oaiq === "function") oaiq("measure", "lead_created", { type: "customer_action" });
 status.textContent="Your request has been submitted from this browser. Delivery to our team cannot be verified here. If you do not hear from us by the next working day, call +91 95685 80025.";
 status.style.color="#145b38";form.reset();
 }catch(err){status.textContent="We could not send your request. Please call +91 95685 80025.";status.style.color="#a32626";}
