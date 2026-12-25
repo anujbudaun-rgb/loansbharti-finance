@@ -685,4 +685,31 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
+
+<script id="lb-navigation-toggle-fix">
+(function(){
+ function init(){
+  var header=document.querySelector('header');
+  var open=header&&header.querySelector('.menu-open-link');
+  var nav=header&&header.querySelector('#mobile-navigation');
+  var close=header&&header.querySelector('.menu-close-link');
+  var backdrop=header&&header.querySelector('.nav-backdrop');
+  if(!open||!nav)return;
+  function setOpen(value){
+   nav.classList.toggle('is-open',value);
+   if(backdrop)backdrop.classList.toggle('is-open',value);
+   open.setAttribute('aria-expanded',String(value));
+   open.setAttribute('aria-label',value?'Close navigation menu':'Open navigation menu');
+   document.body.classList.toggle('lb-nav-locked',value);
+  }
+  open.addEventListener('click',function(e){e.preventDefault();setOpen(!nav.classList.contains('is-open'));});
+  if(close)close.addEventListener('click',function(e){e.preventDefault();setOpen(false);});
+  if(backdrop)backdrop.addEventListener('click',function(e){e.preventDefault();setOpen(false);});
+  nav.addEventListener('click',function(e){if(e.target.closest('a.drawer-link, .drawer-submenu a'))setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body></html>
