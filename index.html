@@ -211,10 +211,10 @@
   <span class="eyebrow">LoansBharti Smart Money Tools</span>
   <h2>Your Debt. Clearly Understood.</h2>
   <p class="hub-intro">A simple personal workspace to understand your repayments, compare illustrative scenarios and prepare for a lender conversation. No credit bureau or lender decision is made by these tools.</p>
-  <div class="hub-tabs" role="tablist">
-   <button class="active" data-hub="xray">EMI X-Ray</button><button data-hub="simulator">Consolidation Simulator</button><button data-hub="health">Credit Health</button><button data-hub="passport">Loan Passport</button><button data-hub="family">Family Tracker</button><button data-hub="recovery">Rejection Guide</button>
+  <div class="hub-tabs" role="tablist" aria-label="LoansBharti money tools">
+   <button type="button" role="tab" id="tab-xray" aria-controls="hub-xray" aria-selected="true" tabindex="0" class="active" data-hub="xray">EMI X-Ray</button><button type="button" role="tab" id="tab-simulator" aria-controls="hub-simulator" aria-selected="false" tabindex="-1" data-hub="simulator">Consolidation Simulator</button><button type="button" role="tab" id="tab-health" aria-controls="hub-health" aria-selected="false" tabindex="-1" data-hub="health">Credit Health</button><button type="button" role="tab" id="tab-passport" aria-controls="hub-passport" aria-selected="false" tabindex="-1" data-hub="passport">Loan Passport</button><button type="button" role="tab" id="tab-family" aria-controls="hub-family" aria-selected="false" tabindex="-1" data-hub="family">Family Tracker</button><button type="button" role="tab" id="tab-recovery" aria-controls="hub-recovery" aria-selected="false" tabindex="-1" data-hub="recovery">Rejection Guide</button>
   </div>
-  <div class="hub-panel active" id="hub-xray">
+  <div class="hub-panel active" id="hub-xray" role="tabpanel" aria-labelledby="tab-xray" tabindex="0">
    <div class="hub-layout">
     <div class="hub-card"><h3>Map your current EMIs</h3><p>Add each loan or card payment. Use approximate values if needed.</p>
      <div class="debt-row" style="font-size:9px;color:#718099;font-weight:800"><span>OBLIGATION</span><span>MONTHLY EMI ₹</span><span>OUTSTANDING ₹</span><span></span></div>
@@ -246,7 +246,7 @@
     </div>
    </div>
   </div>
-  <div class="hub-panel" id="hub-simulator">
+  <div class="hub-panel" id="hub-simulator" role="tabpanel" aria-labelledby="tab-simulator" tabindex="0">
    <div class="hub-card"><h3>Compare your current debt with a hypothetical new loan</h3><p>Enter the proposed rate, tenure and fees from an actual written lender offer to compare total costs.</p>
     <div class="hub-two"><div><label class="hub-label" for="simRate">Proposed annual interest rate (%)</label><input class="hub-input" id="simRate" type="number" min="1" max="50" step=".1" value="14"></div><div><label class="hub-label" for="simTenure">New tenure (months)</label><input class="hub-input" id="simTenure" type="number" min="1" max="360" value="48"></div><div><label class="hub-label" for="simFees">Processing + other fees (₹)</label><input class="hub-input" id="simFees" type="number" min="0" value="10000"></div></div>
     <div class="hub-metrics"><div class="hub-metric"><small>Current monthly EMI</small><b id="simCurrent">₹0</b></div><div class="hub-metric"><small>Illustrative new EMI</small><b id="simNew">₹18,000</b></div><div class="hub-metric"><small>New total repayment incl. fees</small><b id="simTotal">—</b></div></div>
@@ -254,7 +254,7 @@
     <p style="font-size:10px;color:#758198;margin-top:10px">This calculator assumes the full outstanding balance is refinanced at the entered rate and tenure. It excludes any charges not entered, insurance, taxes and lender-specific conditions. It is not an offer or eligibility check.</p>
    </div>
   </div>
-  <div class="hub-panel" id="hub-health">
+  <div class="hub-panel" id="hub-health" role="tabpanel" aria-labelledby="tab-health" tabindex="0">
    <div class="hub-layout">
     <div class="hub-card"><h3>Credit Health Studio</h3><p>Learn what commonly influences a credit score. This is an educational guide, not a live CIBIL score reading.</p>
      <svg class="hub-meter" viewBox="0 0 140 90"><path d="M15 75 A55 55 0 0 1 125 75" fill="none" stroke="#e8edf4" stroke-width="12" stroke-linecap="round"/><path d="M15 75 A55 55 0 0 1 48 23" fill="none" stroke="#ed5b55" stroke-width="12"/><path d="M48 23 A55 55 0 0 1 91 23" fill="none" stroke="#f0ae37" stroke-width="12"/><path d="M91 23 A55 55 0 0 1 125 75" fill="none" stroke="#1caf79" stroke-width="12"/><line x1="70" y1="75" x2="105" y2="38" stroke="#1c2c48" stroke-width="4" stroke-linecap="round" style="transform-origin:70px 75px;animation:cibilNeedle 3s ease-in-out infinite alternate"/><circle cx="70" cy="75" r="6" fill="#1c2c48"/></svg>
@@ -266,7 +266,7 @@
     </div>
    </div>
   </div>
-  <div class="hub-panel" id="hub-passport">
+  <div class="hub-panel" id="hub-passport" role="tabpanel" aria-labelledby="tab-passport" tabindex="0">
    <div class="hub-card"><h3>Your Loan Passport</h3><p>Prepare a reusable summary for your own reference. This version stays in this browser tab only and does not upload or store documents.</p>
     <div class="passport-grid"><label><span class="hub-label">Employment type</span><select id="ppEmployment" class="hub-input"><option>Salaried</option><option>Self-employed</option></select></label><label><span class="hub-label">Monthly income range</span><select id="ppIncome" class="hub-input"><option>₹25k–₹50k</option><option>₹50k–₹1 lakh</option><option>Above ₹1 lakh</option><option>Below ₹25k</option></select></label><label><span class="hub-label">City</span><input id="ppCity" class="hub-input" placeholder="Your city"></label><label><span class="hub-label">Employer / Company</span><input id="ppCompany" class="hub-input" placeholder="Company name"></label></div>
     <div class="checklist"><label><input type="checkbox" id="ppKyc"> KYC document ready</label><label><input type="checkbox" id="ppSalary"> Latest salary slips ready</label><label><input type="checkbox" id="ppBank"> Bank statement ready</label><label><input type="checkbox" id="ppLoans"> Existing loan details ready</label></div>
@@ -274,7 +274,7 @@
     <div id="passportResult" class="hub-note" style="display:none"></div>
    </div>
   </div>
-  <div class="hub-panel" id="hub-family">
+  <div class="hub-panel" id="hub-family" role="tabpanel" aria-labelledby="tab-family" tabindex="0">
    <div class="hub-card"><h3>Family Debt Tracker</h3><p>Manually track obligations for family members who have agreed to share their information. Data is not shared with lenders.</p>
     <div class="debt-row" style="font-size:9px;color:#718099;font-weight:800"><span>MEMBER</span><span>MONTHLY EMI ₹</span><span>OUTSTANDING ₹</span><span></span></div>
     <div id="familyRows"><div class="debt-row"><input aria-label="Member name" placeholder="Member"><input class="family-emi" type="number" min="0" placeholder="EMI"><input class="family-out" type="number" min="0" placeholder="Outstanding"><button type="button" class="remove-family" aria-label="Remove">×</button></div></div>
@@ -282,7 +282,7 @@
     <div class="hub-metrics"><div class="hub-metric"><small>Family monthly total</small><b id="familyEmi">₹0</b></div><div class="hub-metric"><small>Family outstanding</small><b id="familyOut">₹0</b></div></div>
    </div>
   </div>
-  <div class="hub-panel" id="hub-recovery">
+  <div class="hub-panel" id="hub-recovery" role="tabpanel" aria-labelledby="tab-recovery" tabindex="0">
    <div class="hub-card"><h3>Loan Rejection Recovery Guide</h3><p>A rejection can have several reasons. Select what the lender actually communicated to you; this tool will not guess the lender's reason.</p>
     <label class="hub-label" for="rejectReason">What reason did the lender share?</label><select id="rejectReason" class="hub-input"><option value="">Select a communicated reason</option><option>Credit score / repayment history</option><option>Income or FOIR criteria</option><option>Employment or work profile</option><option>Documents or information mismatch</option><option>Existing obligations</option><option>Reason not disclosed</option></select>
     <div id="recoveryAdvice" class="hub-note">Choose a reason to see a practical next-step checklist.</div>
@@ -342,7 +342,8 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
  var $=function(id){return document.getElementById(id)};
  var fmt=function(n){return "₹"+Math.round(Number(n)||0).toLocaleString("en-IN")};
  var tabs=document.querySelectorAll("[data-hub]");
- tabs.forEach(function(btn){btn.addEventListener("click",function(){tabs.forEach(function(b){b.classList.toggle("active",b===btn)});document.querySelectorAll(".hub-panel").forEach(function(p){p.classList.toggle("active",p.id==="hub-"+btn.dataset.hub)})})});
+ function activateTab(btn){var key=btn.dataset.hub;tabs.forEach(function(b){var selected=b===btn;b.classList.toggle("active",selected);b.setAttribute("aria-selected",selected?"true":"false");b.tabIndex=selected?0:-1});document.querySelectorAll(".hub-panel").forEach(function(p){p.classList.toggle("active",p.id==="hub-"+key)})}
+ tabs.forEach(function(btn){btn.addEventListener("click",function(){activateTab(btn)});btn.addEventListener("keydown",function(e){var list=Array.prototype.slice.call(tabs),idx=list.indexOf(btn),next=null;if(e.key==="ArrowRight")next=list[(idx+1)%list.length];else if(e.key==="ArrowLeft")next=list[(idx-1+list.length)%list.length];else if(e.key==="Home")next=list[0];else if(e.key==="End")next=list[list.length-1];if(next){e.preventDefault();activateTab(next);next.focus()}})});
  function rows(){return Array.prototype.slice.call(document.querySelectorAll("#debtRows .debt-row"))}
  function totals(){
   var emi=0,out=0,count=0,items=[];
@@ -370,7 +371,7 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
  $("rejectReason").addEventListener("change",function(){var advice={"Credit score / repayment history":"Get your latest report from an authorised bureau, check for incorrect entries, and maintain on-time payments. Avoid repeated applications while reviewing the report.","Income or FOIR criteria":"Review total monthly obligations against take-home income. Ask the lender what income and obligation evidence it considered.","Employment or work profile":"Check the lender's published employment, employer and work-tenure criteria before applying elsewhere.","Documents or information mismatch":"Compare the application with your KYC, salary and bank documents; correct inconsistencies before any fresh application.","Existing obligations":"Prepare an accurate list of active EMIs, card dues and outstanding balances. Do not omit obligations in a new application.","Reason not disclosed":"Contact the lender through its official channel and request the reason or application status. Do not assume a reason."};$("recoveryAdvice").textContent=advice[this.value]||"Choose a reason to see a practical next-step checklist."});
  $("assistantToggle").addEventListener("click",function(){$("assistantBox").classList.toggle("open")});
  $("assistantClose").addEventListener("click",function(){$("assistantBox").classList.remove("open")});
- document.querySelectorAll("[data-help]").forEach(function(btn){btn.addEventListener("click",function(){var key=btn.getAttribute("data-help").replace("#hub-","");tabs.forEach(function(t){t.classList.toggle("active",t.dataset.hub===key)});document.querySelectorAll(".hub-panel").forEach(function(p){p.classList.toggle("active",p.id==="hub-"+key)});$("assistantBox").classList.remove("open");$("debt-hub").scrollIntoView({behavior:"smooth",block:"start"})})});
+ document.querySelectorAll("[data-help]").forEach(function(btn){btn.addEventListener("click",function(){var key=btn.getAttribute("data-help").replace("#hub-","");var selectedTab=Array.prototype.slice.call(tabs).find(function(t){return t.dataset.hub===key});if(selectedTab)activateTab(selectedTab);$("assistantBox").classList.remove("open");$("debt-hub").scrollIntoView({behavior:"smooth",block:"start"})})});
  totals();
 })();
 
