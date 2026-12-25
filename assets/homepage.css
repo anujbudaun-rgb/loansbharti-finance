@@ -710,3 +710,13 @@ html.lb-seasonal-expired .hero-grid > .carousel { grid-area:visual!important; }
 @supports (content-visibility: auto) {
   body > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 620px; }
 }
+
+
+/* CLS stability: reserve the hero feature's final footprint before carousel and fonts finish loading. */
+.hero-grid > .carousel { min-width: 0; }
+.hero-grid > .carousel .product-slide.active { min-height: 430px; }
+.hero-grid > .carousel .lb-2027-feature { min-height: 430px !important; }
+@media (max-width: 759px) {
+  .hero-grid > .carousel .product-slide.active { min-height: 320px; }
+  .hero-grid > .carousel .lb-2027-feature { min-height: 320px !important; }
+}
