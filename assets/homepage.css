@@ -793,3 +793,31 @@ small,.text-muted,.muted,.hub-intro,.hub-card p,.lb-proof-grid small,.lb-2027-ca
 .btn-outline,.lb-text-link{color:#17469b}
 input::placeholder,textarea::placeholder{color:#58677d;opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* PageSpeed mobile accessibility fixes: footer tap areas and dark-footer contrast. */
+footer,footer p,footer li,footer small,footer .footcol p,footer .footcol a,
+footer .disclosure,footer .copyright{
+  color:#eaf2ff!important;
+}
+footer .footcol a{
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:10px 4px!important;
+  color:#ffffff!important;
+  line-height:1.45!important;
+  text-decoration:underline;
+  text-decoration-color:rgba(255,255,255,.45);
+  text-underline-offset:3px;
+}
+footer .footcol a:focus-visible{
+  outline:3px solid #ffd36b!important;
+  outline-offset:3px!important;
+  border-radius:5px;
+}
+footer .disclosure,footer .copyright{
+  color:#e0ebff!important;
+}
