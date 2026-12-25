@@ -52,6 +52,8 @@ header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:
 <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="name" autocomplete="name" minlength="2" required placeholder="Enter your name"></div>
 <div class="field"><label for="mobile">Mobile number *</label><input id="mobile" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="10-digit mobile number"></div>
 <div class="field"><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required placeholder="Enter your city"></div>
+<div class="field"><label for="company">Company name *</label><input id="company" name="company" autocomplete="organization" required placeholder="Enter your employer / company name"></div>
+<div class="field"><label for="salary">Monthly in-hand salary (₹) *</label><input id="salary" name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="e.g. 50000"></div>
 <label class="consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree that LoansBharti may contact me about this enquiry by phone or WhatsApp. I have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>.</span></label>
 <button class="btn" id="submitBtn" type="submit">Request a call back →</button>
 <p class="status" id="formStatus" role="status" aria-live="polite"></p>
