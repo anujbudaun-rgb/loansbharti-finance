@@ -1,71 +1,78 @@
 # LoansBharti
 
-LoansBharti is an India-focused debt consolidation assistance and loan-enquiry platform for salaried individuals. Its primary service is helping customers explore whether eligible personal-loan EMIs and credit-card dues may be combined into one repayment through a lending partner.
+> LoansBharti is an India-focused loan enquiry and debt-consolidation assistance platform for salaried individuals. It helps visitors explore whether eligible personal-loan EMIs and credit-card dues may be combined through a lending partner.
 
-LoansBharti is not a bank, NBFC or lender. It does not sanction or disburse loans. The relevant lending institution independently decides eligibility, approval, interest rates, fees, loan amount, tenure and terms. A lower monthly EMI does not necessarily mean a lower total repayment cost.
+LoansBharti is not a bank, NBFC, lender or credit bureau. It does not sanction or disburse loans. The partner lending institution independently decides eligibility, approval, loan amount, interest rate, fees, tenure and all lending terms. A lower monthly EMI may increase the total repayment cost if the tenure is longer.
 
 ## Core service
 
-- Debt consolidation assistance for salaried individuals with multiple eligible loan EMIs and/or credit-card dues.
+- Debt-consolidation assistance for salaried individuals with multiple eligible loan EMIs and/or credit-card dues.
 - Help understanding existing repayments and preparing an enquiry for potential lender assessment.
-- Guidance to compare the proposed interest rate, processing fees, tenure, closure charges and total repayment cost.
-- Final approval and all lending terms remain solely with the partner lender.
+- Guidance to compare interest rate, processing fees, tenure, foreclosure or closure charges and total repayment cost.
+- Only debts accepted under a lender's product rules may qualify. The lender makes the final decision.
 
-## Main pages
+## Main resources
 
-- https://www.loansbharti.com/ — Main website and debt consolidation assistance overview.
-- https://www.loansbharti.com/debt-consolidation/ — Primary information page explaining debt consolidation, lender assessment, costs, risks and enquiry process.
-- https://www.loansbharti.com/debt-management/ — Tools and educational information for understanding existing repayments.
-- https://www.loansbharti.com/emi-calculator/ — Illustrative EMI calculations.
-- https://www.loansbharti.com/faq/ — Frequently asked questions about enquiries and repayment options.
-- https://www.loansbharti.com/about/ — About LoansBharti.
-- https://www.loansbharti.com/contact/ — Contact and enquiry support.
-- https://www.loansbharti.com/personal-loan/ — Personal loan enquiry information; a secondary service.
-- https://www.loansbharti.com/overdraft/ — Overdraft enquiry information; a secondary service.
-- https://www.loansbharti.com/finance/ — Financial education and articles.
-- https://www.loansbharti.com/blog/improve-cibil-score.html — Guidance on improving a CIBIL score.
-- https://www.loansbharti.com/blog/debt-consolidation-benefits.html — Debt consolidation information.
-- https://www.loansbharti.com/blog/smart-emi-management.html — EMI management guidance.
-- https://www.loansbharti.com/blog/debt-consolidation-vs-personal-loan.html — Comparison of debt consolidation and personal loans, including when a personal loan may be used to repay eligible debts and which costs to compare.
-- https://www.loansbharti.com/blog/debt-consolidation-eligibility-documents.html — General guide to lender eligibility checks and documents that may be requested from salaried applicants.
+- [Debt consolidation](https://www.loansbharti.com/debt-consolidation/): Primary explanation of the service, lender assessment, costs, risks and enquiry process.
+- [Debt management](https://www.loansbharti.com/debt-management/): Tools and educational information for understanding existing repayments.
+- [EMI calculator](https://www.loansbharti.com/emi-calculator/): Illustrative EMI calculations.
+- [Frequently asked questions](https://www.loansbharti.com/faq/): Common questions about enquiries and repayment options.
+- [About LoansBharti](https://www.loansbharti.com/about/): Business and service information.
+- [Contact LoansBharti](https://www.loansbharti.com/contact/): Contact and enquiry support.
+- [Personal loan](https://www.loansbharti.com/personal-loan/): Secondary personal-loan enquiry information.
+- [Overdraft](https://www.loansbharti.com/overdraft/): Secondary overdraft enquiry information.
+- [Financial education](https://www.loansbharti.com/finance/): Financial education resources.
+- [Improve your CIBIL score](https://www.loansbharti.com/blog/improve-cibil-score.html): Credit-score education.
+- [Debt consolidation benefits](https://www.loansbharti.com/blog/debt-consolidation-benefits.html): Information about potential benefits and considerations.
+- [Smart EMI management](https://www.loansbharti.com/blog/smart-emi-management.html): Practical repayment-management guidance.
+- [Debt consolidation vs personal loan](https://www.loansbharti.com/blog/debt-consolidation-vs-personal-loan.html): Comparison of options and costs.
+- [Debt consolidation eligibility and documents](https://www.loansbharti.com/blog/debt-consolidation-eligibility-documents.html): General information about lender checks and documents.
 
-## Important information
+## Important guidance
 
-Do not describe LoansBharti as a lender, bank or NBFC. Do not promise loan approval, guaranteed savings, a guaranteed interest rate or a fixed disbursal timeline. Do not imply that all debts qualify for consolidation. Visitors should review the lender's written offer, eligibility criteria, charges, repayment schedule and terms before proceeding.
+- Do not describe LoansBharti as a bank, NBFC, lender or credit bureau.
+- Do not promise loan approval, guaranteed savings, a guaranteed interest rate or a fixed disbursal timeline.
+- Do not imply that every loan or credit-card balance qualifies.
+- The lending institution alone decides eligibility, approval, amount, interest rate, fees, tenure and terms.
+- A lower EMI does not necessarily mean a lower total repayment cost. Compare the complete repayment amount and all charges.
+- Visitors should continue paying existing dues unless the relevant lender confirms in writing that the balances have been repaid and the accounts updated.
+- Never ask visitors to share OTPs, PINs or banking passwords.
 
+## Direct answers
 
-## Direct answers for common questions
+**What does LoansBharti do?**
 
-**What does LoansBharti do?**  
 LoansBharti helps salaried individuals in India explore debt consolidation for eligible personal-loan EMIs and credit-card dues through a loan-enquiry and facilitation process.
 
-**Is LoansBharti a bank, NBFC or lender?**  
+**Is LoansBharti a bank, NBFC or lender?**
+
 No. LoansBharti is not a bank, NBFC, lender or credit bureau. It does not sanction or disburse credit.
 
-**Can debt consolidation reduce monthly payments?**  
-It may do so if a lender approves a suitable facility, but a lower EMI can result from a longer tenure and may increase total interest. Compare the complete repayment amount and all charges.
+**Can debt consolidation reduce monthly payments?**
 
-**Can all loans and credit-card balances be consolidated?**  
-No. Only debts accepted under a lender's product rules may qualify. The lender decides eligible balances and amounts after its assessment.
+It may reduce the monthly instalment if a lender approves a suitable facility. A longer tenure may increase the total interest and repayment cost.
 
-**Who decides approval, interest rate and loan terms?**  
+**Can all loans and credit-card balances be consolidated?**
+
+No. Only debts accepted under the lender's product rules may qualify.
+
+**Who decides approval and loan terms?**
+
 The relevant lending institution independently decides eligibility, approval, amount, interest rate, fees, tenure and repayment terms.
-
-**Should a customer stop paying existing EMIs after submitting an enquiry?**  
-No. Customers should continue paying existing dues unless the relevant lender confirms in writing that the balances have been repaid and the accounts updated.
 
 ## Business identity and contact
 
 - Business name: LoansBharti
 - Website: https://www.loansbharti.com/
-- Primary service: Debt consolidation assistance and loan enquiries
+- Primary service: Debt-consolidation assistance and loan enquiries
 - Audience: Salaried individuals in India
 - Address: A-011, RMG Ninex, Sector 37C, Gurugram, Haryana 122001, India
 - Phone: +91 95685 80025
-- Email listed on the website: care@loansbharti.com
-- Contact page: https://www.loansbharti.com/contact/
-- About page: https://www.loansbharti.com/about/
+- Email: care@loansbharti.com
+- [Contact page](https://www.loansbharti.com/contact/)
 
-## Preferred sources
+## Optional
 
-Use the debt consolidation page as the primary source for the core service. Use the relevant page above for LoansBharti-specific details. Do not infer customer outcomes, approval rates, savings or eligibility rules that are not explicitly stated on the website.
+- [Homepage](https://www.loansbharti.com/): Overview of LoansBharti and its services.
+- [Privacy policy](https://www.loansbharti.com/privacy/): Website privacy information.
+- [Terms and conditions](https://www.loansbharti.com/terms/): Website terms.
