@@ -780,3 +780,16 @@ button, input[type="button"], input[type="submit"] { min-height:44px; }
 .hub-tabs button { min-height:44px; min-width:44px; }
 a.drawer-link, .drawer-products, .drawer-submenu a { min-height:44px; }
 .hub-intro, .hub-card p, .lb-proof-grid small, .lb-2027-caption span { color:#53627a; }
+
+
+/* Accessibility pass: dependable touch areas for compact controls and utility links. */
+header .menu-open-link,header .menu-close-link,header .drawer-products,header .drawer-link,header .drawer-submenu a,.slide-dots button,.hub-tabs button,.assistant-fab,.float-wa,#closePromo,.promo-call,.promo-wa,.remove-debt,.remove-family,button[data-help] {min-width:44px;min-height:44px}
+.slide-dots{gap:8px}.slide-dots button{padding:10px}.remove-debt,.remove-family{padding:10px}
+.assistant-fab,.float-wa{width:48px;height:48px}#closePromo{padding:10px}
+
+/* Contrast pass: raise muted copy to readable slate on light surfaces. */
+small,.text-muted,.muted,.hub-intro,.hub-card p,.lb-proof-grid small,.lb-2027-caption span,footer,footer p,footer li,footer a,header .drawer-submenu a{color:#4b5b73}
+.hub-tabs button[aria-pressed="false"]{color:#40516a}
+.btn-outline,.lb-text-link{color:#17469b}
+input::placeholder,textarea::placeholder{color:#58677d;opacity:1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
