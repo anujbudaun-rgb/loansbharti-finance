@@ -948,3 +948,23 @@ header .nav#mobile-navigation .drawer-product-group:not([open]) .drawer-submenu{
 header .nav#mobile-navigation .drawer-product-group[open] .drawer-submenu{display:grid!important}
 header .nav#mobile-navigation .drawer-offer{display:none!important}
 body.lb-nav-locked{overflow:hidden!important;overscroll-behavior:none!important}
+
+
+/* Allow full-page panning when browser zoom makes the layout wider than the viewport. */
+html{
+  width:auto!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+}
+body{
+  width:auto!important;
+  min-width:320px!important;
+  overflow-x:visible!important;
+  overflow-y:visible!important;
+}
+/* Avoid forcing wide content to be clipped at high zoom. */
+@media(hover:none) and (pointer:coarse){
+  html{overscroll-behavior-x:auto!important}
+  body{overscroll-behavior-x:auto!important}
+}
