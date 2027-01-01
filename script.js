@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded',()=>{const year=document.getElement
 (function(){
   const forms = document.querySelectorAll('form#leadForm');
   if (!forms.length) return;
-  const endpoint = "https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
+  const endpoint = "https://hooks.zapier.com/hooks/catch/29757997/sbcmn7A0pj0Ulz4B/";
 
   function showThankYouScreen(){
     if (document.getElementById('lbThankYouScreen')) return;
