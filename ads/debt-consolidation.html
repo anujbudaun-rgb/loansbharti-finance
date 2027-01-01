@@ -136,6 +136,12 @@ status.textContent="";
 try{
 await fetch(endpoint,{method:"POST",mode:"no-cors",body:payload});
 status.textContent="Your enquiry request has been sent. Our team will contact you.";
+var modal=document.createElement("div");
+modal.id="lbThankYouScreen";
+modal.style.cssText="position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,29,73,.72);font-family:Arial,sans-serif;";
+modal.innerHTML='<div style="max-width:460px;width:100%;background:#fff;border-radius:20px;padding:30px 24px;text-align:center;box-shadow:0 20px 60px #00153e55"><div style="font-size:48px;color:#16834a">✓</div><h2 style="color:#0b2454;margin:8px 0 12px">Thank you for your enquiry!</h2><p style="color:#52627a;line-height:1.6">Your enquiry request has been submitted. Our team will review it and contact you. If you do not hear from us by the next working day, call +91 95685 80025.</p><button type="button" style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#1b45c4;color:#fff;font-weight:700" onclick="document.getElementById('lbThankYouScreen').remove()">Continue</button></div>';
+document.body.appendChild(modal);
+form.reset();
 status.style.color="#17663e";
 form.reset();
 }catch(err){
