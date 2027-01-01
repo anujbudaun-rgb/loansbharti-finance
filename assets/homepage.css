@@ -995,3 +995,31 @@ body{
 .drawer-submenu a .drawer-product-copy{display:flex;flex-direction:column;gap:2px;min-width:0;width:auto!important;text-align:left!important;color:#29466f!important}
 .drawer-submenu a .drawer-product-copy strong{font-size:13px;line-height:1.25;font-weight:700;color:#29466f}
 .drawer-submenu a .drawer-product-copy small{font-size:10px;line-height:1.3;color:#6a7890;font-weight:500;white-space:normal}
+
+/* Home UX refinement: accessible controls, uncluttered tools, readable cards. */
+.slide-dots{gap:0;align-items:center;margin-top:2px}
+.slide-dots button,.slide-dots button.active{position:relative;display:grid;place-items:center;flex:0 0 44px;min-width:44px;min-height:44px;width:44px;height:44px;border:0;border-radius:8px;padding:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.slide-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:#ffffff99;transition:width .2s ease,background .2s ease}
+.slide-dots button.active::before{width:22px;background:#fff}
+.slide-dots button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.lb-inline-help{margin:12px 0 16px;max-width:100%;position:relative}
+.lb-inline-help .assistant-fab{position:static;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;height:auto;max-width:100%;min-height:44px;padding:9px 17px;white-space:nowrap;line-height:1.25;font:700 14px/1.25 Inter,Arial,sans-serif;border:1px solid #d6e4fa;border-radius:22px;background:#eaf2ff;color:#154880;box-shadow:none;cursor:pointer}
+.lb-inline-help .assistant-fab:focus-visible,.lb-inline-help #assistantClose:focus-visible{outline:2px solid #1456b9;outline-offset:3px}
+.lb-inline-help .assistant-box{position:static;right:auto;bottom:auto;width:min(100%,440px);max-height:none;margin-top:10px;box-shadow:0 8px 22px rgba(16,47,112,.10);overflow:hidden}
+.lb-inline-help .assistant-box.open{animation:none}
+.lb-inline-help #assistantClose{min-width:44px;min-height:44px;cursor:pointer}
+.lb-health-foot{padding:12px 16px;background:#f7faff;border-top:1px solid #e2e9f4}
+.lb-health-foot span{color:#334962;font:600 12px/1.45 Inter,Arial,sans-serif}
+.lb-health-foot i{background:#137b58;flex:0 0 6px}
+.blog h3{font:700 14px/1.4 Poppins,Inter,Arial,sans-serif;color:#172d52}
+.hub-card h3{font:700 17px/1.4 Poppins,Inter,Arial,sans-serif;color:#172d52}
+/* Keep one persistent WhatsApp action. Dismiss promo to return to the floating shortcut. */
+.sticky-promo .promo-wa{display:inline-flex!important;min-height:44px;align-items:center;justify-content:center}
+body:has(#stickyPromo) .float-wa{display:none!important}
+body:not(:has(#stickyPromo)) .float-wa{bottom:calc(12px + env(safe-area-inset-bottom));width:48px;height:48px}
+html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body:has(:is(input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),select,textarea):focus) :is(.sticky-promo,.float-wa){display:none!important}
+@media(max-width:759px){.sticky-promo{grid-template-columns:1fr;gap:4px;min-height:64px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.sticky-promo .promo-cta{width:100%;justify-content:center;gap:8px}.sticky-promo .promo-wa,.sticky-promo .promo-cta .btn{flex:1 1 0;min-width:0;max-width:180px;min-height:44px;padding:0 8px;font-size:12px}.sticky-promo #closePromo{flex:0 0 44px;min-width:44px;min-height:44px}.lb-inline-help{margin:12px 0}}
+/* No element is hidden beforehand. Missing JS/observer leaves all content visible. */
+@media(prefers-reduced-motion:no-preference){.lb-soft-enter{animation:lbSoftEnter .34s ease-out 1}@keyframes lbSoftEnter{from{opacity:.94;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){.lb-soft-enter,.slide-dots button::before{animation:none!important;transition:none!important}}

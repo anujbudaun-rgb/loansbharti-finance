@@ -121,7 +121,7 @@
 
 
 
-<link rel="preload" href="/assets/homepage.css?v=20270101-menu-copy2" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=20270101-menu-copy2">
+<link rel="preload" href="/assets/homepage.css?v=20270102-ux1" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=20270102-ux1">
 <link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-form-top2">
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
 </head><body>
@@ -213,6 +213,8 @@
   <span class="eyebrow">LoansBharti Smart Money Tools</span>
   <h2>Your Debt. Clearly Understood.</h2>
   <p class="hub-intro">A simple personal workspace to understand your repayments, compare illustrative scenarios and prepare for a lender conversation. No credit bureau or lender decision is made by these tools.</p>
+  <div class="lb-inline-help"><button class="assistant-fab" id="assistantToggle" type="button" aria-controls="assistantBox" aria-expanded="false">✦ Smart Help</button>
+<div class="assistant-box" id="assistantBox" aria-live="polite"><div class="assistant-head"><span>LoansBharti Smart Help</span><button id="assistantClose" type="button" aria-label="Close Smart Help" style="border:0;background:transparent;color:#fff;font-size:18px">×</button></div><div class="assistant-body"><p>Choose what you need help understanding. For personalised lender advice, our team can speak with you.</p><button type="button" data-help="#hub-xray">Understand all my EMIs</button><button type="button" data-help="#hub-simulator">Compare a consolidation scenario</button><button type="button" data-help="#hub-health">Understand credit health</button><button type="button" data-help="#hub-passport">Prepare my loan documents</button><a class="hub-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20need%20help%20understanding%20my%20loan%20options." target="_blank" rel="noopener">Talk to our team on WhatsApp</a></div></div></div>
   <div class="hub-tabs" role="group" aria-label="LoansBharti money tools">
    <button type="button" id="tab-xray" aria-controls="hub-xray" aria-pressed="true" tabindex="0" class="active" data-hub="xray">EMI X-Ray</button><button type="button" id="tab-simulator" aria-controls="hub-simulator" aria-pressed="false" tabindex="-1" data-hub="simulator">Consolidation Simulator</button><button type="button" id="tab-health" aria-controls="hub-health" aria-pressed="false" tabindex="-1" data-hub="health">Credit Health</button><button type="button" id="tab-passport" aria-controls="hub-passport" aria-pressed="false" tabindex="-1" data-hub="passport">Loan Passport</button><button type="button" id="tab-family" aria-controls="hub-family" aria-pressed="false" tabindex="-1" data-hub="family">Family Tracker</button><button type="button" id="tab-recovery" aria-controls="hub-recovery" aria-pressed="false" tabindex="-1" data-hub="recovery">Rejection Guide</button>
   </div>
@@ -308,8 +310,7 @@
 <div class="lb-footer-social"><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://wa.me/919568580025" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a></div>
 <div class="copyright">© 2027 LoansBharti. All rights reserved.</div></div></footer>
 
-<button class="assistant-fab" id="assistantToggle" type="button" onclick="document.getElementById('assistantBox').classList.toggle('open')">✦ Smart Help</button>
-<div class="assistant-box" id="assistantBox" aria-live="polite"><div class="assistant-head"><span>LoansBharti Smart Help</span><button id="assistantClose" type="button" onclick="document.getElementById('assistantBox').classList.remove('open')" style="border:0;background:transparent;color:#fff;font-size:18px">×</button></div><div class="assistant-body"><p>Choose what you need help understanding. For personalised lender advice, our team can speak with you.</p><button type="button" data-help="#hub-xray">Understand all my EMIs</button><button type="button" data-help="#hub-simulator">Compare a consolidation scenario</button><button type="button" data-help="#hub-health">Understand credit health</button><button type="button" data-help="#hub-passport">Prepare my loan documents</button><a class="hub-btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20need%20help%20understanding%20my%20loan%20options." target="_blank" rel="noopener">Talk to our team on WhatsApp</a></div></div>
+
 <a class="float-wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20would%20like%20to%20know%20about%20loan%20consolidation." target="_blank" rel="noopener" aria-label="Chat with LoansBharti on WhatsApp"><span aria-hidden="true">WA</span><span class="sr-only">WhatsApp</span></a>
 <div class="sticky-promo" id="stickyPromo"><div class="promo-text"><img class="promo-logo" src="/assets/loansbharti-logo.jpg" alt="" width="1536" height="388" loading="lazy" decoding="async"><div class="promo-copy"><b>Need help with your EMIs?</b><small>Explore partner-lender options. Terms vary.</small></div></div><div class="promo-cta"><a class="promo-call" href="tel:+919568580025" aria-label="Call LoansBharti">Call</a><a class="promo-wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20need%20help%20with%20debt%20consolidation." target="_blank" rel="noopener" aria-label="WhatsApp LoansBharti">WhatsApp</a><a class="btn btn-blue" href="/debt-consolidation/#leadForm">Apply</a><button id="closePromo" aria-label="Close">×</button></div></div>
 <script>
@@ -322,8 +323,6 @@ var SHEET_URL="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui
 if ($("f")) $("f").addEventListener("submit",async function(e){e.preventDefault();var f=e.target,st=$("st"),d=new FormData(f),ph=(d.get("phone")||"").trim();if(!f.reportValidity())return;if(!/^[6-9]\d{9}$/.test(ph)){st.style.color="#B3261E";st.textContent="Enter a valid 10-digit Indian mobile number.";return}if(d.get("employmentType")!=="Salaried"){st.style.color="#B3261E";st.textContent="This enquiry is currently intended for salaried applicants only.";return}if(d.get("cibil")!=="700 or above"){st.style.color="#B3261E";st.textContent="Please apply when your CIBIL score is 700 or above.";return}var b=$("sb");b.disabled=true;b.textContent="Sending…";var body=new URLSearchParams();d.forEach(function(v,k){body.append(k,v)});body.append("leadSource","Homepage - Debt Consolidation");body.append("page","loansbharti.com");body.append("time",new Date().toISOString());window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"lb_lead_submit_attempt",lead_source:"Homepage - Debt Consolidation"});try{if(SHEET_URL.indexOf("http")===0){await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:body})
     if (typeof window.oaiq === "function") oaiq("measure", "lead_created", { type: "customer_action" });}window.dataLayer.push({event:"lb_lead_request_dispatched",lead_source:"Homepage - Debt Consolidation"});st.style.color="#147a4b";st.textContent="Your enquiry request has been sent from this browser. Delivery to our team cannot be verified on this page. If you do not hear from us by the next working day, call +91 95685 80025.";st.style.background="#eaf7ef";st.style.padding="12px";st.style.borderRadius="10px";st.scrollIntoView({behavior:"smooth",block:"center"});f.reset()}catch(err){st.style.color="#b3261e";st.innerHTML='Could not send. Please message us on <a href="https://wa.me/919568580025">WhatsApp</a>.'}b.disabled=false;b.textContent="Apply Now →"});
 
-document.getElementById("assistantToggle").addEventListener("click",function(){document.getElementById("assistantBox").classList.toggle("open")});
-(function(){var fab=document.getElementById("assistantToggle"),hero=document.querySelector(".hero");if(!fab||!hero||!("IntersectionObserver"in window))return;var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){fab.style.visibility=entry.isIntersecting?"hidden":"visible";fab.style.pointerEvents=entry.isIntersecting?"none":"auto";});},{threshold:.08});observer.observe(hero);})();document.getElementById("assistantClose").addEventListener("click",function(){document.getElementById("assistantBox").classList.remove("open")});document.querySelectorAll("[data-help]").forEach(function(b){b.addEventListener("click",function(){var target=document.querySelector(b.dataset.help);document.querySelectorAll("[data-hub]").forEach(function(t){t.classList.toggle("active",t.dataset.hub===b.dataset.help.replace("#hub-",""))});document.querySelectorAll(".hub-panel").forEach(function(p){p.classList.toggle("active","#"+p.id===b.dataset.help)});document.getElementById("debt-hub").scrollIntoView({behavior:"smooth"});document.getElementById("assistantBox").classList.remove("open")})});
 /* LoansBharti Debt Hub interactions */
 (function(){
  var $=function(id){return document.getElementById(id)};
@@ -356,9 +355,11 @@ document.getElementById("assistantToggle").addEventListener("click",function(){d
  $("makePassport").addEventListener("click",function(){var docs=["KYC","Salary slips","Bank statement","Loan details"].filter(function(n,i){return [$("ppKyc"),$("ppSalary"),$("ppBank"),$("ppLoans")][i].checked});var box=$("passportResult");box.style.display="block";box.textContent="Your summary: "+$("ppEmployment").value+" | "+$("ppIncome").value+" | "+($("ppCity").value||"Not entered")+" | "+($("ppCompany").value||"Not entered")+" | Documents ready: "+(docs.join(", ")||"None marked")+". This summary has not been saved or sent."});
  $("clearPassport").addEventListener("click",function(){$("ppCity").value="";$("ppCompany").value="";["ppKyc","ppSalary","ppBank","ppLoans"].forEach(function(id){$(id).checked=false});$("passportResult").style.display="none"});
  $("rejectReason").addEventListener("change",function(){var advice={"Credit score / repayment history":"Get your latest report from an authorised bureau, check for incorrect entries, and maintain on-time payments. Avoid repeated applications while reviewing the report.","Income or FOIR criteria":"Review total monthly obligations against take-home income. Ask the lender what income and obligation evidence it considered.","Employment or work profile":"Check the lender's published employment, employer and work-tenure criteria before applying elsewhere.","Documents or information mismatch":"Compare the application with your KYC, salary and bank documents; correct inconsistencies before any fresh application.","Existing obligations":"Prepare an accurate list of active EMIs, card dues and outstanding balances. Do not omit obligations in a new application.","Reason not disclosed":"Contact the lender through its official channel and request the reason or application status. Do not assume a reason."};$("recoveryAdvice").textContent=advice[this.value]||"Choose a reason to see a practical next-step checklist."});
- $("assistantToggle").addEventListener("click",function(){$("assistantBox").classList.toggle("open")});
- $("assistantClose").addEventListener("click",function(){$("assistantBox").classList.remove("open")});
- document.querySelectorAll("[data-help]").forEach(function(btn){btn.addEventListener("click",function(){var key=btn.getAttribute("data-help").replace("#hub-","");var selectedTab=Array.prototype.slice.call(tabs).find(function(t){return t.dataset.hub===key});if(selectedTab)activateTab(selectedTab);$("assistantBox").classList.remove("open");$("debt-hub").scrollIntoView({behavior:"smooth",block:"start"})})});
+ function setSmartHelp(open){$("assistantBox").classList.toggle("open",open);$("assistantToggle").setAttribute("aria-expanded",String(open));}
+ $("assistantToggle").addEventListener("click",function(){setSmartHelp(!$("assistantBox").classList.contains("open"))});
+ $("assistantClose").addEventListener("click",function(){setSmartHelp(false);$("assistantToggle").focus()});
+ $("assistantBox").addEventListener("keydown",function(e){if(e.key==="Escape"){setSmartHelp(false);$("assistantToggle").focus()}});
+ document.querySelectorAll("[data-help]").forEach(function(btn){btn.addEventListener("click",function(){var key=btn.getAttribute("data-help").replace("#hub-","");var selectedTab=Array.prototype.slice.call(tabs).find(function(t){return t.dataset.hub===key});if(selectedTab)activateTab(selectedTab);setSmartHelp(false);if(selectedTab)selectedTab.focus({preventScroll:true});$("debt-hub").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})})});
  totals();
 })();
 
@@ -519,17 +520,6 @@ document.addEventListener('click',function(event){
  if(name){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:name,link_url:href,page_path:location.pathname});}
 },true);
 
-// Keep the Smart Help bubble out of the first-screen hero; reveal it after the visitor scrolls beyond the hero.
-document.addEventListener('DOMContentLoaded',function(){
- var fab=document.getElementById('assistantToggle'),hero=document.querySelector('.hero');
- if(!fab||!hero||!('IntersectionObserver' in window)) return;
- fab.style.opacity='0';fab.style.pointerEvents='none';
- var observer=new IntersectionObserver(function(entries){
-  var heroVisible=entries[0].isIntersecting;
-  fab.style.opacity=heroVisible?'0':'1';fab.style.pointerEvents=heroVisible?'none':'auto';
- },{threshold:0.12});
- observer.observe(hero);
-});
 </script>
 <!-- Intrusive full-screen popup disabled: keep the page visible and usable. -->
 
@@ -700,4 +690,13 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
+
+<script>
+(function(){
+ if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var targets=document.querySelectorAll(".lb-journey-grid article,.lb-health-card,.blog,.hub-card");
+ var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("lb-soft-enter");observer.unobserve(entry.target);}});},{threshold:.08});
+ targets.forEach(function(el){observer.observe(el);});
+})();
+</script>
 </body></html>
