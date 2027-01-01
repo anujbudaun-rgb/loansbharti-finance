@@ -46,7 +46,7 @@ header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:
 .disclaimer{background:#fff8ec;border:1px solid #f5dfbd;border-radius:13px;padding:17px;font-size:12px;color:#68512e;margin-top:26px}footer{background:#091d43;color:#dce7fb;padding:25px 0;font-size:12px}footer .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer a{color:#fff}
 @media(max-width:760px){.form-card .lb-basic-form .lb-fields{grid-template-columns:1fr}.hero{padding:40px 0}.hero-grid{grid-template-columns:1fr;gap:28px}.hero h1{font-size:37px}.form-card{padding:21px}.cards,.stepgrid{grid-template-columns:1fr}.section{padding:40px 0}.head small{font-size:10px}}
 </style>
-<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-form-top2">
+<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-unified-leads">
 </head>
 <body>
 <header><div class="wrap head"><a class="brand" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti" width="220" height="48"></a><small>Loan enquiry &amp; facilitation</small></div></header>
@@ -67,25 +67,31 @@ header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:
 <div class="form-card" id="enquiry">
 <h2>Request a call back</h2>
 <p>Share your contact details. Our team can get in touch about your enquiry.</p>
-<form class="lb-enquiry lb-basic-form" id="leadForm" data-lead-source="Meta Ads Landing Page" novalidate>
+<form id="leadForm" data-lead-source="Meta Ads Landing Page" novalidate class="lb-enquiry lb-basic-form">
 <input type="hidden" name="loan" value="Debt Consolidation">
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <h2>Enter Your Basic Details</h2>
 <p>Share your details to help us understand your debt-consolidation enquiry.</p>
 <div class="lb-fields">
 <label>Full name *<input name="name" type="text" minlength="2" maxlength="100" autocomplete="name" required placeholder="Enter your full name"></label>
+
+<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+<label>Email address (optional)<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="Enter your email address"></label>
 <label>Company name *<input name="company" type="text" minlength="2" maxlength="120" autocomplete="organization" required placeholder="Enter your employer / company name"></label>
+<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
+<label>Total outstanding amount (₹) *<input name="outstanding" type="number" min="0" step="1" inputmode="numeric" required placeholder="Loans + credit-card dues"></label>
+<label>CIBIL score (optional)<select name="cibil"><option value="">Select your CIBIL score</option><option value="Below 650">Below 650</option><option value="650–699">650–699</option><option value="700 or above">700 or above</option><option value="Not sure">Not sure</option></select></label>
+<label>City *<input name="city" type="text" maxlength="80" autocomplete="address-level2" required placeholder="Enter your city"></label>
 <fieldset class="lb-profile-field"><legend>Current work profile *</legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
 <label>Loan category *<select name="loanCategory" required><option value="Debt Consolidation" selected>Debt Consolidation</option></select></label>
 <label>Residential pincode *<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required placeholder="Enter current residential pincode" autocomplete="postal-code"></label>
-<label>Total loans + credit card outstanding (₹) *<input name="outstanding" type="number" min="10000" step="1" inputmode="numeric" required placeholder="Enter amount in ₹"></label>
-<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
-<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
-<label>CIBIL score *<select name="cibil" required><option value="">Select your CIBIL score</option><option value="Below 650">Below 650</option><option value="650–699">650–699</option><option value="700 or above">700 or above</option><option value="Not sure">Not sure</option></select></label>
+<label>Requested amount (₹) (optional)<input name="requestedAmount"  type="number" min="0" step="1" inputmode="numeric"  placeholder="Enter amount in ₹"></label>
+
+<label>Message (optional)<textarea name="message" rows="3" maxlength="1000" placeholder="Any additional details (optional)"></textarea></label>
 </div>
-<label class="consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by phone, SMS, email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
+<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by phone, SMS, email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
 <button class="btn" type="submit">Continue →</button>
-<p class="status" id="formStatus" role="status" aria-live="polite"></p>
+<div class="status" id="formStatus" role="status" aria-live="polite"></div>
 <p class="fine">LoansBharti is a loan facilitation platform, not a lender. Approval, rates, fees and terms are decided by the lending partner after assessment. Never share OTPs, PINs or banking passwords.</p>
 </form>
 </div>
@@ -113,45 +119,8 @@ header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:
 <details class="lb-disclaimer-accordion"><summary>Disclaimer <span aria-hidden="true">⌄</span></summary><div class="lb-disclaimer-copy">LoansBharti is a loan enquiry and facilitation platform, not a bank, NBFC or lender. We do not sanction or disburse loans. Approvals, rates, fees, eligibility and terms are independently assessed and decided by partner lenders. Product enquiries are subject to availability and lender criteria. Calculator results are illustrative and do not constitute a loan offer or guarantee of approval. <a href="/disclaimer.html">Read full disclaimer</a>.</div></details>
 <div class="lb-footer-social"><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://wa.me/919568580025" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a></div>
 <div class="copyright">© 2027 LoansBharti. All rights reserved.</div></div></footer>
-<script>
-(function(){
-var endpoint="https://hooks.zapier.com/hooks/catch/29757997/sbcmn7A0pj0Ulz4B/";
-var form=document.getElementById("leadForm");
-if(!form)return;
-var button=form.querySelector('button[type="submit"]'),status=form.querySelector("#formStatus"),started=Date.now();
-form.addEventListener("submit",async function(e){
-e.preventDefault();
-if(!form.reportValidity())return;
-if(Date.now()-started<1000){status.textContent="Please wait a moment and try again.";return;}
-var data=new FormData(form);
-if(String(data.get("website")||"").trim())return;
-var phone=String(data.get("phone")||"").trim();
-if(!/^[6-9][0-9]{9}$/.test(phone)){form.phone.setCustomValidity("Enter a valid 10-digit Indian mobile number.");form.phone.reportValidity();form.phone.setCustomValidity("");return;}
-var payload=new URLSearchParams(data);
-payload.set("leadSource","Meta Ads Landing Page");
-payload.set("page","loansbharti.com/ads/debt-consolidation.html");
-payload.set("time",new Date().toISOString());
-button.disabled=true;button.textContent="Submitting...";
-status.textContent="";
-try{
-await fetch(endpoint,{method:"POST",mode:"no-cors",body:payload});
-status.textContent="Your enquiry request has been sent. Our team will contact you.";
-var modal=document.createElement("div");
-modal.id="lbThankYouScreen";
-modal.style.cssText="position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,29,73,.72);font-family:Arial,sans-serif;";
-modal.innerHTML='<div style="max-width:460px;width:100%;background:#fff;border-radius:20px;padding:30px 24px;text-align:center;box-shadow:0 20px 60px #00153e55"><div style="font-size:48px;color:#16834a">✓</div><h2 style="color:#0b2454;margin:8px 0 12px">Thank you for your enquiry!</h2><p style="color:#52627a;line-height:1.6">Your enquiry request has been submitted. Our team will review it and contact you. If you do not hear from us by the next working day, call +91 95685 80025.</p><button type="button" style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#1b45c4;color:#fff;font-weight:700" onclick="document.getElementById('lbThankYouScreen').remove()">Continue</button></div>';
-document.body.appendChild(modal);
-form.reset();
-status.style.color="#17663e";
-form.reset();
-}catch(err){
-status.textContent="We could not send your enquiry. Please call +91 95685 80025.";
-status.style.color="#a32626";
-}
-button.disabled=false;button.textContent="Continue →";
-});
-})();
-</script>
 
+
+<script src="/script.js"></script>
 </body>
 </html>
