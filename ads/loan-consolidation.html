@@ -105,7 +105,7 @@ alt=""></noscript>
 (function(){
 const endpoint="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
 const form=document.getElementById("leadForm"),status=document.getElementById("status"),btn=document.getElementById("submit");
-document.getElementById("year").textContent=new Date().getFullYear();
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 form.addEventListener("submit",async e=>{
 e.preventDefault();if(!form.reportValidity())return;
 if(!/^[6-9][0-9]{9}$/.test(form.phone.value.trim())){status.textContent="Enter a valid 10-digit Indian mobile number.";return;}
