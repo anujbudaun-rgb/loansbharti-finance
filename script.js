@@ -116,6 +116,7 @@ document.addEventListener('DOMContentLoaded',()=>{const year=document.getElement
       window.dataLayer.push({event:'lb_lead_submit_attempt',lead_source:form.getAttribute('data-lead-source') || 'Website',page_path:window.location.pathname});
       payload.set('leadSource', form.getAttribute('data-lead-source') || 'Website');
       payload.set('pageUrl', window.location.href);
+      if (data.has('loanCategory')) payload.set('loan', data.get('loanCategory'));
       data.forEach(function(value, key){
         if (key !== 'website') payload.append(key, String(value));
       });
