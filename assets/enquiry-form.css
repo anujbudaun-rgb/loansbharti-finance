@@ -1,0 +1,21 @@
+/* LoansBharti shared enquiry form — clear, mobile-first layout */
+:root{--lb-form-navy:#0b1f4d;--lb-form-blue:#1b45c4;--lb-form-orange:#ff8a00;--lb-form-border:#d8e0ec;--lb-form-muted:#667085}
+#f,.lb-enquiry,#leadForm{box-sizing:border-box}
+#f,.lb-enquiry,#leadForm:has(.field){background:#fff;color:var(--lb-form-navy);border:1px solid #e1e7f0;border-radius:20px;padding:clamp(18px,3.5vw,30px);box-shadow:0 12px 32px rgba(11,31,77,.07)}
+#f h2,.lb-enquiry h2,#leadForm h2{font-size:clamp(22px,2.4vw,28px)!important;line-height:1.25!important;color:var(--lb-form-navy);margin:0 0 8px!important}
+#f>p,.lb-enquiry>p,#leadForm>p{color:var(--lb-form-muted);line-height:1.55}
+#f .form-row,.lb-enquiry .lb-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+#f label,#f .form-row label,.lb-enquiry .lb-fields label,#leadForm .field{display:block;min-width:0;color:#263653;font-size:14px;font-weight:650;line-height:1.4}
+#f input:not([type=checkbox]),#f select,.lb-enquiry .lb-fields input,.lb-enquiry .lb-fields select,.lb-enquiry .lb-fields textarea,#leadForm .field input,#leadForm .field select{display:block;width:100%;box-sizing:border-box;min-height:54px;margin-top:8px;padding:13px 15px;border:1.5px solid var(--lb-form-border);border-radius:11px;background:#fff;color:#17233d;font:inherit;font-size:16px;font-weight:450;outline:none;box-shadow:none}
+#f input:focus,#f select:focus,.lb-enquiry .lb-fields input:focus,.lb-enquiry .lb-fields select:focus,.lb-enquiry .lb-fields textarea:focus,#leadForm .field input:focus,#leadForm .field select:focus{border-color:var(--lb-form-blue);outline:3px solid rgba(27,69,196,.12)}
+#f input::placeholder,.lb-enquiry input::placeholder,#leadForm input::placeholder{color:#9299a6}
+#f select,.lb-enquiry select,#leadForm select{appearance:auto}
+#f .consent,.lb-enquiry .lb-consent,#leadForm .consent{display:flex!important;align-items:flex-start;gap:10px!important;margin:18px 0;padding:14px;border:1px solid #e4e9f1;border-radius:12px;background:#f8faff;color:#566176;font-size:13px!important;line-height:1.55;font-weight:450!important}
+#f .consent input,.lb-enquiry .lb-consent input,#leadForm .consent input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:var(--lb-form-blue)}
+#f .consent a,.lb-enquiry .lb-consent a,#leadForm .consent a{color:var(--lb-form-blue);font-weight:650}
+#f button[type=submit],.lb-enquiry button[type=submit],#leadForm button[type=submit]{display:block;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--lb-form-navy),var(--lb-form-blue));color:#fff;padding:14px 20px;font-size:16px;font-weight:750;cursor:pointer;box-shadow:0 7px 16px rgba(27,69,196,.18)}
+#f button[type=submit]:focus-visible,.lb-enquiry button[type=submit]:focus-visible,#leadForm button[type=submit]:focus-visible{outline:3px solid var(--lb-form-orange);outline-offset:3px}
+#f .note,.lb-enquiry .fine,#leadForm .tiny{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f6f8fc;color:#64718a;font-size:12px;line-height:1.55}
+#f #st,.lb-enquiry .status,#leadForm .status{font-size:14px;line-height:1.5}
+@media(max-width:640px){#f,.lb-enquiry,#leadForm:has(.field){padding:18px 15px;border-radius:16px}#f .form-row,.lb-enquiry .lb-fields{grid-template-columns:1fr;gap:14px;margin:16px 0}#f input:not([type=checkbox]),#f select,.lb-enquiry .lb-fields input,.lb-enquiry .lb-fields select,.lb-enquiry .lb-fields textarea,#leadForm .field input,#leadForm .field select{min-height:56px;font-size:16px}}
+@media(min-width:641px){#leadForm:has(.field){max-width:620px;margin-inline:auto}}
