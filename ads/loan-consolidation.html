@@ -38,6 +38,22 @@ header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:
 @media(max-width:480px){.lb-footer-links{gap:11px 14px}.lb-footer-links a{font-size:13px}.lb-footer-accordions summary{font-size:18px}}
 
 </style>
+<!-- Meta Pixel: LoansBharti -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '713179479341628');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=713179479341628&ev=PageView&noscript=1"
+alt=""></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header><div class="wrap head"><a class="logo" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti"></a><span class="tag">Loan enquiry &amp; facilitation</span></div></header>
@@ -103,6 +119,8 @@ btn.disabled=true;btn.textContent="Submitting…";status.textContent="";
 const payload=new URLSearchParams(new FormData(form));payload.append("leadSource","Meta Ads - LoansBharti");payload.append("page","/ads/loan-consolidation.html");payload.append("time",new Date().toISOString());
 try{
 await fetch(endpoint,{method:"POST",mode:"no-cors",body:payload});
+// Count a Lead only after the browser has successfully handed off the enquiry request.
+if (typeof window.fbq === "function") { window.fbq("track", "Lead"); }
 status.textContent="Your enquiry request was sent from this browser. Delivery cannot be confirmed on this page. If you do not receive a response by the next working day, call +91 95685 80025.";
 form.reset();
 }catch(err){status.textContent="We could not send the request. Please call +91 95685 80025.";}
