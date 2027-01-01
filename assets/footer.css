@@ -27,3 +27,6 @@
 .lb-accordion-footer .copyright{border-top:1px solid #292d35;padding-top:15px;color:#9da5b3;font-size:12px;line-height:1.5}
 @media(min-width:760px){.lb-accordion-footer .lb-footer-accordions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px}.lb-accordion-footer .lb-footer-accordions details{align-self:start}}
 @media(max-width:480px){.lb-accordion-footer>.wrap{width:calc(100% - 28px)}.lb-accordion-footer .lb-footer-links{gap:11px 14px}.lb-accordion-footer .lb-footer-links a{font-size:13px}.lb-accordion-footer .lb-footer-accordions summary{font-size:18px}}
+
+.lb-accordion-footer{display:block!important;width:100%!important}
+.lb-accordion-footer>.wrap{display:block!important;padding:0!important}
