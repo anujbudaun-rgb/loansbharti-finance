@@ -47,3 +47,22 @@
 .quick-enquiry{display:block;width:100%;max-width:680px;margin:20px auto 34px;padding:0}
 .quick-enquiry .lb-basic-form{width:100%;max-width:100%;margin:0 auto}
 @media(max-width:640px){.quick-enquiry{margin:14px auto 28px}}
+
+/* Compact LoansBharti application form — consistent across product and enquiry pages */
+.lb-basic-form{padding:clamp(16px,3vw,24px)!important}
+.lb-basic-form>h2{font-size:21px!important;margin:0 0 12px!important}
+.lb-basic-form .lb-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:12px 0 16px}
+.lb-basic-form .lb-fields>label{font-size:13px;font-weight:650;line-height:1.35}
+.lb-basic-form .lb-fields input:not([type=radio]),.lb-basic-form .lb-fields select{min-height:48px;margin-top:6px;padding:11px 12px;border-radius:10px;font-size:15px}
+.lb-basic-form .lb-profile-field{grid-column:1/-1;gap:9px}
+.lb-basic-form .lb-profile-field legend{font-size:13px;font-weight:650}
+.lb-basic-form .lb-profile-option{min-height:48px;border-radius:10px;font-size:14px!important}
+.lb-basic-form .lb-consent{margin:12px 0;font-size:12px!important}
+.lb-basic-form button[type=submit]{min-height:52px;margin-top:10px;font-size:16px}
+.lb-basic-form .fine{font-size:11px;padding:9px 11px;margin-top:10px}
+@media(max-width:640px){
+ .lb-basic-form{padding:16px 14px!important;border-radius:15px}
+ .lb-basic-form .lb-fields{grid-template-columns:1fr;gap:11px;margin:12px 0}
+ .lb-basic-form .lb-fields input:not([type=radio]),.lb-basic-form .lb-fields select{min-height:49px;font-size:16px}
+ .lb-basic-form .lb-profile-option{min-height:52px}
+}
