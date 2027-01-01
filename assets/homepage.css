@@ -52,59 +52,13 @@ footer{background:linear-gradient(135deg,#092b68,#124aa7);color:white;padding:30
 @media(max-width:390px){.product-slide.active:first-child{min-height:290px;padding:17px 12px}.consolidate-art{width:190px;height:180px}.consolidate-art .center{width:78px;height:78px;font-size:14px}.orbit-tag{min-width:75px;min-height:31px;font-size:8px;padding:4px 6px}.brand img{width:205px}.product-slide{padding:14px}.slide-copy h3{font-size:20px}.slide-art{font-size:45px}.calc-top{grid-template-columns:1fr 112px}.donut{width:108px;height:108px}.form-row{grid-template-columns:1fr}.promo-logo{width:48px}.promo-copy b{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal,.solution,.how-step{opacity:1;transform:none}}
 
-/* LoansBharti Debt Management Hub */
-.hub{background:linear-gradient(180deg,#f4f7fc,#fff)}
-.hub-intro{max-width:720px;margin:0 auto 25px;text-align:center;color:#64718a}
-.hub-tabs{display:flex;gap:8px;overflow:auto;padding:3px 2px 12px;scrollbar-width:none}
-.hub-tabs button{white-space:nowrap;border:1px solid #dfe7f3;background:#fff;border-radius:22px;padding:10px 15px;font:700 11px Inter;color:#41516c}
-.hub-tabs button.active{background:#124fb5;color:#fff;border-color:#124fb5}
-.hub-panel{display:none}.hub-panel.active{display:block;animation:hubIn .35s ease}
-.hub-card{background:#fff;border:1px solid #e4eaf4;border-radius:20px;padding:17px;box-shadow:0 12px 35px #102e6410}
-.hub-card h3{font:700 17px Poppins;margin:0 0 5px}.hub-card p{color:#6b7890;font-size:11px;margin:0 0 14px}
-.debt-row{display:grid;grid-template-columns:1.15fr 1fr 1fr 30px;gap:7px;align-items:center;margin:9px 0}
-.debt-row input,.hub-input{width:100%;min-width:0;height:42px;border:1px solid #dce4ef;border-radius:9px;padding:0 9px;font:12px Inter;color:#172844;background:#fff}
-.debt-row button{height:30px;width:30px;border:0;border-radius:8px;background:#fff0f0;color:#c13b3b;font-size:17px}
-.hub-label{font-size:10px;font-weight:800;color:#66748c;display:block;margin:10px 0 5px}
-.hub-btn{border:0;border-radius:11px;background:linear-gradient(110deg,#1555c2,#287be8);color:#fff;font:800 12px Inter;padding:12px 16px;cursor:pointer}
-.hub-btn.alt{background:#eef4ff;color:#1552b4;border:1px solid #dbe7fb}
-.hub-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
-.hub-metric{padding:12px;background:#f4f7fc;border:1px solid #e8edf5;border-radius:12px}
-.hub-metric small{display:block;color:#68758b;font-size:9px}.hub-metric b{display:block;color:#142c58;font:800 18px Poppins;margin-top:3px}
-.hub-note{background:#fff8e9;border:1px solid #f6e4b8;border-radius:10px;padding:10px;color:#73571b;font-size:10px;line-height:1.55;margin-top:12px}
-.hub-range{width:100%;accent-color:#155ac5}
-.hub-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hub-meter{width:130px;height:82px;margin:5px auto;display:block}
-.passport-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.passport-item{padding:11px;border:1px solid #e7edf6;border-radius:11px;background:#fbfcff}
-.passport-item b{font-size:11px;display:block}.passport-item small{font-size:9px;color:#718099}
-.checklist{display:grid;gap:8px;margin:12px 0}.checklist label{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#42516b}.checklist input{accent-color:#155ac5}
-.assistant-fab{position:fixed;right:14px;bottom:142px;z-index:48;border:0;border-radius:25px;padding:12px 15px;background:#102f70;color:#fff;font-weight:800;box-shadow:0 8px 25px #071c4c55}
-.assistant-box{display:none;position:fixed;right:12px;bottom:195px;z-index:75;width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid #dfe7f3;border-radius:18px;box-shadow:0 18px 55px #071b4450;overflow:hidden}
-.assistant-box.open{display:block;animation:hubIn .2s ease}
-.assistant-head{padding:13px 15px;background:#123e91;color:#fff;font-weight:800;display:flex;justify-content:space-between}
-.assistant-body{padding:14px}.assistant-body p{font-size:11px;color:#53627b}.assistant-body button{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border:1px solid #e4eaf3;background:#f8faff;border-radius:9px;font-size:11px;color:#1b3d75}
-@keyframes hubIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-@media(min-width:760px){.hub-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}.hub-card{padding:22px}.hub-metrics{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:390px){.debt-row{grid-template-columns:1fr 1fr 1fr 27px;gap:4px}.debt-row input{font-size:10px;padding:0 5px}.hub-two{grid-template-columns:1fr}.passport-grid{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.hub-panel.active{animation:none}.assistant-box.open{animation:none}}
 header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{position:relative;z-index:1001}header .menu-open-link{display:grid;place-items:center;flex:0 0 44px;text-decoration:none;line-height:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}header .nav{z-index:1004;pointer-events:auto}header .nav:target{display:grid;visibility:visible;opacity:1}header .menu-close-link{display:block;grid-column:1/-1;text-align:right;font-weight:800;color:#17499f;padding:10px}
 /* Mobile usability and touch fixes */
 @media(max-width:759px){
- .hub-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
- .hub-two{grid-template-columns:minmax(0,1fr)}
- .hub-card,.hub-panel,.hub-layout,.hub-two{min-width:0;max-width:100%;box-sizing:border-box}
- .hub-card{padding:16px}
- .hub-card p,.passport-item small{overflow-wrap:anywhere}
- .hub-btn{min-height:46px;max-width:100%;white-space:normal;line-height:1.4}
- #continueWithLoansBharti{width:100%;display:block}
- .assistant-fab{z-index:1200;bottom:calc(92px + env(safe-area-inset-bottom));right:14px;min-height:44px;padding:10px 12px;font-size:12px;touch-action:manipulation;pointer-events:auto}
- .assistant-box{z-index:1201;bottom:calc(150px + env(safe-area-inset-bottom));max-height:55vh;overflow:auto;pointer-events:auto}
  .float-wa{z-index:1100;bottom:calc(78px + env(safe-area-inset-bottom));pointer-events:auto}
  .sticky-promo{z-index:1000}
- .hub{scroll-margin-top:82px}.section{scroll-margin-top:82px}
+ .section{scroll-margin-top:82px}
 }
-.assistant-fab,.assistant-box,#continueWithLoansBharti{pointer-events:auto}
-.assistant-box.open{display:block}
 
 
 /* CRO audit: accessible mobile contact actions and non-overlapping floating controls */
@@ -114,8 +68,6 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
 .promo-cta .promo-call{background:#edf4ff;color:#164b9f}.promo-cta .promo-wa{background:#e8f8ef;color:#087a43}.promo-cta .btn{font-size:11px;min-height:40px;padding:0 13px}
 .promo-cta button{width:28px;height:28px;flex:none}
 .float-wa{bottom:calc(82px + env(safe-area-inset-bottom));width:46px;height:46px}
-.assistant-fab{bottom:calc(138px + env(safe-area-inset-bottom));right:12px;max-width:calc(100vw - 24px);min-height:42px}
-.assistant-box{bottom:calc(190px + env(safe-area-inset-bottom));max-height:min(65vh,520px);overflow:auto}
 @media(max-width:420px){.sticky-promo{grid-template-columns:1fr;padding-left:8px;padding-right:8px}.promo-text{display:none}.promo-cta{justify-content:space-between;width:100%}.promo-cta>a{flex:1;padding:0 7px;font-size:10px}.promo-cta button{width:26px;height:26px}}
 @media(min-width:760px){.sticky-promo{min-height:70px}.promo-cta>a{min-width:76px}}
 
@@ -140,7 +92,7 @@ header{position:sticky;top:0;z-index:1000;isolation:isolate}header .head{positio
   header .nav-backdrop{display:none;position:fixed;inset:0;background:rgba(5,18,42,.54);backdrop-filter:blur(2px);z-index:1002}
   header .nav:target ~ .nav-backdrop{display:block}
   body:has(#mobile-navigation:target){overflow:hidden}
-  .assistant-fab,.assistant-box,.float-wa{z-index:1001!important}
+  .float-wa{z-index:1001!important}
   .sticky-promo{z-index:1000!important}
 }
 @media(prefers-reduced-motion:reduce){header .nav{transition:none!important}}
@@ -250,8 +202,6 @@ header .nav{z-index:1004}
  .promo-copy small{font-size:8px}
  .promo-cta{gap:4px}
  .promo-cta>a{min-height:36px;padding:0 8px;font-size:10px}
- .assistant-fab{bottom:calc(90px + env(safe-area-inset-bottom));right:10px}
- .assistant-box{bottom:calc(145px + env(safe-area-inset-bottom))}
 }
 @media(max-width:480px){
  .solution-grid,.blogs{grid-template-columns:1fr}
@@ -777,19 +727,17 @@ header .nav#mobile-navigation:target~.nav-backdrop{display:block!important}
 }
 /* Comfortable tap targets and clearer muted copy. */
 button, input[type="button"], input[type="submit"] { min-height:44px; }
-.hub-tabs button { min-height:44px; min-width:44px; }
 a.drawer-link, .drawer-products, .drawer-submenu a { min-height:44px; }
-.hub-intro, .hub-card p, .lb-proof-grid small, .lb-2027-caption span { color:#53627a; }
+.lb-proof-grid small, .lb-2027-caption span { color:#53627a; }
 
 
 /* Accessibility pass: dependable touch areas for compact controls and utility links. */
-header .menu-open-link,header .menu-close-link,header .drawer-products,header .drawer-link,header .drawer-submenu a,.slide-dots button,.hub-tabs button,.assistant-fab,.float-wa,#closePromo,.promo-call,.promo-wa,.remove-debt,.remove-family,button[data-help] {min-width:44px;min-height:44px}
-.slide-dots{gap:8px}.slide-dots button{padding:10px}.remove-debt,.remove-family{padding:10px}
-.assistant-fab,.float-wa{width:48px;height:48px}#closePromo{padding:10px}
+header .menu-open-link,header .menu-close-link,header .drawer-products,header .drawer-link,header .drawer-submenu a,.slide-dots button,.float-wa,#closePromo,.promo-call,.promo-wa {min-width:44px;min-height:44px}
+.slide-dots{gap:8px}.slide-dots button{padding:10px}
+.float-wa{width:48px;height:48px}#closePromo{padding:10px}
 
 /* Contrast pass: raise muted copy to readable slate on light surfaces. */
-small,.text-muted,.muted,.hub-intro,.hub-card p,.lb-proof-grid small,.lb-2027-caption span,footer,footer p,footer li,footer a,header .drawer-submenu a{color:#4b5b73}
-.hub-tabs button[aria-pressed="false"]{color:#40516a}
+small,.text-muted,.muted,.lb-proof-grid small,.lb-2027-caption span,footer,footer p,footer li,footer a,header .drawer-submenu a{color:#4b5b73}
 .btn-outline,.lb-text-link{color:#17469b}
 input::placeholder,textarea::placeholder{color:#58677d;opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -1002,24 +950,17 @@ body{
 .slide-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:#ffffff99;transition:width .2s ease,background .2s ease}
 .slide-dots button.active::before{width:22px;background:#fff}
 .slide-dots button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.lb-inline-help{margin:12px 0 16px;max-width:100%;position:relative}
-.lb-inline-help .assistant-fab{position:static;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;height:auto;max-width:100%;min-height:44px;padding:9px 17px;white-space:nowrap;line-height:1.25;font:700 14px/1.25 Inter,Arial,sans-serif;border:1px solid #d6e4fa;border-radius:22px;background:#eaf2ff;color:#154880;box-shadow:none;cursor:pointer}
-.lb-inline-help .assistant-fab:focus-visible,.lb-inline-help #assistantClose:focus-visible{outline:2px solid #1456b9;outline-offset:3px}
-.lb-inline-help .assistant-box{position:static;right:auto;bottom:auto;width:min(100%,440px);max-height:none;margin-top:10px;box-shadow:0 8px 22px rgba(16,47,112,.10);overflow:hidden}
-.lb-inline-help .assistant-box.open{animation:none}
-.lb-inline-help #assistantClose{min-width:44px;min-height:44px;cursor:pointer}
 .lb-health-foot{padding:12px 16px;background:#f7faff;border-top:1px solid #e2e9f4}
 .lb-health-foot span{color:#334962;font:600 12px/1.45 Inter,Arial,sans-serif}
 .lb-health-foot i{background:#137b58;flex:0 0 6px}
 .blog h3{font:700 14px/1.4 Poppins,Inter,Arial,sans-serif;color:#172d52}
-.hub-card h3{font:700 17px/1.4 Poppins,Inter,Arial,sans-serif;color:#172d52}
 /* Keep one persistent WhatsApp action. Dismiss promo to return to the floating shortcut. */
 .sticky-promo .promo-wa{display:inline-flex!important;min-height:44px;align-items:center;justify-content:center}
 body:has(#stickyPromo) .float-wa{display:none!important}
 body:not(:has(#stickyPromo)) .float-wa{bottom:calc(12px + env(safe-area-inset-bottom));width:48px;height:48px}
 html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 body:has(:is(input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),select,textarea):focus) :is(.sticky-promo,.float-wa){display:none!important}
-@media(max-width:759px){.sticky-promo{grid-template-columns:1fr;gap:4px;min-height:64px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.sticky-promo .promo-cta{width:100%;justify-content:center;gap:8px}.sticky-promo .promo-wa,.sticky-promo .promo-cta .btn{flex:1 1 0;min-width:0;max-width:180px;min-height:44px;padding:0 8px;font-size:12px}.sticky-promo #closePromo{flex:0 0 44px;min-width:44px;min-height:44px}.lb-inline-help{margin:12px 0}}
+@media(max-width:759px){.sticky-promo{grid-template-columns:1fr;gap:4px;min-height:64px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.sticky-promo .promo-cta{width:100%;justify-content:center;gap:8px}.sticky-promo .promo-wa,.sticky-promo .promo-cta .btn{flex:1 1 0;min-width:0;max-width:180px;min-height:44px;padding:0 8px;font-size:12px}.sticky-promo #closePromo{flex:0 0 44px;min-width:44px;min-height:44px}}
 /* No element is hidden beforehand. Missing JS/observer leaves all content visible. */
 @media(prefers-reduced-motion:no-preference){.lb-soft-enter{animation:lbSoftEnter .34s ease-out 1}@keyframes lbSoftEnter{from{opacity:.94;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){.lb-soft-enter,.slide-dots button::before{animation:none!important;transition:none!important}}

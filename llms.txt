@@ -14,7 +14,7 @@ LoansBharti is not a bank, NBFC, lender or credit bureau. It does not sanction o
 ## Main resources
 
 - [Debt consolidation](https://www.loansbharti.com/debt-consolidation/): Primary explanation of the service, lender assessment, costs, risks and enquiry process.
-- [Debt management](https://www.loansbharti.com/debt-management/): Tools and educational information for understanding existing repayments.
+- [Debt management](https://www.loansbharti.com/debt-management/): Guidance on organising EMIs and comparing repayment costs.
 - [EMI calculator](https://www.loansbharti.com/emi-calculator/): Illustrative EMI calculations.
 - [Frequently asked questions](https://www.loansbharti.com/faq/): Common questions about enquiries and repayment options.
 - [About LoansBharti](https://www.loansbharti.com/about/): Business and service information.

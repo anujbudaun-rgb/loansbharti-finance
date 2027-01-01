@@ -64,7 +64,7 @@
   body nav.lb-mobile-drawer .offer-art .coin-two{right:0}
   .lb-global-backdrop{position:fixed;inset:0;background:rgba(5,18,42,.54);backdrop-filter:blur(2px);z-index:10010;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
   .lb-global-backdrop.lb-drawer-open{opacity:1;visibility:visible}
-  .assistant-fab,.assistant-box,.float-wa{z-index:1001!important}
+  .float-wa{z-index:1001!important}
 }
 @media(max-width:560px){
   header .headin,header .head,header .bar,header .lb-shared-header-inner{padding-left:16px!important;padding-right:16px!important}
