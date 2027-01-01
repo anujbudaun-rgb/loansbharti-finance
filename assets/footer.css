@@ -30,3 +30,9 @@
 
 .lb-accordion-footer{display:block!important;width:100%!important}
 .lb-accordion-footer>.wrap{display:block!important;padding:0!important}
+
+/* Brand-aligned compact footer treatment */
+.lb-accordion-footer{background:#0b1f4d!important;color:#f4f7ff!important}
+.lb-accordion-footer .lb-footer-brand img{display:block!important;width:170px!important;max-width:68%!important;height:auto!important;object-fit:contain!important;background:#fff;border-radius:8px;padding:5px}
+.lb-accordion-footer .lb-footer-brand>a{max-width:100%}
+.lb-accordion-footer .lb-footer-brand p{max-width:560px}
