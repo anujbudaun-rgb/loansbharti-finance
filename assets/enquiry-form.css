@@ -19,3 +19,24 @@
 #f #st,.lb-enquiry .status,#leadForm .status{font-size:14px;line-height:1.5}
 @media(max-width:640px){#f,.lb-enquiry,#leadForm:has(.field){padding:18px 15px;border-radius:16px}#f .form-row,.lb-enquiry .lb-fields{grid-template-columns:1fr;gap:14px;margin:16px 0}#f input:not([type=checkbox]),#f select,.lb-enquiry .lb-fields input,.lb-enquiry .lb-fields select,.lb-enquiry .lb-fields textarea,#leadForm .field input,#leadForm .field select{min-height:56px;font-size:16px}}
 @media(min-width:641px){#leadForm:has(.field){max-width:620px;margin-inline:auto}}
+
+/* Basic-details form inspired by a clear, step-led application layout */
+.lb-basic-form .lb-rate-note{margin:0 0 18px;color:#2875d7;font-weight:600;font-size:14px}
+.lb-basic-form .lb-fields{display:grid;grid-template-columns:1fr;gap:17px;margin:18px 0}
+.lb-basic-form .lb-fields>label{display:block;font-size:15px;font-weight:550;color:#424b5b}
+.lb-basic-form .lb-fields input:not([type=radio]),.lb-basic-form .lb-fields select{width:100%;min-height:56px;margin-top:8px;padding:14px 15px;border:1.5px solid #d9dce2;border-radius:12px;background:#fff;color:#172033;font:inherit;font-size:16px;box-sizing:border-box}
+.lb-basic-form .lb-profile-field{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0;min-width:0}
+.lb-basic-form .lb-profile-field legend{grid-column:1/-1;padding:0;margin:0 0 2px;color:#424b5b;font-size:15px;font-weight:550}
+.lb-basic-form .lb-profile-field legend span{color:#dc3545}
+.lb-basic-form .lb-profile-option{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:8px;border:1.5px solid #dfe3e8;border-radius:12px;color:#647084!important;font-size:15px!important;font-weight:600!important;cursor:pointer}
+.lb-basic-form .lb-profile-option:has(input:checked){border:2px solid #287be0;color:#287be0!important;background:#f5f9ff}
+.lb-basic-form .lb-profile-option input{width:17px;height:17px;margin:0;accent-color:#287be0}
+.lb-basic-form .lb-consent{display:flex!important;align-items:flex-start;gap:10px;margin:18px 0;padding:0;border:0;background:transparent;color:#687181;font-size:13px!important;line-height:1.55}
+.lb-basic-form .lb-consent input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:#287be0}
+.lb-basic-form button[type=submit]{width:100%;min-height:56px;border-radius:30px;background:#287be0;font-size:17px}
+.lb-home-apply{text-align:center}
+.lb-home-service-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.lb-home-service-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px;border:1px solid #ffffff38;border-radius:14px;color:#fff;text-decoration:none;font-weight:700;background:#ffffff12}
+.lb-home-service-links a span{color:#ffb347;font-size:20px}
+.lb-home-rate-note{font-size:13px;color:#d5e2f6}
+@media(max-width:640px){.lb-home-service-links{grid-template-columns:1fr}.lb-basic-form .lb-profile-field{gap:8px}.lb-basic-form .lb-profile-option{font-size:14px!important;}}
