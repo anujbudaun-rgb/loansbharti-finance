@@ -1,0 +1,29 @@
+/* Shared LoansBharti accordion footer used on every public page */
+.lb-accordion-footer{background:#050608!important;color:#f6f7fb!important;padding:30px 0 22px!important;border-top:1px solid #263044!important;margin:0!important;font:inherit}
+.lb-accordion-footer,.lb-accordion-footer *{box-sizing:border-box}
+.lb-accordion-footer>.wrap{width:min(1100px,calc(100% - 36px));max-width:1100px;margin:0 auto}
+.lb-accordion-footer .lb-footer-brand{padding:0 0 22px;border-bottom:1px solid #292d35}
+.lb-accordion-footer .lb-footer-brand>a{display:inline-block}
+.lb-accordion-footer .lb-footer-brand img{display:block;width:185px;max-width:70%;height:auto;object-fit:contain;background:#fff;border-radius:5px}
+.lb-accordion-footer .lb-footer-brand p{margin:10px 0 0;color:#aab0bd;font-size:13px;line-height:1.5}
+.lb-accordion-footer .lb-footer-contact{display:flex;gap:10px;margin-top:18px}
+.lb-accordion-footer .lb-footer-contact a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #393d46;border-radius:13px;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.lb-accordion-footer .lb-footer-accordions{margin:10px 0 18px;display:block}
+.lb-accordion-footer .lb-footer-accordions details{border-bottom:1px solid #292d35;align-self:start}
+.lb-accordion-footer .lb-footer-accordions summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0;font-size:19px;font-weight:750;color:#f7f8fb}
+.lb-accordion-footer .lb-footer-accordions summary::-webkit-details-marker{display:none}
+.lb-accordion-footer .lb-footer-accordions summary span{font-size:23px;color:#9db9e8;transition:transform .2s ease}
+.lb-accordion-footer .lb-footer-accordions details[open] summary span{transform:rotate(180deg)}
+.lb-accordion-footer .lb-footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:0 0 18px}
+.lb-accordion-footer .lb-footer-links a{color:#aeb4c0;text-decoration:none;font-size:14px;line-height:1.5}
+.lb-accordion-footer .lb-footer-links a:hover{color:#fff;text-decoration:underline}
+.lb-accordion-footer .lb-disclaimer-accordion{margin:0 0 14px;border-top:1px solid #292d35;border-bottom:1px solid #292d35}
+.lb-accordion-footer .lb-disclaimer-accordion summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:15px 0;cursor:pointer;color:#f7f8fb;font-weight:700}
+.lb-accordion-footer .lb-disclaimer-accordion summary::-webkit-details-marker{display:none}
+.lb-accordion-footer .lb-disclaimer-copy{padding:0 0 16px;color:#aeb4c0;font-size:12px;line-height:1.65}
+.lb-accordion-footer .lb-disclaimer-copy a{color:#c7d9fa;text-decoration:underline}
+.lb-accordion-footer .lb-footer-social{display:flex;gap:10px;margin:14px 0}
+.lb-accordion-footer .lb-footer-social a{width:38px;height:38px;border:1px solid #393d46;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:18px}
+.lb-accordion-footer .copyright{border-top:1px solid #292d35;padding-top:15px;color:#9da5b3;font-size:12px;line-height:1.5}
+@media(min-width:760px){.lb-accordion-footer .lb-footer-accordions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px}.lb-accordion-footer .lb-footer-accordions details{align-self:start}}
+@media(max-width:480px){.lb-accordion-footer>.wrap{width:calc(100% - 28px)}.lb-accordion-footer .lb-footer-links{gap:11px 14px}.lb-accordion-footer .lb-footer-links a{font-size:13px}.lb-accordion-footer .lb-footer-accordions summary{font-size:18px}}
