@@ -42,3 +42,8 @@
 @media(max-width:640px){.lb-home-service-links{grid-template-columns:1fr}.lb-basic-form .lb-profile-field{gap:8px}.lb-basic-form .lb-profile-option{font-size:14px!important;}}
 
 .lb-basic-form{box-sizing:border-box;background:#fff;color:#0b1f4d;border:1px solid #dce5f1;border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 38px rgba(10,43,94,.07)}
+
+/* Put the same product enquiry card near the top of each product page */
+.quick-enquiry{display:block;width:100%;max-width:680px;margin:20px auto 34px;padding:0}
+.quick-enquiry .lb-basic-form{width:100%;max-width:100%;margin:0 auto}
+@media(max-width:640px){.quick-enquiry{margin:14px auto 28px}}
