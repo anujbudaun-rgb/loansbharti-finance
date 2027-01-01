@@ -968,3 +968,23 @@ body{
   html{overscroll-behavior-x:auto!important}
   body{overscroll-behavior-x:auto!important}
 }
+
+/* Shared accordion footer styling — match the Ads landing page */
+.lb-accordion-footer{background:#050608;color:#f6f7fb;padding:30px 0 22px;border-top:1px solid #263044}
+.lb-accordion-footer .lb-footer-brand{padding:0 0 22px;border-bottom:1px solid #292d35}
+.lb-accordion-footer .lb-footer-brand img{display:block;width:185px;max-width:70%;height:auto;object-fit:contain;background:#fff;border-radius:5px}
+.lb-accordion-footer .lb-footer-brand p{margin:10px 0 0;color:#aab0bd;font-size:13px}
+.lb-footer-contact{display:flex;gap:10px;margin-top:18px}
+.lb-footer-contact a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #393d46;border-radius:13px;color:#fff;text-decoration:none;font-weight:700}
+.lb-footer-accordions{margin:10px 0 18px}
+.lb-footer-accordions details{border-bottom:1px solid #292d35}
+.lb-footer-accordions summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0;font-size:19px;font-weight:750;color:#f7f8fb}
+.lb-footer-accordions summary::-webkit-details-marker{display:none}
+.lb-footer-accordions summary span{font-size:23px;color:#9db9e8;transition:transform .2s ease}
+.lb-footer-accordions details[open] summary span{transform:rotate(180deg)}
+.lb-footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding:0 0 18px}
+.lb-footer-links a{color:#aeb4c0;text-decoration:none;font-size:14px}
+.lb-footer-links a:hover{color:#fff;text-decoration:underline}
+.lb-accordion-footer .copyright{border-top:1px solid #292d35;padding-top:15px;color:#9da5b3;font-size:12px}
+@media(min-width:760px){.lb-footer-accordions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px}.lb-footer-accordions details{align-self:start}}
+@media(max-width:480px){.lb-footer-links{gap:11px 14px}.lb-footer-links a{font-size:13px}.lb-footer-accordions summary{font-size:18px}}
