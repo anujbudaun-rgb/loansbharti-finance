@@ -51,7 +51,7 @@
 <label>Loan Category *<select name="loanCategory" required><option value="Debt Consolidation">Debt Consolidation</option><option value="Personal Loan">Personal Loan</option><option value="Overdraft" selected>Overdraft</option><option value="General Enquiry">General Enquiry</option></select></label>
 <label>Company Name *<input name="company" type="text" minlength="2" maxlength="120" autocomplete="organization" required placeholder="Enter your employer / company name"></label>
 <label>Residential Pincode *<input name="pincode" type="text" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" required placeholder="Enter current residential pincode"></label>
-<label>Total Loans + Credit Card Amount Outstanding (₹) *<input name="outstanding" type="number" inputmode="numeric" min="0" step="1" min="0" placeholder="Enter 0 if you have no existing loan or card dues"></label>
+<label>Total Loans + Credit Card Amount Outstanding (₹) *<input name="outstanding" type="number" inputmode="numeric" min="0" step="1" required placeholder="Enter 0 if you have no existing loan or card dues"></label>
 <label>Net Monthly Salary (₹) *<input name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="Enter net monthly salary"></label>
 <label>Mobile Number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
 </div>
