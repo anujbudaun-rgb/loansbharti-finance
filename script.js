@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',()=>{const year=document.getElement
       event.preventDefault();
       // Carry calculator inputs into the calculator enquiry form before validation.
       if (form.getAttribute('data-lead-source') === 'EMI Calculator Page') {
-        [['amount','requestedAmount'],['rate','interestRate'],['months','tenureMonths']].forEach(function(pair){
+        [['calcAmount','requestedAmount'],['calcRate','interestRate'],['calcTenure','tenureMonths'],['currentEmi','currentEmi']].forEach(function(pair){
           const source = document.getElementById(pair[0]);
           const target = form.querySelector('[name="' + pair[1] + '"]');
           if (source && target && source.value) target.value = source.value;
