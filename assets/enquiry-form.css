@@ -40,3 +40,5 @@
 .lb-home-service-links a span{color:#ffb347;font-size:20px}
 .lb-home-rate-note{font-size:13px;color:#d5e2f6}
 @media(max-width:640px){.lb-home-service-links{grid-template-columns:1fr}.lb-basic-form .lb-profile-field{gap:8px}.lb-basic-form .lb-profile-option{font-size:14px!important;}}
+
+.lb-basic-form{box-sizing:border-box;background:#fff;color:#0b1f4d;border:1px solid #dce5f1;border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 38px rgba(10,43,94,.07)}
