@@ -43,28 +43,22 @@
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
 </head><body><header class="head"><div class="headin"><a class="brand" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="396" height="100" fetchpriority="high" decoding="async"></a><button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button><nav class="nav" id="links" aria-label="Main navigation"><a href="/">Home</a><a href="/overdraft/">Overdraft</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/debt-management/">Debt Hub</a><a href="/emi-calculator/">EMI Calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="#leadForm">Apply Now</a></nav></div></header><section class="hero"><div class="inner"><div class="eyebrow">LoansBharti · Many loans. One EMI.</div><h1>Overdraft Facility: Understand Eligibility and Costs</h1><p>Overdraft interest and available limits depend on lender terms and assessment.*</p></div></section><main class="wrap"><section class="quick-enquiry" aria-label="Overdraft enquiry"><form id="leadForm" data-lead-source="Overdraft Page" novalidate class="lb-enquiry lb-basic-form">
 <input type="hidden" name="loan" value="Overdraft">
-<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<input type="text" name="website" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+
 <h2>Enter Your Basic Details</h2>
-<p class="lb-rate-note">Overdraft interest and limits depend on lender assessment*</p>
 <div class="lb-fields">
-<label>Full name *<input name="name" type="text" minlength="2" maxlength="100" autocomplete="name" required placeholder="Enter your full name"></label>
-<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
-<label>Email address (optional)<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="Enter your email address"></label>
-<label>Company name *<input name="company" type="text" minlength="2" maxlength="120" autocomplete="organization" required placeholder="Enter your employer / company name"></label>
-<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
-<label>Total outstanding amount (₹) (optional)<input name="outstanding" type="number" min="0" step="1" inputmode="numeric" placeholder="Loans + credit-card dues"></label>
-<label>CIBIL score (optional)<select name="cibil"><option value="">Select your CIBIL score</option><option value="Below 650">Below 650</option><option value="650–699">650–699</option><option value="700 or above">700 or above</option><option value="Not sure">Not sure</option></select></label>
-<label>City *<input name="city" type="text" maxlength="80" autocomplete="address-level2" required placeholder="Enter your city"></label>
-<fieldset class="lb-profile-field"><legend>Current work profile *</legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
-<label>Loan category *<select name="loanCategory" required><option value="Overdraft" selected>Overdraft</option></select></label>
-<label>Residential pincode *<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required placeholder="Enter current residential pincode" autocomplete="postal-code"></label>
-<label>Requested amount (₹) *<input name="requestedAmount" type="number" min="0" step="1" inputmode="numeric" required placeholder="Enter amount in ₹"></label>
-<label>Message (optional)<textarea name="message" rows="3" maxlength="1000" placeholder="Any additional details (optional)"></textarea></label>
+<fieldset class="lb-profile-field"><legend>Current Work Profile <span>*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
+<label>Loan Category *<select name="loanCategory" required><option value="Debt Consolidation">Debt Consolidation</option><option value="Personal Loan">Personal Loan</option><option value="Overdraft" selected>Overdraft</option><option value="General Enquiry">General Enquiry</option></select></label>
+<label>Company Name *<input name="company" type="text" minlength="2" maxlength="120" autocomplete="organization" required placeholder="Enter your employer / company name"></label>
+<label>Residential Pincode *<input name="pincode" type="text" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" required placeholder="Enter current residential pincode"></label>
+<label>Total Loans + Credit Card Amount Outstanding (₹) *<input name="outstanding" type="number" inputmode="numeric" min="0" step="1" min="0" placeholder="Enter 0 if you have no existing loan or card dues"></label>
+<label>Net Monthly Salary (₹) *<input name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="Enter net monthly salary"></label>
+<label>Mobile Number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
 </div>
-<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by phone, SMS, email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
-<button type="submit">Continue →</button>
+<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by Call, SMS, Email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
+<button class="btn" type="submit">Apply Now →</button>
 <div class="status" id="formStatus" role="status" aria-live="polite"></div>
-<p class="fine">LoansBharti is a loan facilitation platform, not a lender. Rates, approval, limits, fees and terms are decided by the lending partner after assessment. T&amp;C apply.</p>
+<p class="fine">LoansBharti is a loan enquiry and facilitation platform, not a lender. Approval, interest rates, fees and terms are decided by the lending partner after assessment. Never share OTPs, PINs or passwords.</p>
 </form></section><article class="panel">
 <h2>Understand an overdraft facility</h2>
 <p>An overdraft is a credit facility offered by a bank or other eligible lender that may allow an approved customer to draw funds up to a sanctioned limit. Availability, security requirements, interest calculation, renewal and repayment conditions depend on the lender and the specific product.</p>
