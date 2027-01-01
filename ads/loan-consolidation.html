@@ -54,7 +54,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=713179479341628&ev=PageView&noscript=1"
 alt=""></noscript>
 <!-- End Meta Pixel -->
-<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-form-top2">
+<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-unified-leads">
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
 </head>
 <body>
@@ -66,23 +66,30 @@ alt=""></noscript>
 <div class="checks"><div>Discuss your existing loan and credit-card dues.</div><div>Explore options, where available, from lending partners.</div><div>Review costs, tenure and conditions before making a decision.</div></div>
 <p class="note">Submitting an enquiry does not guarantee eligibility, approval, an interest rate or disbursement.</p></div>
 <div class="form" id="enquiry"><h2>Request a call back</h2><p>Fill in the details below. Our team may contact you about this enquiry.</p>
-<form id="leadForm" class="lb-basic-form">
+<form id="leadForm" class="lb-enquiry lb-basic-form" data-lead-source="Meta Ads Landing Page">
 <input type="hidden" name="loan" value="Debt Consolidation">
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <h2>Enter Your Basic Details</h2>
 <p class="lb-rate-note">Interest rates as per lender offer and eligibility*</p>
 <div class="lb-fields">
 <label>Full name *<input name="name" type="text" minlength="2" maxlength="100" autocomplete="name" required placeholder="Enter your full name"></label>
+
+<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+<label>Email address (optional)<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="Enter your email address"></label>
 <label>Company name *<input name="company" type="text" minlength="2" maxlength="120" autocomplete="organization" required placeholder="Enter your employer / company name"></label>
-<fieldset class="lb-profile-field"><legend>Current work profile <span aria-hidden="true">*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
+<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
+<label>Total outstanding amount (₹) *<input name="outstanding" type="number" min="0" step="1" inputmode="numeric" required placeholder="Loans + credit-card dues"></label>
+<label>CIBIL score (optional)<select name="cibil"><option value="">Select your CIBIL score</option><option value="Below 650">Below 650</option><option value="650–699">650–699</option><option value="700 or above">700 or above</option><option value="Not sure">Not sure</option></select></label>
+<label>City *<input name="city" type="text" maxlength="80" autocomplete="address-level2" required placeholder="Enter your city"></label>
+<fieldset class="lb-profile-field"><legend>Current work profile *</legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
 <label>Loan category *<select name="loanCategory" required><option value="Debt Consolidation" selected>Debt Consolidation</option></select></label>
 <label>Residential pincode *<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required placeholder="Enter current residential pincode" autocomplete="postal-code"></label>
-<label>Total loans + credit card amount outstanding (₹) *<input name="outstanding" type="number" min="10000" step="1" inputmode="numeric" required placeholder="Enter total outstanding amount"></label>
-<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
-<label>Mobile number *<input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+<label>Requested amount (₹) (optional)<input name="requestedAmount"  type="number" min="0" step="1" inputmode="numeric"  placeholder="Enter amount in ₹"></label>
+
+<label>Message (optional)<textarea name="message" rows="3" maxlength="1000" placeholder="Any additional details (optional)"></textarea></label>
 </div>
-<label class="consent lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by phone, SMS, email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
-<button id="submit" type="submit">Continue →</button><p class="status" id="status" role="status" aria-live="polite"></p>
+<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by phone, SMS, email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
+<button id="submit" type="submit">Continue →</button><div class="status" id="formStatus" role="status" aria-live="polite"></div>
 <p class="tiny">LoansBharti is a loan facilitation platform, not a lender. Rates, approval and terms are decided by the lending partner after assessment. T&amp;C apply. Never share OTPs, PINs or passwords.</p>
 </form></div></div></section>
 <section class="section"><div class="wrap"><h2>Understand the options first</h2><p class="intro">Debt consolidation may involve replacing multiple eligible repayment obligations with a single facility. Compare the full cost before deciding.</p><div class="cards"><div class="card"><b>Review current dues</b><p>Consider your outstanding balances, EMIs, interest rates and repayment dates.</p></div><div class="card"><b>Explore lending options</b><p>Where appropriate, an enquiry may be referred to a relevant bank or NBFC partner.</p></div><div class="card"><b>Compare total repayment</b><p>Check processing fees, tenure and total interest. A lower EMI can mean a longer tenure or higher total cost.</p></div></div></div></section>
@@ -101,25 +108,6 @@ alt=""></noscript>
 <details class="lb-disclaimer-accordion"><summary>Disclaimer <span aria-hidden="true">⌄</span></summary><div class="lb-disclaimer-copy">LoansBharti is a loan enquiry and facilitation platform, not a bank, NBFC or lender. We do not sanction or disburse loans. Approvals, rates, fees, eligibility and terms are independently assessed and decided by partner lenders. Product enquiries are subject to availability and lender criteria. Calculator results are illustrative and do not constitute a loan offer or guarantee of approval. <a href="/disclaimer.html">Read full disclaimer</a>.</div></details>
 <div class="lb-footer-social"><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://wa.me/919568580025" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a></div>
 <div class="copyright">© 2027 LoansBharti. All rights reserved.</div></div></footer>
-<script>
-(function(){
-const endpoint="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
-const form=document.getElementById("leadForm"),status=document.getElementById("status"),btn=document.getElementById("submit");
-const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
-form.addEventListener("submit",async e=>{
-e.preventDefault();if(!form.reportValidity())return;
-if(!/^[6-9][0-9]{9}$/.test(form.phone.value.trim())){status.textContent="Enter a valid 10-digit Indian mobile number.";return;}
-btn.disabled=true;btn.textContent="Submitting…";status.textContent="";
-const payload=new URLSearchParams(new FormData(form));payload.append("leadSource","Meta Ads - LoansBharti");payload.append("page","/ads/loan-consolidation.html");payload.append("time",new Date().toISOString());
-try{
-await fetch(endpoint,{method:"POST",mode:"no-cors",body:payload});
-// Count a Lead only after the browser has successfully handed off the enquiry request.
-if (typeof window.fbq === "function") { window.fbq("track", "Lead"); }
-status.textContent="Your enquiry request was sent from this browser. Delivery cannot be confirmed on this page. If you do not receive a response by the next working day, call +91 95685 80025.";
-form.reset();
-}catch(err){status.textContent="We could not send the request. Please call +91 95685 80025.";}
-btn.disabled=false;btn.textContent="Submit enquiry →";
-});
-})();
-</script>
+
+<script src="/script.js"></script>
 </body></html>
