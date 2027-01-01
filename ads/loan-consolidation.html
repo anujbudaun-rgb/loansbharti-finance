@@ -65,16 +65,22 @@ alt=""></noscript>
 <div class="checks"><div>Discuss your existing loan and credit-card dues.</div><div>Explore options, where available, from lending partners.</div><div>Review costs, tenure and conditions before making a decision.</div></div>
 <p class="note">Submitting an enquiry does not guarantee eligibility, approval, an interest rate or disbursement.</p></div>
 <div class="form" id="enquiry"><h2>Request a call back</h2><p>Fill in the details below. Our team may contact you about this enquiry.</p>
-<form id="leadForm">
-<div class="field"><label for="name">Full name *</label><input id="name" name="name" required minlength="2" autocomplete="name" placeholder="Your full name"></div>
-<div class="field"><label for="phone">Mobile number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required autocomplete="tel" placeholder="10-digit mobile number"></div>
-<div class="field"><label for="city">City *</label><input id="city" name="city" required autocomplete="address-level2" placeholder="Your city"></div>
-<div class="field"><label for="company">Employer / company *</label><input id="company" name="company" required autocomplete="organization" placeholder="Company name"></div>
-<div class="field"><label for="salary">Monthly in-hand salary (₹) *</label><input id="salary" name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="e.g. 50000"></div>
-<div class="field"><label for="emi">Approx. total monthly EMIs (₹) *</label><input id="emi" name="existing_emi" type="number" min="1" step="1" inputmode="numeric" required placeholder="e.g. 25000"></div>
-<label class="consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree that LoansBharti may contact me about this enquiry by phone or WhatsApp. I have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span></label>
-<button id="submit" type="submit">Submit enquiry →</button><p class="status" id="status" role="status" aria-live="polite"></p>
-<p class="tiny">Never share OTPs, passwords, card PINs or banking credentials in this form.</p>
+<form id="leadForm" class="lb-basic-form">
+<input type="hidden" name="loan" value="Debt Consolidation">
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<h2>Enter Your Basic Details</h2>
+<p class="lb-rate-note">Interest rates as per lender offer and eligibility*</p>
+<div class="lb-fields">
+<fieldset class="lb-profile-field"><legend>Current work profile <span aria-hidden="true">*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
+<label>Loan category *<select name="loanCategory" required><option value="Debt Consolidation" selected>Debt Consolidation</option></select></label>
+<label>Residential pincode *<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required placeholder="Enter current residential pincode" autocomplete="postal-code"></label>
+<label>Total loans + credit card amount outstanding (₹) *<input name="outstanding" type="number" min="10000" step="1" inputmode="numeric" required placeholder="Enter total outstanding amount"></label>
+<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
+<label>Mobile number *<input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+</div>
+<label class="consent lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by phone, SMS, email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
+<button id="submit" type="submit">Continue →</button><p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="tiny">LoansBharti is a loan facilitation platform, not a lender. Rates, approval and terms are decided by the lending partner after assessment. T&amp;C apply. Never share OTPs, PINs or passwords.</p>
 </form></div></div></section>
 <section class="section"><div class="wrap"><h2>Understand the options first</h2><p class="intro">Debt consolidation may involve replacing multiple eligible repayment obligations with a single facility. Compare the full cost before deciding.</p><div class="cards"><div class="card"><b>Review current dues</b><p>Consider your outstanding balances, EMIs, interest rates and repayment dates.</p></div><div class="card"><b>Explore lending options</b><p>Where appropriate, an enquiry may be referred to a relevant bank or NBFC partner.</p></div><div class="card"><b>Compare total repayment</b><p>Check processing fees, tenure and total interest. A lower EMI can mean a longer tenure or higher total cost.</p></div></div></div></section>
 <section class="section alt"><div class="wrap"><h2>How it works</h2><p class="intro">An enquiry is only the first step. You are not required to accept an offer.</p><div class="steps"><div class="step"><strong>01 · Enquiry</strong><p>Share your contact details and basic repayment information.</p></div><div class="step"><strong>02 · Discussion</strong><p>Our team may contact you to understand your requirements and explain the next steps.</p></div><div class="step"><strong>03 · Lender review</strong><p>If referred, the lender independently assesses your application and communicates its terms.</p></div></div>
