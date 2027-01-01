@@ -72,3 +72,8 @@
   .lb-shared-brand img{width:168px}
 }
 @media(prefers-reduced-motion:reduce){body nav.lb-mobile-drawer,.lb-global-backdrop{transition:none!important}}
+
+/* Ad-landing header: keep the single brand mark and menu trigger clear on phones */
+@media(max-width:1000px){
+ header .head>small,header .head>.tag,header .headin>.tag{display:none!important}
+}
