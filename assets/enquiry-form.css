@@ -66,3 +66,8 @@
  .lb-basic-form .lb-fields input:not([type=radio]),.lb-basic-form .lb-fields select{min-height:49px;font-size:16px}
  .lb-basic-form .lb-profile-option{min-height:52px}
 }
+
+/* Landing page wrappers should not add a second card around the compact form */
+.form-card:has(> .lb-basic-form),.form:has(> .lb-basic-form){background:transparent!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0}
+.form-card .lb-basic-form>h2:first-of-type{display:block!important}
+@media(min-width:761px){.hero-grid,.grid{align-items:start}}
