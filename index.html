@@ -121,7 +121,7 @@
 
 
 
-<link rel="preload" href="/assets/homepage.css?v=20270102-flow1" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=20270102-flow1">
+<link rel="preload" href="/assets/homepage.css?v=20270102-brands1" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=20270102-brands1">
 <link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-form-top2">
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
 </head><body>
@@ -281,6 +281,61 @@
   <div><span class="lb-proof-icon">03</span><span><b>Choose with clarity</b><small>Review written lender terms before deciding.</small></span></div>
  </div>
 </section>
+<section id="lenders" class="lender-brands" aria-labelledby="lender-heading">
+  <div class="wrap">
+    <div class="lender-heading">
+      <h2 id="lender-heading">Bank &amp; NBFC brands</h2>
+      <button type="button" class="lender-toggle" hidden aria-expanded="false" aria-controls="lender-logos">
+        <span class="lender-expand"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1h3v12H2zM9 1h3v12H9z"/></svg>Show all</span>
+        <span class="lender-resume"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1l11 6-11 6z"/></svg>Play</span>
+      </button>
+    </div>
+    <div class="lender-window" id="lender-logos">
+      <div class="lender-track">
+        <ul class="lender-list" role="list">
+          <li><img src="/assets/lenders/hdfc-bank.svg" alt="HDFC Bank" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img src="/assets/lenders/tata-capital.png" alt="Tata Capital" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img src="/assets/lenders/icici-bank.svg" alt="ICICI Bank" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img src="/assets/lenders/axis-bank.svg" alt="Axis Bank" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img class="lender-tall" src="/assets/lenders/bajaj-finserv.png" alt="Bajaj Finserv" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img src="/assets/lenders/kotak.svg" alt="Kotak Mahindra Bank" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img src="/assets/lenders/idfc-first-bank.svg" alt="IDFC FIRST Bank" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img class="lender-wide" src="/assets/lenders/aditya-birla-capital.webp" alt="Aditya Birla Capital" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img src="/assets/lenders/indusind-bank.svg" alt="IndusInd Bank" loading="lazy" decoding="async" width="144" height="42"></li>
+          <li><img src="/assets/lenders/federal-bank.svg" alt="Federal Bank" loading="lazy" decoding="async" width="144" height="42"></li>
+        </ul>
+      </div>
+    </div>
+    <p>Logos are for identification only. They do not imply a partnership, endorsement or loan offer.</p>
+  </div>
+</section>
+<script>
+(function(){
+  const section = document.getElementById('lenders');
+  const track = section.querySelector('.lender-track');
+  const toggle = section.querySelector('.lender-toggle');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let expanded = false;
+  const duplicate = track.firstElementChild.cloneNode(true);
+  duplicate.setAttribute('aria-hidden','true');
+  track.appendChild(duplicate);
+  function sync(){
+    toggle.hidden = motion.matches;
+    toggle.setAttribute('aria-expanded', String(expanded || motion.matches));
+    section.classList.toggle('is-moving', !expanded && !motion.matches);
+  }
+  toggle.addEventListener('click', () => {expanded = !expanded; sync()});
+  if(motion.addEventListener) motion.addEventListener('change',sync);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry]) => {
+      section.classList.toggle('in-view', entry.isIntersecting);
+    }).observe(section);
+  }else{
+    section.classList.add('in-view');
+  }
+  sync();
+})();
+</script>
 <section class="lb-health-section" id="lb-emi-health-check">
  <div class="wrap">
   <div class="lb-health-heading">
@@ -319,7 +374,6 @@
  </div>
 </section>
 
-<div class="partners"><div class="wrap"><div class="partner-title">Lender options</div><p style="max-width:760px;margin:8px auto 0;text-align:center;color:#64718a;font-size:13px;line-height:1.6">Lender availability varies by profile. We share lender names and offer details only when a verified option is relevant to your enquiry.</p></div></div>
 <section class="section solutions" id="solutions"><div class="wrap"><span class="eyebrow">Explore financial solutions</span><h2>Financial solutions, made simpler.</h2><p class="intro">Pick the product that fits your goal — we can help you understand possible options.</p><div class="solution-grid"><article class="solution"><div class="ico">💰</div><h3>Personal Loan</h3><p>Explore personal loan options from partner lenders.</p><a href="/personal-loan/#leadForm">Apply Now →</a></article><article class="solution"><div class="ico">🔁</div><h3>Loan Consolidation</h3><p>Single EMI options for eligible existing loan and card dues.</p><a href="/debt-consolidation/#leadForm">Apply Now →</a></article><article class="solution"><div class="ico">📊</div><h3>Overdraft Loan</h3><p>Explore flexible credit options subject to lender assessment.</p><a href="/overdraft/">Explore Overdraft →</a></article></div></div></section>
 <section class="section flow-section" id="consolidation"><div class="wrap"><span class="eyebrow">Simplify your repayments</span><h2>What is Debt Consolidation?</h2><p class="intro">Combine eligible loan EMIs and credit card dues into a single loan and monthly repayment, if a partner lender approves your application.</p><div class="flow-card reveal"><div class="flow-chips"><span>Personal Loan</span><span>Credit Card</span><span>Other EMI</span></div><div class="flow-arrow">↓</div><div class="flow-single">SINGLE EMI</div><div class="tick">✓</div><div class="flow-benefits"><span>Single EMI</span><span>Compare interest, fees and total repayment</span><span>Improve repayment visibility</span><span>Easy payment tracking</span></div></div></div></section>
 <section class="section eligibility" id="eligibility"><div class="wrap"><span class="eyebrow">Check before applying</span><h2>Check your eligibility</h2><p class="intro">Basic information helps us understand your enquiry. Final eligibility is decided by the partner lender.</p><div class="elig-list"><div class="elig-item"><span class="eico">💰</span><div><b>Minimum monthly income</b><small>As per partner lender criteria</small></div></div><div class="elig-item"><span class="eico">👤</span><div><b>Salaried / eligible applicant</b><small>Employment and profile checks may apply</small></div></div><div class="elig-item"><span class="eico score"><svg class="cibil-meter" viewBox="0 0 100 58" role="img" aria-label="Animated credit score meter"><path class="meter-bg" d="M12 48 A38 38 0 0 1 88 48"/><path class="meter-red" d="M12 48 A38 38 0 0 1 30 17"/><path class="meter-orange" d="M30 17 A38 38 0 0 1 68 17"/><path class="meter-green" d="M68 17 A38 38 0 0 1 88 48"/><line class="meter-needle" x1="50" y1="48" x2="76" y2="22"/><circle class="meter-pin" cx="50" cy="48" r="4.5"/></svg></span><div><b>Credit Score</b><small>700+ preferred; final criteria vary by lender</small></div></div><div class="elig-item"><span class="eico">📄</span><div><b>Required documents</b><small>Identity, income and repayment details</small></div></div></div></div></section>
