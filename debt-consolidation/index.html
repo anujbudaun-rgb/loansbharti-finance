@@ -111,7 +111,7 @@
 }
 </script>
 <link rel="stylesheet" href="/mobile-drawer.css">
-<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-form-top2">
+<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-unified-leads">
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
 </head>
 <body>
@@ -133,20 +133,27 @@
 </div></header>
 <div class="hero"><div class="inner"><div class="eyebrow">LoansBharti · Debt Consolidation Guide</div><h1>Debt Consolidation in India: Understand Your Options and Total Cost</h1><p>Rates and repayment terms depend on the lending partner and your eligibility.*</p></div></div>
 <div class="crumb"><a href="/">Home</a> / Debt Consolidation</div>
-<main class="wrap"><section class="quick-enquiry" aria-label="Debt consolidation enquiry"><form class="lb-enquiry lb-basic-form" id="leadForm" data-lead-source="Debt Consolidation Page" novalidate>
+<main class="wrap"><section class="quick-enquiry" aria-label="Debt consolidation enquiry"><form id="leadForm" data-lead-source="Debt Consolidation Page" novalidate class="lb-enquiry lb-basic-form">
 <input type="hidden" name="loan" value="Debt Consolidation">
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <h2>Enter Your Basic Details</h2>
 <p class="lb-rate-note">Interest rates as per lender offer and eligibility*</p>
 <div class="lb-fields">
 <label>Full name *<input name="name" type="text" minlength="2" maxlength="100" autocomplete="name" required placeholder="Enter your full name"></label>
+
+<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+<label>Email address (optional)<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="Enter your email address"></label>
 <label>Company name *<input name="company" type="text" minlength="2" maxlength="120" autocomplete="organization" required placeholder="Enter your employer / company name"></label>
-<fieldset class="lb-profile-field"><legend>Current work profile <span aria-hidden="true">*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
+<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
+<label>Total outstanding amount (₹) *<input name="outstanding" type="number" min="0" step="1" inputmode="numeric" required placeholder="Loans + credit-card dues"></label>
+<label>CIBIL score (optional)<select name="cibil"><option value="">Select your CIBIL score</option><option value="Below 650">Below 650</option><option value="650–699">650–699</option><option value="700 or above">700 or above</option><option value="Not sure">Not sure</option></select></label>
+<label>City *<input name="city" type="text" maxlength="80" autocomplete="address-level2" required placeholder="Enter your city"></label>
+<fieldset class="lb-profile-field"><legend>Current work profile *</legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
 <label>Loan category *<select name="loanCategory" required><option value="Debt Consolidation" selected>Debt Consolidation</option></select></label>
 <label>Residential pincode *<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required placeholder="Enter current residential pincode" autocomplete="postal-code"></label>
-<label>Total loans + credit card outstanding (₹) *<input name="outstanding" type="number" min="10000" step="1" inputmode="numeric" required placeholder="Enter amount in ₹"></label>
-<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
-<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+<label>Requested amount (₹) (optional)<input name="requestedAmount"  type="number" min="0" step="1" inputmode="numeric"  placeholder="Enter amount in ₹"></label>
+
+<label>Message (optional)<textarea name="message" rows="3" maxlength="1000" placeholder="Any additional details (optional)"></textarea></label>
 </div>
 <label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>By continuing, you agree that LoansBharti may contact you about this enquiry by phone, SMS, email or WhatsApp. Read our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>. *</span></label>
 <button type="submit">Continue →</button>
