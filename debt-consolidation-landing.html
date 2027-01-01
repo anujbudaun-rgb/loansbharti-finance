@@ -43,6 +43,7 @@ src="https://www.facebook.com/tr?id=1700171258494787&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
+<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-unified-leads">
 </head>
 <body class="lb-landing">
 <div class="top">LoansBharti · Many Loans. One EMI.</div>
@@ -57,21 +58,26 @@ src="https://www.facebook.com/tr?id=1700171258494787&ev=PageView&noscript=1"
 <a class="btn" href="#apply">Get a Call Back →</a>
 </div>
 <div class="lp-form-wrap" id="apply">
-<form class="form" id="leadForm" data-lead-source="Debt Consolidation Landing Page" data-eligibility-gate="yes" novalidate>
+<form id="leadForm" data-lead-source="Debt Consolidation Landing Page" data-eligibility-gate="yes" novalidate class="lb-enquiry lb-basic-form">
 <h2>Check Your Options</h2><p>Share a few details. Our team will contact you.</p>
 <input type="text" name="website" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-<div class="fields">
-<div class="field"><label for="name">Full Name *</label><input id="name" name="name" required minlength="2" autocomplete="name" placeholder="Enter your full name"></div>
-<div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="phone" type="tel" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"></div>
-<div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-<div class="field"><label for="company">Company Name *</label><input id="company" name="company" required minlength="2" autocomplete="organization" placeholder="Enter your company name"></div>
-<div class="field"><label for="city">City *</label><input id="city" name="city" required autocomplete="address-level2" placeholder="Enter your city"></div>
-<div class="field"><label for="salary">Monthly In-hand Salary (₹) *</label><input id="salary" name="salary" type="number" min="1" inputmode="numeric" required placeholder="Enter monthly take-home salary"></div>
-<div class="field"><label for="employmentType">Employment Type *</label><select id="employmentType" name="employmentType" required><option value="">Select</option><option value="Salaried">Salaried</option><option value="Self-employed">Self-employed</option><option value="Other">Other</option></select></div>
-<div class="field"><label for="outstanding">Total Outstanding Amount (₹) *</label><input id="outstanding" name="outstanding" type="number" min="0" required placeholder="Loans + credit-card dues"></div>
-<div class="field full"><label for="cibil">Approximate CIBIL Score *</label><select id="cibil" name="cibil" required><option value="">Select your CIBIL range</option><option value="700 or above">700 or above</option><option value="Below 700">Below 700</option><option value="Not sure">Not sure</option></select></div>
-</div>
-<button class="btn blue" type="submit">Submit Enquiry →</button>
+<div class="lb-fields">
+<label>Full name *<input name="name" type="text" minlength="2" maxlength="100" autocomplete="name" required placeholder="Enter your full name"></label>
+
+<label>Mobile number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+<label>Email address (optional)<input name="email" type="email" maxlength="160" autocomplete="email" placeholder="Enter your email address"></label>
+<label>Company name *<input name="company" type="text" minlength="2" maxlength="120" autocomplete="organization" required placeholder="Enter your employer / company name"></label>
+<label>Net monthly salary (₹) *<input name="salary" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter net monthly salary"></label>
+<label>Total outstanding amount (₹) *<input name="outstanding" type="number" min="0" step="1" inputmode="numeric" required placeholder="Loans + credit-card dues"></label>
+<label>CIBIL score (optional)<select name="cibil"><option value="">Select your CIBIL score</option><option value="Below 650">Below 650</option><option value="650–699">650–699</option><option value="700 or above">700 or above</option><option value="Not sure">Not sure</option></select></label>
+<label>City *<input name="city" type="text" maxlength="80" autocomplete="address-level2" required placeholder="Enter your city"></label>
+<fieldset class="lb-profile-field"><legend>Current work profile *</legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>👨‍💼 Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>🛡️ Self-employed</span></label></fieldset>
+<label>Loan category *<select name="loanCategory" required><option value="Debt Consolidation" selected>Debt Consolidation</option></select></label>
+<label>Residential pincode *<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required placeholder="Enter current residential pincode" autocomplete="postal-code"></label>
+<label>Requested amount (₹) (optional)<input name="requestedAmount"  type="number" min="0" step="1" inputmode="numeric"  placeholder="Enter amount in ₹"></label>
+
+<label>Message (optional)<textarea name="message" rows="3" maxlength="1000" placeholder="Any additional details (optional)"></textarea></label>
+</div><button class="btn blue" type="submit">Submit Enquiry →</button>
 <div class="status" id="formStatus" role="status" aria-live="polite"></div>
 <label class="fine" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" name="consent" value="Yes" required style="margin-top:3px"> <span>I agree that LoansBharti may contact me about this enquiry. I have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><p class="fine">For salaried applicants with CIBIL 700+. LoansBharti is not a lender; approval and terms are subject to lender assessment. Never share OTPs or passwords.</p>
 </form>
@@ -104,4 +110,5 @@ src="https://www.facebook.com/tr?id=1700171258494787&ev=PageView&noscript=1"
 <div class="copyright">© 2027 LoansBharti. All rights reserved.</div></div></footer>
 <a class="wa" href="https://wa.me/919568580025?text=Hi%20LoansBharti%2C%20I%20want%20help%20with%20multiple%20EMIs." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp LoansBharti"><svg viewBox="0 0 32 32"><path d="M16.02 3C8.9 3 3.1 8.75 3.1 15.82c0 2.25.6 4.45 1.74 6.38L3 29l7.02-1.82a13 13 0 0 0 6 1.45h.01c7.12 0 12.92-5.75 12.92-12.82A12.75 12.75 0 0 0 16.02 3zm0 23.45c-1.84 0-3.64-.49-5.22-1.42l-.37-.22-4.17 1.08 1.11-4.03-.24-.41a10.55 10.55 0 0 1-1.62-5.63c0-5.82 4.77-10.56 10.63-10.56 2.83 0 5.49 1.1 7.49 3.09a10.46 10.46 0 0 1 3.11 7.47c0 5.82-4.77 10.56-10.63 10.56z"/></svg></a>
 <script src="script.js"></script>
+<script src="/script.js"></script>
 </body></html>
