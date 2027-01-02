@@ -61,7 +61,7 @@ footer{background:#092f75;color:#d9e6fa;padding:38px 0 22px}.footgrid{display:gr
 <a class="brand" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti - Many loans. One EMI."></a>
 <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="nav" id="nav" aria-label="Main navigation">
-<a href="/">Home</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/personal-loan/">Personal Loan</a><a href="/debt-management/">Debt Management Hub</a><a href="/emi-calculator/">EMI Calculator</a><a class="active" href="/about">About Us</a><a href="/contact/">Contact</a><a class="apply" href="/contact/#leadForm">Apply Now</a>
+<a href="/">Home</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/personal-loan/">Personal Loan</a><a href="/debt-management/">Debt Management Hub</a><a href="/emi-calculator/">EMI Calculator</a><a class="active" href="/about/">About Us</a><a href="/contact/">Contact</a><a class="apply" href="/contact/#leadForm">Apply Now</a>
 </nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -108,7 +108,7 @@ footer{background:#092f75;color:#d9e6fa;padding:38px 0 22px}.footgrid{display:gr
 <p>LoansBharti operates as a loan facilitation and enquiry platform. We are not a bank, NBFC, lender or credit bureau, and do not independently approve, sanction or disburse credit.</p>
 <p>Any loan application, eligibility assessment, credit check, offer, interest rate, fee, charge, disbursal and repayment terms are determined by the relevant lending institution under its own policies and applicable law. Submitting an enquiry does not guarantee that a lender will contact you or approve a loan.</p>
 <p>Customers should continue paying existing loan and credit-card dues unless the relevant lender confirms otherwise in writing. Never share OTPs, UPI PINs, passwords or remote-access codes with anyone claiming to arrange a loan.</p>
-<p>For details, read our <a href="/disclaimer.html">Disclaimer</a>, <a href="/terms.html">Terms &amp; Conditions</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
+<p>For details, read our <a href="/disclaimer">Disclaimer</a>, <a href="/terms">Terms &amp; Conditions</a> and <a href="/privacy">Privacy Policy</a>.</p>
 </div></div></section>
 <section class="content-section soft"><div class="wrap">
 
@@ -118,15 +118,16 @@ footer{background:#092f75;color:#d9e6fa;padding:38px 0 22px}.footgrid{display:gr
 
 
 <div class="lb-fields">
+<label>Customer Name *<input name="name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Enter full name"></label>
 <fieldset class="lb-profile-field"><legend>Current Work Profile <span>*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>Self-employed</span></label></fieldset>
 <label>Loan Category *<select name="loanCategory" required><option value="Debt Consolidation">Debt Consolidation</option><option value="Personal Loan">Personal Loan</option><option value="Overdraft">Overdraft</option><option value="General Enquiry" selected>General Enquiry</option></select></label>
 <label>Company Name *<input name="company" type="text" minlength="2" pattern=".*\S.*\S.*" maxlength="120" autocomplete="organization" required placeholder="Enter company name"></label>
-<label>Residential Pincode *<input name="pincode" type="text" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" required placeholder="Enter 6-digit pincode"></label>
+<label>Location / City *<input name="location" type="text" minlength="2" maxlength="120" autocomplete="address-level2" required placeholder="Enter your city"></label>
 <label>Loan + Card Outstanding (₹) *<input name="outstanding" type="number" inputmode="numeric" min="0" step="1" required placeholder="Enter 0 if none"></label>
-<label>Net Monthly Salary (₹) *<input name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="Enter net monthly salary"></label>
+<label>Net Monthly Salary / Income (₹) *<input name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="Enter net monthly income"></label>
 <label>Mobile Number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
 </div>
-<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree to calls, SMS, email or WhatsApp from LoansBharti about this enquiry. See <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>. *</span></label>
+<label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree to calls, SMS, email or WhatsApp from LoansBharti about this enquiry. See <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>. *</span></label>
 <button class="btn" type="submit">Apply Now →</button>
 <div class="status" id="formStatus" role="status" aria-live="polite"></div>
 <p class="fine">LoansBharti is a loan enquiry and facilitation platform, not a lender. Approval, interest rates, fees and terms are decided by the lending partner after assessment. Never share OTPs, PINs or passwords.</p>
@@ -139,10 +140,10 @@ footer{background:#092f75;color:#d9e6fa;padding:38px 0 22px}.footgrid{display:gr
 <details><summary>Loan Services <span aria-hidden="true">⌄</span></summary><div class="lb-footer-links"><a href="/debt-consolidation/">Debt Consolidation</a><a href="/personal-loan/">Personal Loan</a><a href="/overdraft/">Overdraft</a><a href="/contact/">Loan Against Property Enquiry</a></div></details>
 <details><summary>Tools &amp; Resources <span aria-hidden="true">⌄</span></summary><div class="lb-footer-links"><a href="/emi-calculator/">EMI Calculator</a><a href="/debt-management/">Debt Management Hub</a><a href="/finance/">Financial Education</a><a href="/faq/">FAQs</a></div></details>
 <details><summary>Company <span aria-hidden="true">⌄</span></summary><div class="lb-footer-links"><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/finance/">Blogs &amp; Financial Updates</a></div></details>
-<details><summary>Legal <span aria-hidden="true">⌄</span></summary><div class="lb-footer-links"><a href="/terms.html">Terms &amp; Conditions</a><a href="/privacy.html">Privacy Policy</a><a href="/disclaimer.html">Disclaimer</a></div></details>
+<details><summary>Legal <span aria-hidden="true">⌄</span></summary><div class="lb-footer-links"><a href="/terms">Terms &amp; Conditions</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div></details>
 </div>
-<details class="lb-disclaimer-accordion"><summary>Disclaimer <span aria-hidden="true">⌄</span></summary><div class="lb-disclaimer-copy">LoansBharti is a loan enquiry and facilitation platform, not a bank, NBFC or lender. We do not sanction or disburse loans. Approvals, rates, fees, eligibility and terms are independently assessed and decided by partner lenders. Product enquiries are subject to availability and lender criteria. Calculator results are illustrative and do not constitute a loan offer or guarantee of approval. <a href="/disclaimer.html">Read full disclaimer</a>.</div></details>
+<details class="lb-disclaimer-accordion"><summary>Disclaimer <span aria-hidden="true">⌄</span></summary><div class="lb-disclaimer-copy">LoansBharti is a loan enquiry and facilitation platform, not a bank, NBFC or lender. We do not sanction or disburse loans. Approvals, rates, fees, eligibility and terms are independently assessed and decided by partner lenders. Product enquiries are subject to availability and lender criteria. Calculator results are illustrative and do not constitute a loan offer or guarantee of approval. <a href="/disclaimer">Read full disclaimer</a>.</div></details>
 <div class="lb-footer-social"><a href="https://instagram.com/loans_bharti" target="_blank" rel="noopener" aria-label="Instagram">◎</a><a href="https://wa.me/919568580025" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a></div>
-<div class="copyright">© 2027 LoansBharti. All rights reserved.</div></div></footer>
+<div class="copyright">© 2027 LoansBharti. LoansBharti is operated by AK GLOBAL MANAGEMENT SERVICES.</div></div></footer>
 
 <script src="/script.js?v=20270102-short"></script></body></html>

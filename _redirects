@@ -27,3 +27,8 @@
 
 # Legacy overdraft route redirects to the dedicated service page.
 /overdraft.html /overdraft/ 301
+
+# Retire the draft policy in favour of the current notice.
+/privacy-policy /privacy 301
+/privacy-policy.html /privacy 301
+/privacy-policy/ /privacy 301
