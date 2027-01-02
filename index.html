@@ -121,7 +121,7 @@
 
 
 
-<link rel="preload" href="/assets/homepage.css?v=270102b" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=270102b">
+<link rel="preload" href="/assets/homepage.css?v=wa-fixed-270102" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=wa-fixed-270102">
 <link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-form-top2">
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
 </head><body>
@@ -398,22 +398,11 @@
 <div class="copyright">© 2027 LoansBharti. LoansBharti is operated by AK GLOBAL MANAGEMENT SERVICES.</div></div></footer>
 
 
-<a class="float-wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20would%20like%20to%20know%20about%20loan%20consolidation." target="_blank" rel="noopener" aria-label="Chat with LoansBharti on WhatsApp"><span aria-hidden="true">WA</span><span class="sr-only">WhatsApp</span></a>
-<div class="sticky-promo" id="stickyPromo" hidden><div class="promo-copy"><b>Multiple EMIs?</b><small>Explore consolidation options</small></div><div class="promo-cta"><a class="btn btn-blue" href="/debt-consolidation/#leadForm">Apply Now →</a><button type="button" id="closePromo" aria-label="Close application banner">×</button></div></div>
-<script>
-(function(){
- const bar=document.getElementById('stickyPromo'), hero=document.querySelector('.hero-actions'),footer=document.querySelector('footer');
- if(!bar||!hero||!footer)return;
- document.getElementById('closePromo').addEventListener('click',()=>bar.remove());
- function update(){bar.hidden=hero.getBoundingClientRect().bottom>0||footer.getBoundingClientRect().top<window.innerHeight;}
- update();
- if('IntersectionObserver' in window){
-  const watcher=new IntersectionObserver(update);
-  watcher.observe(hero);watcher.observe(footer);
-  document.getElementById('closePromo').addEventListener('click',()=>watcher.disconnect());
- }else window.addEventListener('scroll',update,{passive:true});
-})();
-</script>
+<a class="float-wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20would%20like%20to%20know%20about%20loan%20consolidation." target="_blank" rel="noopener" aria-label="Chat with LoansBharti on WhatsApp"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path d="M5.4 22.3A12.3 12.3 0 1 1 10 26.7L3.6 28.5Z" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/>
+  <path fill="white" d="M11.3 9.1c.5-.1 1-.1 1.3.6l1.4 3.2c.2.6-.3 1.1-1.1 2-.3.3-.3.6-.1.9a10 10 0 0 0 4.9 4.2c.5.2.7.1 1-.3l1.4-1.7c.3-.3.5-.4 1-.2l3 1.5c.4.2.4.6.3 1.1-.3 1.9-2.5 3.1-4.4 2.8-4.6-.8-9.5-5.1-11-9.3-.6-1.8.3-4.5 2.3-4.8Z"/>
+</svg></a>
+
 <script>
 var $=function(id){return document.getElementById(id)};
 
