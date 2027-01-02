@@ -1057,3 +1057,24 @@ body:has(:is(input:not([type=button]):not([type=submit]):not([type=checkbox]):no
 /* No element is hidden beforehand. Missing JS/observer leaves all content visible. */
 @media(prefers-reduced-motion:no-preference){.lb-soft-enter{animation:lbSoftEnter .34s ease-out 1}@keyframes lbSoftEnter{from{opacity:.94;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){.lb-soft-enter,.slide-dots button::before{animation:none!important;transition:none!important}}
+
+/* Product shortcuts and primary actions */
+.lb-shortcuts{display:none}
+@media(min-width:1000px){
+ header .head .lb-shortcuts{display:flex;align-items:center;gap:clamp(16px,2.4vw,40px);margin-left:auto;margin-right:22px}
+ .lb-shortcuts a{display:flex;align-items:center;min-height:46px;color:#183860;text-decoration:none;font:650 14px/1.3 Inter,system-ui,sans-serif}
+ .lb-shortcuts a:hover{color:#105cc7;text-decoration:underline;text-underline-offset:6px}
+}
+body .hero .hero-actions .btn-white{background:#ffab39!important;color:#08244b!important;border:1px solid #ffbc61!important}
+body .hero .hero-actions .btn-white:hover{background:#ffc269!important}
+body .hero .hero-actions .btn{font-size:15px!important;font-weight:700;min-height:50px}
+body .hero .hero-points{display:block!important;max-width:440px;text-align:left!important;color:#d9eaff;font:400 13px/1.5 Inter,system-ui,sans-serif}
+body .hero .sub{font-size:16px;max-width:490px;line-height:1.6}
+body .hero h1 span{color:#ffbf62;background:none}
+header a:focus-visible,.hero a:focus-visible{outline:3px solid #ffb442;outline-offset:4px}
+@media(max-width:640px){
+ body .hero .hero-actions{display:flex!important;gap:9px!important;width:100%}
+ body .hero .hero-actions .btn{flex:1 1 120px;width:auto!important;padding:0 6px!important;font-size:14px!important;min-height:46px}
+ body .hero .hero-points{font-size:12px;margin:12px 0 0}
+ body .hero .sub{font-size:15px!important;line-height:1.5!important}
+}

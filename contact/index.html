@@ -72,20 +72,22 @@
 <link rel="stylesheet" href="/mobile-drawer.css">
 
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
-<link rel="stylesheet" href="/assets/enquiry-form.css?v=20270102-short"></head><body><header class="head"><div class="headin"><a class="brand" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="396" height="100" fetchpriority="high" decoding="async"></a><button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button><nav class="nav" id="links" aria-label="Main navigation"><a href="/">Home</a><a href="/personal-loan/">Personal Loan</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/debt-management/">Debt Hub</a><a href="/emi-calculator/">EMI Calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="#leadForm">Apply Now</a></nav></div></header><section class="quick-enquiry" aria-label="General Enquiry enquiry"><form id="leadForm" data-lead-source="Contact Page" novalidate class="lb-enquiry lb-basic-form">
+<link rel="stylesheet" href="/assets/enquiry-form.css?v=ux270102a"></head><body><header class="head"><div class="headin"><a class="brand" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="396" height="100" fetchpriority="high" decoding="async"></a><button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button><nav class="nav" id="links" aria-label="Main navigation"><a href="/">Home</a><a href="/personal-loan/">Personal Loan</a><a href="/debt-consolidation/">Debt Consolidation</a><a href="/debt-management/">Debt Hub</a><a href="/emi-calculator/">EMI Calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="#leadForm">Apply Now</a></nav></div></header><section class="quick-enquiry" aria-label="General Enquiry enquiry"><form id="leadForm" data-lead-source="Contact Page" novalidate class="lb-enquiry lb-basic-form">
 
 <input type="text" name="website" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 
 
+<div class="lb-form-title" role="heading" aria-level="2">Loan enquiry</div>
 <div class="lb-fields">
-<label>Customer Name *<input name="name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Enter full name"></label>
-<fieldset class="lb-profile-field"><legend>Current Work Profile <span>*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>Self-employed</span></label></fieldset>
-<label>Loan Category *<select name="loanCategory" required><option value="Debt Consolidation">Debt Consolidation</option><option value="Personal Loan">Personal Loan</option><option value="Overdraft">Overdraft</option><option value="General Enquiry" selected>General Enquiry</option></select></label>
+<label>Customer Name *<input name="name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Full name"></label>
+<label>Mobile Number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="10-digit mobile number"></label>
+<fieldset class="lb-profile-field"><legend>Employment type <span>*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>Self-employed</span></label></fieldset>
+<label class="lb-category">Loan Category *<select name="loanCategory" required><option value="Debt Consolidation">Debt Consolidation</option><option value="Personal Loan">Personal Loan</option><option value="Overdraft">Overdraft</option><option value="General Enquiry" selected>General Enquiry</option></select></label>
 <label>Company Name *<input name="company" type="text" minlength="2" pattern=".*\S.*\S.*" maxlength="120" autocomplete="organization" required placeholder="Enter company name"></label>
 <label>Location / City *<input name="location" type="text" minlength="2" maxlength="120" autocomplete="address-level2" required placeholder="Enter your city"></label>
-<label>Loan + Card Outstanding (₹) *<input name="outstanding" type="number" inputmode="numeric" min="0" step="1" required placeholder="Enter 0 if none"></label>
-<label>Net Monthly Salary / Income (₹) *<input name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="Enter net monthly income"></label>
-<label>Mobile Number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="Enter 10-digit mobile number"></label>
+<label>Total loan &amp; card dues (₹) *<input name="outstanding" type="number" inputmode="numeric" min="0" step="1" required placeholder="Enter 0 if none"></label>
+<label>Net monthly income (₹) *<input name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="Monthly income"></label>
+
 </div>
 <label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree to calls, SMS, email or WhatsApp from LoansBharti about this enquiry. See <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>. *</span></label>
 <button class="btn" type="submit">Apply Now →</button>
