@@ -121,7 +121,7 @@
 
 
 
-<link rel="preload" href="/assets/homepage.css?v=ux270102a" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=ux270102a">
+<link rel="preload" href="/assets/homepage.css?v=270102b" as="style"><link rel="stylesheet" href="/assets/homepage.css?v=270102b">
 <link rel="stylesheet" href="/assets/enquiry-form.css?v=20270101-form-top2">
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
 </head><body>
@@ -399,7 +399,21 @@
 
 
 <a class="float-wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20would%20like%20to%20know%20about%20loan%20consolidation." target="_blank" rel="noopener" aria-label="Chat with LoansBharti on WhatsApp"><span aria-hidden="true">WA</span><span class="sr-only">WhatsApp</span></a>
-<div class="sticky-promo" id="stickyPromo"><div class="promo-text"><img class="promo-logo" src="/assets/loansbharti-logo.jpg" alt="" width="1536" height="388" loading="lazy" decoding="async"><div class="promo-copy"><b>Need help with your EMIs?</b><small>Explore partner-lender options. Terms vary.</small></div></div><div class="promo-cta"><a class="promo-call" href="tel:+919568580025" aria-label="Call LoansBharti">Call</a><a class="promo-wa" href="https://wa.me/919568580025?text=Hello%20LoansBharti%2C%20I%20need%20help%20with%20debt%20consolidation." target="_blank" rel="noopener" aria-label="WhatsApp LoansBharti">WhatsApp</a><a class="btn btn-blue" href="/debt-consolidation/#leadForm">Apply</a><button id="closePromo" aria-label="Close">×</button></div></div>
+<div class="sticky-promo" id="stickyPromo" hidden><div class="promo-copy"><b>Multiple EMIs?</b><small>Explore consolidation options</small></div><div class="promo-cta"><a class="btn btn-blue" href="/debt-consolidation/#leadForm">Apply Now →</a><button type="button" id="closePromo" aria-label="Close application banner">×</button></div></div>
+<script>
+(function(){
+ const bar=document.getElementById('stickyPromo'), hero=document.querySelector('.hero-actions'),footer=document.querySelector('footer');
+ if(!bar||!hero||!footer)return;
+ document.getElementById('closePromo').addEventListener('click',()=>bar.remove());
+ function update(){bar.hidden=hero.getBoundingClientRect().bottom>0||footer.getBoundingClientRect().top<window.innerHeight;}
+ update();
+ if('IntersectionObserver' in window){
+  const watcher=new IntersectionObserver(update);
+  watcher.observe(hero);watcher.observe(footer);
+  document.getElementById('closePromo').addEventListener('click',()=>watcher.disconnect());
+ }else window.addEventListener('scroll',update,{passive:true});
+})();
+</script>
 <script>
 var $=function(id){return document.getElementById(id)};
 
@@ -445,7 +459,7 @@ var $=function(id){return document.getElementById(id)};
   show(0);
 })();
 if("IntersectionObserver"in window){var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".reveal,.solution,.how-step").forEach(function(el){obs.observe(el)})}else{document.querySelectorAll(".reveal,.solution,.how-step").forEach(function(el){el.classList.add("visible")})}
-function money(n){return "₹"+Math.round(n).toLocaleString("en-IN")}function calculate(){var P=+$("amount").value,r=+$("rate").value/1200,n=+$("tenure").value,emi=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n,total=emi*n,interest=total-P,c=2*Math.PI*48,ps=P/total;$("amountOut").textContent=money(P);$("rateOut").textContent=(+$("rate").value)+"%";$("tenureOut").textContent=n>=12?(n/12).toFixed(n%12===0?0:1)+" Years":n+" Months";$("emiOut").textContent=money(emi);$("emiSmallOut").textContent=money(emi);$("principalOut").textContent=money(P);$("interestTotalOut").textContent=money(interest);$("totalOut").textContent=money(total);$("principalArc").setAttribute("stroke-dasharray",c*ps+" "+c);$("interestArc").setAttribute("stroke-dasharray",c*(1-ps)+" "+c);$("interestArc").setAttribute("stroke-dashoffset",-c*ps)}["amount","rate","tenure"].forEach(function(id){$(id).addEventListener("input",calculate)});calculate();if ($("year")) $("year").textContent=new Date().getFullYear();$("closePromo").addEventListener("click",function(){$("stickyPromo").remove()});
+function money(n){return "₹"+Math.round(n).toLocaleString("en-IN")}function calculate(){var P=+$("amount").value,r=+$("rate").value/1200,n=+$("tenure").value,emi=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n,total=emi*n,interest=total-P,c=2*Math.PI*48,ps=P/total;$("amountOut").textContent=money(P);$("rateOut").textContent=(+$("rate").value)+"%";$("tenureOut").textContent=n>=12?(n/12).toFixed(n%12===0?0:1)+" Years":n+" Months";$("emiOut").textContent=money(emi);$("emiSmallOut").textContent=money(emi);$("principalOut").textContent=money(P);$("interestTotalOut").textContent=money(interest);$("totalOut").textContent=money(total);$("principalArc").setAttribute("stroke-dasharray",c*ps+" "+c);$("interestArc").setAttribute("stroke-dasharray",c*(1-ps)+" "+c);$("interestArc").setAttribute("stroke-dashoffset",-c*ps)}["amount","rate","tenure"].forEach(function(id){$(id).addEventListener("input",calculate)});calculate();if ($("year")) $("year").textContent=new Date().getFullYear();
 var SHEET_URL="https://script.google.com/macros/s/AKfycbx76WNUyfYAr4jF5J7nA_Yfui76wE_xq-6AaovVCU8q2VT7LZSBQ4S36UsyTcPgcgGVAg/exec";
 if ($("f")) $("f").addEventListener("submit",async function(e){e.preventDefault();var f=e.target,st=$("st"),d=new FormData(f),ph=(d.get("phone")||"").trim();if(!f.reportValidity())return;if(!/^[6-9]\d{9}$/.test(ph)){st.style.color="#B3261E";st.textContent="Enter a valid 10-digit Indian mobile number.";return}if(d.get("employmentType")!=="Salaried"){st.style.color="#B3261E";st.textContent="This enquiry is currently intended for salaried applicants only.";return}if(d.get("cibil")!=="700 or above"){st.style.color="#B3261E";st.textContent="Please apply when your CIBIL score is 700 or above.";return}var b=$("sb");b.disabled=true;b.textContent="Sending…";var body=new URLSearchParams();d.forEach(function(v,k){body.append(k,v)});body.append("leadSource","Homepage - Debt Consolidation");body.append("page","loansbharti.com");body.append("time",new Date().toISOString());window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"lb_lead_submit_attempt",lead_source:"Homepage - Debt Consolidation"});try{if(SHEET_URL.indexOf("http")===0){await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:body})
     if (typeof window.oaiq === "function") oaiq("measure", "lead_created", { type: "customer_action" });}window.dataLayer.push({event:"lb_lead_request_dispatched",lead_source:"Homepage - Debt Consolidation"});st.style.color="#147a4b";st.textContent="Your enquiry request has been sent from this browser. Delivery to our team cannot be verified on this page. If you do not hear from us by the next working day, call +91 95685 80025.";st.style.background="#eaf7ef";st.style.padding="12px";st.style.borderRadius="10px";st.scrollIntoView({behavior:"smooth",block:"center"});f.reset()}catch(err){st.style.color="#b3261e";st.innerHTML='Could not send. Please message us on <a href="https://wa.me/919568580025">WhatsApp</a>.'}b.disabled=false;b.textContent="Apply Now →"});

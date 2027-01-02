@@ -118,3 +118,17 @@ body .quick-enquiry{width:min(680px,96%);margin:10px auto 24px;padding:0}
  #leadForm .lb-profile-option{font-size:12px!important}
  #leadForm .lb-fields>label,#leadForm .lb-fields input,#leadForm select{min-width:0}
 }
+#leadForm[data-page] [hidden],#leadForm[data-page="1"] :is(.lb-consent,button[type=submit],.status){display:none!important}
+#leadForm[data-page] .lb-form-title{margin-bottom:5px}
+#leadForm .lb-step{font:600 13px/1.5 system-ui,sans-serif;color:#36577f;margin:0 0 16px;outline:none}
+#leadForm .lb-step:after{content:"";display:block;height:4px;margin-top:9px;border-radius:5px;background:linear-gradient(to right,#195fc7 50%,#e4ecf7 50%)}
+#leadForm[data-page="2"] .lb-step:after{background:#195fc7}
+#leadForm[data-page] .lb-category{grid-column:auto}
+#leadForm .lb-next{display:block;width:100%;min-height:48px;background:#125dc8;color:white;border:none;border-radius:12px;font:700 16px system-ui,sans-serif;margin-top:16px;cursor:pointer}
+#leadForm .lb-next:hover{background:#08499f}
+#leadForm .lb-back{width:auto;min-height:40px;background:none;color:#104fa7;border:none;font:600 14px system-ui,sans-serif;margin:-10px 0 4px;padding:0 6px;cursor:pointer;box-shadow:none}
+#leadForm[data-page="2"] .lb-fields>label:has(input[name=company]){grid-column:1/-1}
+#leadForm[data-page] .lb-fields select{min-width:0;width:100%}
+#leadForm[data-page="1"] .fine{display:none}
+#leadForm .lb-note{font:400 12px/1.5 system-ui,sans-serif;text-align:center;color:#425775;margin:10px 0 0}
+#leadForm[data-page="2"] .lb-note{display:none}

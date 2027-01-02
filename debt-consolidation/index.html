@@ -132,7 +132,7 @@
 <link rel="stylesheet" href="/mobile-drawer.css">
 
 <link rel="stylesheet" href="/assets/footer.css?v=20270101">
-<link rel="stylesheet" href="/assets/enquiry-form.css?v=ux270102a"></head>
+<link rel="stylesheet" href="/assets/enquiry-form.css?v=270102b"><script defer src="/assets/enquiry-steps.js?v=270102b"></script></head>
 <body>
 <header class="head"><div class="headin">
 <a class="brand" href="/" aria-label="LoansBharti home"><img src="/assets/loansbharti-logo.jpg" alt="LoansBharti — Many loans. One EMI." width="396" height="100" fetchpriority="high" decoding="async"></a>
@@ -156,18 +156,18 @@
 
 <div class="lb-form-title" role="heading" aria-level="2">Debt consolidation enquiry</div>
 <div class="lb-fields">
-<label>Customer Name *<input name="name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Full name"></label>
+<label>Customer Name *<input name="name" type="text" pattern=".*\S.*\S.*" minlength="2" maxlength="120" autocomplete="name" required placeholder="Full name"></label>
 <label>Mobile Number *<input name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="10-digit mobile number"></label>
 <fieldset class="lb-profile-field"><legend>Employment type <span>*</span></legend><label class="lb-profile-option"><input type="radio" name="employmentType" value="Salaried" required> <span>Salaried</span></label><label class="lb-profile-option"><input type="radio" name="employmentType" value="Self-employed" required> <span>Self-employed</span></label></fieldset>
 <label class="lb-category">Loan Category *<select name="loanCategory" required><option value="Debt Consolidation" selected>Debt Consolidation</option><option value="Personal Loan">Personal Loan</option><option value="Overdraft">Overdraft</option><option value="General Enquiry">General Enquiry</option></select></label>
 <label>Company Name *<input name="company" type="text" minlength="2" pattern=".*\S.*\S.*" maxlength="120" autocomplete="organization" required placeholder="Enter company name"></label>
-<label>Location / City *<input name="location" type="text" minlength="2" maxlength="120" autocomplete="address-level2" required placeholder="Enter your city"></label>
+<label>Location / City *<input name="location" type="text" pattern=".*\S.*\S.*" minlength="2" maxlength="120" autocomplete="address-level2" required placeholder="Enter your city"></label>
 <label>Total loan &amp; card dues (₹) *<input name="outstanding" type="number" inputmode="numeric" min="0" step="1" required placeholder="Enter 0 if none"></label>
 <label>Net monthly income (₹) *<input name="salary" type="number" inputmode="numeric" min="1" step="1" required placeholder="Monthly income"></label>
 
 </div>
 <label class="lb-consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree to calls, SMS, email or WhatsApp from LoansBharti about this enquiry. See <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>. *</span></label>
-<button class="btn" type="submit">Apply Now →</button>
+<button class="btn" type="submit">Submit enquiry →</button>
 <div class="status" id="formStatus" role="status" aria-live="polite"></div>
 <p class="fine">LoansBharti is a loan enquiry and facilitation platform, not a lender. Approval, interest rates, fees and terms are decided by the lending partner after assessment. Never share OTPs, PINs or passwords.</p>
 </form></section>
