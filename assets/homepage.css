@@ -1089,3 +1089,27 @@ body .float-wa {
 .float-wa svg{display:block;pointer-events:none}
 .float-wa:focus-visible{outline:3px solid #ffb23e;outline-offset:3px}
 .lb-accordion-footer .copyright{padding-right:68px}
+
+/* Keep Apply Now and the menu together, allowing the logo to shrink first. */
+header .head > .lb-header-apply {
+  margin-left:auto; display:inline-flex; align-items:center; justify-content:center;
+  flex:0 0 auto; min-height:44px; padding:0 18px; white-space:nowrap;
+  background:#c34b00; color:#fff; border-radius:13px;
+  font:700 14px/1.2 Inter,system-ui,sans-serif; text-decoration:none;
+}
+header .head > .lb-header-apply:hover { background:#a83e00 }
+header .head > .lb-header-apply:active { background:#933600 }
+header .head > .menu-open-link { margin-left:0!important }
+@media(max-width:1120px){
+  header .head .lb-shortcuts { display:none }
+}
+@media(max-width:640px){
+  header .wrap.head { gap:8px!important; padding-inline:0!important }
+  header .head > .brand { min-width:0!important; flex:0 1 auto!important }
+  header .head > .brand img { max-width:100%!important; width:clamp(140px,43vw,186px)!important }
+  header .head > .lb-header-apply { font-size:13px; padding-inline:12px }
+}
+@media(max-width:360px){
+  header .wrap.head { gap:6px!important; width:calc(100% - 20px)!important }
+  header .head > .lb-header-apply { padding-inline:9px; font-size:12px }
+}
